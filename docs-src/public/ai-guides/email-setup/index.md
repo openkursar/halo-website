@@ -68,11 +68,12 @@ this section.
 ### 1b. Where the mailbox tools are offered
 
 Always in a digital human's own conversation and its automation runs, when its **Email**
-capability is on (§3) and a mailbox exists. In **space conversations** it depends on the version:
-newer versions offer the email tools there too once the user has set up a mailbox (or signed in
-to an organization that brings one); older versions never offer them in a space conversation, and
-there the right move is a digital human's own conversation, or WeCom/IM if one is bound
-(`message-channels/index.md`). Do not guess the version — §0: check whether you have the tools.
+capability is on (§3) and a mailbox exists. In **space conversations** it depends on the build
+and version: newer versions of a build whose organization sign-in brings a work mailbox (§1a) offer
+the email tools there, for every mailbox the user has; other builds and older versions never offer
+them in a space conversation, and there the right move is a digital human's own conversation, or
+WeCom/IM if one is bound (`message-channels/index.md`). Do not guess — §0: check whether you have
+the tools.
 
 ### Transport details worth knowing before you touch config
 
