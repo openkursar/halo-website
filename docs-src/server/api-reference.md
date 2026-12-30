@@ -205,13 +205,13 @@ curl -X POST https://host/api/apps/<appId>/trigger \
 
 数字人对话是商业集成的核心交互方式。对话是**异步流式**的：`chat/send` 立即返回 ack，AI 的思考与回复通过 WebSocket 推送（订阅对应 `conversationId`），并持久化为可回放的消息记录。
 
-每个数字人有一个**默认对话**，其 `conversationId` 为 `app-chat:{appId}`。
+每个数字人有一个**默认对话**，其 `conversationId` 为 `app-chat:{appId}`。同一数字人可同时开**任意多个独立会话**并发运行（各自独立上下文与历史），见下方[多会话](#多会话)。
 
 #### POST /api/apps/:appId/chat/send
 
 向数字人的 AI 智能体发送一条消息。**异步**：发送后立即返回，生成在后台进行，结果经 WebSocket 推送。
 
-请求体被原样透传给底层（`{ ...req.body, appId }`），因此支持以下字段：
+请求体支持以下字段：
 
 | 字段              | 类型              | 必填 | 说明                                                                                   |
 | ----------------- | ----------------- | ---- | -------------------------------------------------------------------------------------- |
@@ -219,7 +219,7 @@ curl -X POST https://host/api/apps/<appId>/trigger \
 | `message`         | string            | 是   | 用户消息文本                                                                            |
 | `images`          | array             | 否   | 多模态图片附件                                                                          |
 | `thinkingEnabled` | boolean           | 否   | 开启扩展思考                                                                            |
-| `conversationId`  | string            | 否   | 自定义会话 ID，实现**同一数字人下、按终端用户隔离的独立对话**（见下方说明）             |
+| `conversationId`  | string            | 否   | 指定会话；不传＝默认对话。格式必须合法（见[多会话](#多会话)），否则返回 `400`           |
 
 **响应**
 
@@ -227,20 +227,20 @@ curl -X POST https://host/api/apps/<appId>/trigger \
 { "success": true, "data": { "conversationId": "app-chat:<appId>" } }
 ```
 
-> **关于 `conversationId` 隔离（重要细节）**：
-> 底层 `sendAppChatMessage` 取 `request.conversationId ?? "app-chat:{appId}"` 作为会话/会话隔离键。因此你**可以**为每个终端用户传入不同的 `conversationId`（例如 `app-chat:<appId>:user-123`），从而在**同一个数字人人格**下获得相互隔离的对话上下文与历史。
-> **注意**：本端点的响应体里 `conversationId` 字段**始终**回显默认值 `app-chat:{appId}`，**不会**回显你传入的自定义值。要订阅自定义会话的 WebSocket 事件，请使用你自己传入的那个 `conversationId`，而不是响应里的值。
+`data.conversationId` 为实际生效的会话 ID（传了合法的自定义值就回显该值，用它订阅 WebSocket 即可）。
+
+> 不同 `conversationId` 之间上下文与历史完全隔离、可并行生成；同一个 `conversationId` 内消息按顺序排队处理；要真正并行就开多个会话。
 
 ```bash
 curl -X POST https://host/api/apps/<appId>/chat/send \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
-  -d '{"spaceId":"<spaceId>","message":"你好","conversationId":"app-chat:<appId>:user-123"}'
+  -d '{"spaceId":"<spaceId>","message":"你好","conversationId":"app-chat:<appId>:http:direct:user-123"}'
 ```
 
 #### GET /api/apps/:appId/chat/status
 
-查询数字人对话当前状态。
+查询数字人对话当前状态。可选 query `conversationId`：只查该会话；不传则反映该数字人**任意**会话是否在生成。
 
 **响应**
 
@@ -248,7 +248,7 @@ curl -X POST https://host/api/apps/<appId>/chat/send \
 { "success": true, "data": { "isGenerating": false, "conversationId": "app-chat:<appId>" } }
 ```
 
-> `conversationId` 始终为默认值；`isGenerating` 反映该数字人的**任意**会话（含自定义会话与 IM 会话）是否正在生成。
+> 不传 `conversationId` 时，`conversationId` 为默认值、`isGenerating` 反映**任意**会话（含自定义与 IM 会话）；传了则两者都只针对该会话。
 
 ```bash
 curl https://host/api/apps/<appId>/chat/status \
@@ -257,7 +257,7 @@ curl https://host/api/apps/<appId>/chat/status \
 
 #### POST /api/apps/:appId/chat/stop
 
-停止该数字人下所有活跃的对话生成（默认会话 + 自定义/IM 会话）。返回 `{ "success": true }`。
+停止该数字人下所有活跃的对话生成（默认会话 + 所有自定义/IM 会话）。返回 `{ "success": true }`。
 
 ```bash
 curl -X POST https://host/api/apps/<appId>/chat/stop \
@@ -266,14 +266,14 @@ curl -X POST https://host/api/apps/<appId>/chat/stop \
 
 #### GET /api/apps/:appId/chat/messages
 
-读取该数字人默认对话的持久化消息历史。
+读取持久化消息历史。可选 query `conversationId`：读指定会话；不传＝默认对话。
 
 | 行为     | 说明                                                            |
 | -------- | --------------------------------------------------------------- |
 | App 不存在 | `404`                                                           |
 | 无空间路径 | 返回 `{ "success": true, "data": [] }`                          |
 
-> 仅返回**默认对话**（`app-chat:{appId}`，存储 runId `chat`）的消息。自定义 `conversationId` 的历史不在此返回。
+> 例：`GET /api/apps/<appId>/chat/messages?conversationId=app-chat:<appId>:http:direct:user-123`。
 
 ```bash
 curl https://host/api/apps/<appId>/chat/messages \
@@ -282,11 +282,12 @@ curl https://host/api/apps/<appId>/chat/messages \
 
 #### POST /api/apps/:appId/chat/clear
 
-清空数字人默认对话历史并重置为全新会话。
+清空对话历史并重置为全新会话。
 
-| 字段      | 类型   | 必填 | 说明                       |
-| --------- | ------ | ---- | -------------------------- |
-| `spaceId` | string | 是   | 用于定位存储路径（请求体） |
+| 字段             | 类型   | 必填 | 说明                                   |
+| ---------------- | ------ | ---- | -------------------------------------- |
+| `spaceId`        | string | 是   | 用于定位存储路径（请求体）             |
+| `conversationId` | string | 否   | 只清该会话；不传＝默认对话             |
 
 ```bash
 curl -X POST https://host/api/apps/<appId>/chat/clear \
@@ -308,13 +309,58 @@ curl -X POST https://host/api/apps/<appId>/chat/restart \
 
 #### GET /api/apps/:appId/chat/session-state
 
-获取默认对话的会话状态（用于刷新后恢复）。
+获取会话状态（用于刷新后恢复）。可选 query `conversationId`，不传＝默认对话。
 
 **响应**
 
 ```json
 { "success": true, "data": { "isActive": false, "thoughts": [], "spaceId": "<spaceId>" } }
 ```
+
+---
+
+### 多会话
+
+同一个数字人可以并行开多个**独立会话**（各自独立上下文、历史，可同时生成）。有两种方式获得 `conversationId`：
+
+**方式 A：自己约定（适合按终端用户/业务键隔离）**——直接拼：
+
+```
+app-chat:{appId}:http:direct:{chatId}
+```
+
+`chatId` 由你定（如用户 ID），仅允许 `[A-Za-z0-9_-]`，1–128 字符。首次用该 ID 发消息即自动创建，无需先建。
+
+**方式 B：服务端新建（适合一个调用方开多个线程）**——`POST /api/apps/:appId/sessions/create`，无请求体，返回新会话：
+
+```json
+{ "success": true, "data": { "conversationId": "app-chat:<appId>:local:direct:<uuid>", "record": { } } }
+```
+
+之后把 `data.conversationId` 传给 `chat/send` 等端点即可。
+
+> `conversationId` 格式不合法（如 `app-chat:<appId>:user-123`、含 `:`/`.` 的 chatId）会返回 `400`，且 HTTP API 不能向 IM 会话发消息（IM 会话请用 `im-chat/*` 端点）。
+
+会话管理端点：
+
+| 端点                                      | 说明                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| `POST /api/apps/:appId/sessions/create`   | 新建会话（`local` 类）                                               |
+| `POST /api/apps/:appId/sessions/fork`     | 分叉：请求体 `spaceId`、`sourceConversationId`，带完整上下文新开会话 |
+| `POST /api/apps/:appId/sessions/delete`   | 删除 `local` 会话：请求体 `spaceId`、`conversationId`                |
+| `chat/send` · `chat/status` · `chat/messages` · `chat/clear` · `chat/session-state` | 均支持传 `conversationId` 指定会话 |
+
+```bash
+# 新建会话 -> 取 conversationId -> 发消息
+curl -X POST https://host/api/apps/<appId>/sessions/create \
+  -H "Authorization: Bearer <token>"
+
+curl -X POST https://host/api/apps/<appId>/chat/send \
+  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"spaceId":"<spaceId>","message":"你好","conversationId":"<上一步返回的 conversationId>"}'
+```
+
+WebSocket 订阅时，`subscribe` 的 `conversationId` 填同一个值即可收到该会话的事件。
 
 ---
 

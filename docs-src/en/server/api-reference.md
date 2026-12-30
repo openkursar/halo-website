@@ -205,13 +205,13 @@ curl -X POST https://host/api/apps/<appId>/trigger \
 
 Digital-human chat is the core interaction for commercial integration. Chat is **asynchronous and streaming**: `chat/send` returns an ack immediately, the AI's thoughts and reply are pushed over WebSocket (subscribe to the matching `conversationId`), and messages are persisted for replay.
 
-Each digital human has a **default conversation** whose `conversationId` is `app-chat:{appId}`.
+Each digital human has a **default conversation** whose `conversationId` is `app-chat:{appId}`. The same digital human can run **any number of independent sessions concurrently** (separate context and history) — see [Multiple sessions](#multiple-sessions).
 
 #### POST /api/apps/:appId/chat/send
 
 Send a message to a digital human's AI agent. **Async**: returns immediately, generation runs in the background, results stream over WebSocket.
 
-The request body is spread through to the underlying layer (`{ ...req.body, appId }`), so the following fields are supported:
+The request body supports the following fields:
 
 | Field             | Type    | Required | Description                                                                          |
 | ----------------- | ------- | -------- | ------------------------------------------------------------------------------------ |
@@ -219,7 +219,7 @@ The request body is spread through to the underlying layer (`{ ...req.body, appI
 | `message`         | string  | yes      | User message text                                                                    |
 | `images`          | array   | no       | Multimodal image attachments                                                         |
 | `thinkingEnabled` | boolean | no       | Enable extended thinking                                                             |
-| `conversationId`  | string  | no       | Custom conversation ID for an **isolated, per-end-user conversation under the same digital-human persona** (see note below) |
+| `conversationId`  | string  | no       | Target session; omitted = default conversation. Must be well-formed (see [Multiple sessions](#multiple-sessions)), else `400` |
 
 **Response**
 
@@ -227,20 +227,20 @@ The request body is spread through to the underlying layer (`{ ...req.body, appI
 { "success": true, "data": { "conversationId": "app-chat:<appId>" } }
 ```
 
-> **About `conversationId` isolation (important detail):**
-> The underlying `sendAppChatMessage` uses `request.conversationId ?? "app-chat:{appId}"` as the conversation/session-isolation key. So you **can** pass a distinct `conversationId` per end-user (e.g. `app-chat:<appId>:user-123`) to get isolated conversation context and history under the **same digital-human persona**.
-> **Note:** this endpoint's response body **always** echoes the default `app-chat:{appId}`, and does **not** echo your custom value. To subscribe to WebSocket events for a custom conversation, use the `conversationId` you passed in — not the one returned in the response.
+`data.conversationId` is the effective session ID (a valid custom value is echoed back; subscribe over WebSocket with it).
+
+> Different `conversationId`s are fully isolated and can generate in parallel. Messages within one `conversationId` are processed in order; open multiple sessions for true parallelism.
 
 ```bash
 curl -X POST https://host/api/apps/<appId>/chat/send \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
-  -d '{"spaceId":"<spaceId>","message":"Hello","conversationId":"app-chat:<appId>:user-123"}'
+  -d '{"spaceId":"<spaceId>","message":"Hello","conversationId":"app-chat:<appId>:http:direct:user-123"}'
 ```
 
 #### GET /api/apps/:appId/chat/status
 
-Get the digital human's current chat status.
+Get the digital human's current chat status. Optional query `conversationId` narrows it to one session; omitted = whether **any** session is generating.
 
 **Response**
 
@@ -248,7 +248,7 @@ Get the digital human's current chat status.
 { "success": true, "data": { "isGenerating": false, "conversationId": "app-chat:<appId>" } }
 ```
 
-> `conversationId` is always the default value; `isGenerating` reflects whether **any** session of this digital human (including custom and IM sessions) is currently generating.
+> Without `conversationId`, `conversationId` is the default and `isGenerating` reflects **any** session (including custom and IM sessions); with it, both refer to that session only.
 
 ```bash
 curl https://host/api/apps/<appId>/chat/status \
@@ -266,14 +266,14 @@ curl -X POST https://host/api/apps/<appId>/chat/stop \
 
 #### GET /api/apps/:appId/chat/messages
 
-Load the persisted message history of the digital human's default conversation.
+Load persisted message history. Optional query `conversationId` selects a session; omitted = default conversation.
 
 | Behavior      | Description                                          |
 | ------------- | --------------------------------------------------- |
 | App not found | `404`                                               |
 | No space path | returns `{ "success": true, "data": [] }`           |
 
-> Only the **default conversation** (`app-chat:{appId}`, storage runId `chat`) messages are returned. History of custom `conversationId`s is not included here.
+> Example: `GET /api/apps/<appId>/chat/messages?conversationId=app-chat:<appId>:http:direct:user-123`.
 
 ```bash
 curl https://host/api/apps/<appId>/chat/messages \
@@ -282,11 +282,12 @@ curl https://host/api/apps/<appId>/chat/messages \
 
 #### POST /api/apps/:appId/chat/clear
 
-Clear the digital human's default conversation history and reset to a fresh session.
+Clear a conversation's history and reset to a fresh session.
 
-| Field     | Type   | Required | Description                          |
-| --------- | ------ | -------- | ------------------------------------ |
-| `spaceId` | string | yes      | Used to resolve the storage path (body) |
+| Field            | Type   | Required | Description                                  |
+| ---------------- | ------ | -------- | -------------------------------------------- |
+| `spaceId`        | string | yes      | Used to resolve the storage path (body)      |
+| `conversationId` | string | no       | Clear only this session; omitted = default   |
 
 ```bash
 curl -X POST https://host/api/apps/<appId>/chat/clear \
@@ -308,13 +309,55 @@ curl -X POST https://host/api/apps/<appId>/chat/restart \
 
 #### GET /api/apps/:appId/chat/session-state
 
-Get the default conversation's session state (for recovery after refresh).
+Get a session's state (for recovery after refresh). Optional query `conversationId`; omitted = default conversation.
 
 **Response**
 
 ```json
 { "success": true, "data": { "isActive": false, "thoughts": [], "spaceId": "<spaceId>" } }
 ```
+
+---
+
+### Multiple sessions
+
+One digital human can run many **independent sessions** in parallel (separate context and history, generating concurrently). Two ways to get a `conversationId`:
+
+**A. Define it yourself (per end-user / business key):**
+
+```
+app-chat:{appId}:http:direct:{chatId}
+```
+
+`chatId` is yours (e.g. a user ID): only `[A-Za-z0-9_-]`, 1–128 chars. The session is created on first use — no create call needed.
+
+**B. Let the server create one (multiple threads for one caller):** `POST /api/apps/:appId/sessions/create` (no body):
+
+```json
+{ "success": true, "data": { "conversationId": "app-chat:<appId>:local:direct:<uuid>", "record": { } } }
+```
+
+Then pass `data.conversationId` to `chat/send` and friends.
+
+> A malformed `conversationId` (e.g. `app-chat:<appId>:user-123`, or a chatId containing `:`/`.`) returns `400`, and the HTTP API cannot send into IM sessions (use the `im-chat/*` endpoints for those).
+
+| Endpoint                                  | Description                                                                 |
+| ----------------------------------------- | --------------------------------------------------------------------------- |
+| `POST /api/apps/:appId/sessions/create`   | Create a session (`local`)                                                  |
+| `POST /api/apps/:appId/sessions/fork`     | Fork with full context; body `spaceId`, `sourceConversationId`              |
+| `POST /api/apps/:appId/sessions/delete`   | Delete a `local` session; body `spaceId`, `conversationId`                  |
+| `chat/send` · `chat/status` · `chat/messages` · `chat/clear` · `chat/session-state` | All accept `conversationId` to target a session |
+
+```bash
+curl -X POST https://host/api/apps/<appId>/sessions/create \
+  -H "Authorization: Bearer <token>"
+
+curl -X POST https://host/api/apps/<appId>/chat/send \
+  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"spaceId":"<spaceId>","message":"Hello","conversationId":"<conversationId from the previous step>"}'
+```
+
+For WebSocket, `subscribe` with that same `conversationId` to receive the session's events.
 
 ---
 
