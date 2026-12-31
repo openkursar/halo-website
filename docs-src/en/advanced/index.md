@@ -8,14 +8,14 @@ related: [advanced/security, advanced/deployment, server/, troubleshooting/diagn
 
 # For IT and admins
 
-Rolling out Halo 3.0.4 at your company? This section follows the questions in the order you'll meet them: first the security review, then deploying to many computers, connecting your company's model gateway and proxy, and managing updates and a private store. For an always-on deployment without a window, see Halo Server. For troubleshooting, see logs and diagnostics.
+Rolling out Halo at your company? This section follows the questions in the order you'll meet them: first the security review, then deploying to many computers, connecting your company's model gateway and proxy, and managing updates and a private store. For an always-on deployment without a window, see Halo Server. For troubleshooting, see logs and diagnostics.
 
 ## Security review {#security-review}
 
-[Security, privacy and data flow](/en/advanced/security) holds the facts a security review needs, including every party Halo connects to and how you control each one. Start with these:
+[Security, privacy and data flow](/en/advanced/security) covers where chat models, image generation, third-party tools and remote connections send data. Start your review here:
 
 - **Runs locally**: conversations, files, memory and keys stay on the user's own computer, and Halo has no cloud service that keeps them. What leaves is mainly the conversation content sent to the chosen model provider. See [data flow](/en/advanced/security#data-flow).
-- **Credentials in plain text**: the public build stores API keys and tokens in plain text in a local config file, and every UI shows them as `***`. See [keys and credentials](/en/advanced/security#credentials).
+- **Credentials in plain text**: the public build stores API keys and tokens in plain text in a local config file. Protect the folder and backups even if a field displays `***`. See [keys and credentials](/en/advanced/security#credentials).
 - **No per-call confirmation**: when users work with Halo themselves, the AI runs tools without asking each time. IM guests and colleagues on other computers have limits. See [AI permissions](/en/advanced/security#tool-permissions).
 - **Remote Access means full control**: once **Remote Access** is on, anyone with the access password has full control of the Halo on that computer. See [risks of Remote Access](/en/advanced/security#remote-access).
 - **Usage statistics**: the public build sends usage events (never message text), and Settings has no switch to turn this off. See [data flow](/en/advanced/security#data-flow).
@@ -25,7 +25,7 @@ Rolling out Halo 3.0.4 at your company? This section follows the questions in th
 - [Deploy to many computers](/en/advanced/deployment): check system requirements, installers and first-launch defaults before you roll Halo out.
 - [Updating Halo](/en/advanced/updates): how Halo checks for and downloads updates, and how Windows fast updates and mandatory updates work.
 - [Where Halo keeps your data](/en/advanced/config-paths): the folders for Halo's data, settings, logs and skills on each system, worth reading before backups or cleanup.
-- [Move Halo to a new computer](/en/advanced/migrate): which two folders to copy and what needs signing in again when someone changes computers, or how to move a single Digital Human.
+- [Move Halo to a new computer](/en/advanced/migrate): how to move data and personal skills and which accounts need a new sign-in when someone changes computers, or how to move a single Digital Human.
 
 ## Network {#network}
 

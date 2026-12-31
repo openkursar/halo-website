@@ -64,7 +64,7 @@ related: [troubleshooting/common-errors, features/models, advanced/gateway-and-p
 1. 打开输入框旁的模型卡片，点模型名，换一个列表里有的模型。
 2. 登录账号的模型列表过时了，在模型列表底部点 ↻ **刷新模型**。
 3. 用 **自定义 API** 的，到 **设置 › AI 模型**，在这个提供商的卡片上点 **编辑**，核对 **API URL** 和模型 ID 是否和服务商文档一致。
-4. 在 **设置 › 高级 › Claude CLI 集成** 里选了 **Claude CLI 默认** 配置目录的，`~/.claude/settings.json` 里的设置可能盖过 Halo 选的模型，见 [共用 ~/.claude 时的配置覆盖](/advanced/gateway-and-proxy#claude-cli-overrides)。
+4. 在 **设置 › 高级 › Claude Code 兼容性** 里选了 **Claude CLI 默认** 配置目录的，`~/.claude/settings.json` 里的设置可能盖过 Halo 选的模型，见 [共用 ~/.claude 时的配置覆盖](/advanced/gateway-and-proxy#claude-cli-overrides)。
 
 ## 对话太长 {#context-too-long}
 
@@ -109,7 +109,7 @@ Halo 会在对话快装不下时自动压缩较早的内容，什么时候压缩
 | "OAuth token expired or invalid. Please login again." | 登录状态过期，自动刷新也失败了 | 用同一个账号再登录一次，见 [连接 AI 模型 › 遇到问题](/getting-started/setup-ai#troubleshooting) |
 | "A different account was authorized. Add it as a new account instead." | 重新登录某个账号时，浏览器里登录的是另一个账号 | 换回原来的账号登录；要用新账号，就把它作为新账户添加 |
 | "Failed to bind 127.0.0.1:1455 or 1457"（ChatGPT） | ChatGPT 登录要用本机的这两个端口接收回调，它们被别的程序占用了，常见的是另一个正在登录的 Codex | 关掉占用端口的程序，或等它登录完成，再在 Halo 里重试 |
-| "CLI-delegated sources run on the Claude Code engine…" | **Claude Code CLI** 登录的来源只能用默认引擎 | 把 **设置 › 高级 › AI Agent 引擎** 换回 **Claude Code SDK**，见 [Agent 引擎](/features/agent-engines#differences) |
+| "CLI-delegated sources run on the Claude Code engine…" | **Claude Code CLI** 的登录凭据只能搭配 **Claude Code** 引擎 | 使用默认的 Halo SDK 时换一个来源；要保留 CLI 登录，先在 **设置 › 高级** 接入 Claude Code，再点当前对话的模型名，展开 **高级** 选择 Claude Code。只改默认引擎不会改变已有对话。见 [Agent 引擎](/features/agent-engines#differences) |
 
 其他登录问题，比如浏览器里登录完成了 Halo 还在等、打不开登录页面，见 [连接 AI 模型 › 遇到问题](/getting-started/setup-ai#troubleshooting)。
 

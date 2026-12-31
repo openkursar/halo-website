@@ -11,14 +11,14 @@ MCP 服务器为 Halo 的 AI 提供额外的工具，来源可以是你电脑上
 
 ## 配置保存在哪里 {#where}
 
-你添加的每个 MCP 服务器都是一个类型为 `mcp` 的已安装项，可以是全局的，也可以只属于一个工作区，保存在 Halo 的数据库里，而不是 `config.json`。Halo 在每个新会话开始时读取这份列表，所以修改后不需要重启：已经打开的会话从下一条消息起生效。要从 Claude Code 迁移服务器，用 **设置 › 高级 › Claude CLI 集成 › 从 Claude CLI 迁移 MCP 服务器**。
+你添加的每个 MCP 服务器都是一个类型为 `mcp` 的已安装项，可以是全局的，也可以只属于一个工作区，保存在 Halo 的数据库里，而不是 `config.json`。Halo 在每个新会话开始时读取这份列表，所以修改后不需要重启：已经打开的会话从下一条消息起生效。要从 Claude Code 迁移服务器，用 **设置 › 高级 › Claude Code 兼容性 › 从 Claude CLI 迁移 MCP 服务器**。
 
 ## 字段 {#fields}
 
 服务器的配置就是它 spec 里的 `mcp_server` 对象。**添加MCP服务器** 的 **可视化** 表单字段与它一致，只是没有 `cwd`，`cwd` 只能在 **JSON** 模式里设置：
 
 <!-- generated:spec-fields mcp only=mcp_server -->
-_本表由 Halo 3.0.4 的 schema 生成。_
+_本表由 Halo 的 schema 生成。_
 
 ### `mcp_server` {#field-mcp-server}
 
@@ -124,7 +124,8 @@ requires:
 - `enabled: false` 会保留这一项，但只对这位数字人排除该服务器。
 - 声明的服务器没有安装、被关闭、等待登录或连接失败时，运行不会开始，**工作动态** 里会写明是哪个服务器。请在数字人的 **工具与资源** 里安装或打开它，或者在那里把它关掉。在聊天里，这样的服务器只是用不到。
 - 在服务器卡片上关掉的工具，在任何地方都不可用，数字人也一样。
-- AI 浏览器、终端、邮件等 Halo 内置工具不是 MCP 服务器：数字人通过 [`permissions`](/developers/digital-humans/spec#fields-top) 获得它们，写进 `requires.mcps` 没有作用。
+- AI 浏览器、终端、邮件等内置工具由 [`permissions`](/developers/digital-humans/spec#fields-top) 控制，不需要在 `requires.mcps` 中声明。
+- `image-gen` 和 `media` 可以由同名的已安装服务提供。把对应条目标为 `enabled: false` 也会关闭该数字人的内置后备工具。需要生成图片或理解音视频时，请检查[图片生成](/features/image-generation)和[音视频支持](/features/image-input#media)的配置。
 
 ## 相关页面 {#related}
 

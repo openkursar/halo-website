@@ -8,9 +8,9 @@ platforms: [server]
 
 # Halo Server quickstart
 
-Halo Server is the headless server form of Halo and the same app as the desktop one: it runs Halo's main process headless in a Linux container (`HALO_SERVER_MODE=1`), opens no window, and serves the HTTP API and WebSocket instead. Everything the desktop app can do, it can do.
+Halo Server is the headless server form of Halo and the same app as the desktop one: it runs Halo's main process headless in a Linux container (`HALO_SERVER_MODE=1`), opens no window, and serves the HTTP API and WebSocket instead. Use conversations, tasks and Digital Humans in a browser or call the API from your back end. The default server profile uses Custom API for models. After sign-in, check the engine in **Settings › Advanced** and connect a team gateway in **Settings › Federation Gateway**. **System** and **Remote Access** are desktop-only.
 
-After deploying, open its address in a browser and you get the same Halo interface as on the desktop; your back-end systems can call it through the API.
+**One instance shares one set of data.** The access password grants administrator privileges. Keep it on your back end and authenticate your users there. See the [integration guide](/en/server/integration).
 
 ## Before you start {#before-you-start}
 
@@ -18,7 +18,10 @@ You need a Linux server that runs Docker with at least 4–8 GB of memory, Node.
 
 ## 1. Build and run {#run}
 
-These are the shortest commands, the same as steps 1 and 2 of [Deploy with Docker](/en/server/deployment-docker); data is written to the mounted `/srv/halo-data`:
+Build on Linux x64 with Node.js 22.14.0 or later. Supply these variables through your deployment platform's secret manager or export them in your current shell. Each `-e` reads the environment variable of the same name.
+
+- `HALO_REMOTE_PASSWORD`: generate one with `openssl rand -hex 24` and store it securely. There is no default password.
+- `HALO_AI_API_URL`, `HALO_AI_API_KEY`, `HALO_AI_MODEL`: the base URL (for example `https://ai-gateway.example.com/v1`), key and model ID for your OpenAI-compatible gateway.
 
 ```bash
 git clone https://github.com/openkursar/hello-halo.git
@@ -27,26 +30,29 @@ npm ci
 npm run build:server
 docker build -t halo-server deploy/server
 
+: "${HALO_REMOTE_PASSWORD:?Export a random access password}"
+: "${HALO_AI_API_URL:?Export your gateway base URL}"
+: "${HALO_AI_API_KEY:?Export your gateway API key}"
+: "${HALO_AI_MODEL:?Export your model ID}"
 docker run -d --name halo-server \
-  -p 8080:8080 \
+  -p 127.0.0.1:8080:8080 \
   -v /srv/halo-data:/data \
   -e HALO_DATA_DIR=/data \
-  -e HALO_REMOTE_PASSWORD=<YOUR_ACCESS_PASSWORD> \
+  -e HALO_REMOTE_PASSWORD \
   -e HALO_AI_PROVIDER=openai \
-  -e HALO_AI_API_URL=https://ai-gateway.example.com/v1 \
-  -e HALO_AI_API_KEY=<YOUR_API_KEY> \
-  -e HALO_AI_MODEL=<MODEL_NAME> \
+  -e HALO_AI_API_URL \
+  -e HALO_AI_API_KEY \
+  -e HALO_AI_MODEL \
   halo-server
 ```
 
-- `<YOUR_ACCESS_PASSWORD>`: a random password of 8–64 characters, for example the output of `openssl rand -hex 24`. The sign-in page does not accept fewer than 8 characters, so do not rely on the default.
-- `<YOUR_API_KEY>`, `<MODEL_NAME>`: the key and model name of your model gateway.
+Data persists in `/srv/halo-data` on the host. This example publishes the port only on that host. From another computer, use an HTTPS reverse proxy with WebSocket support or forward the port over SSH. Don't expose the plain HTTP port to the internet.
 
 For what each option does, the `docker compose` form and the base image, see [Deploy with Docker](/en/server/deployment-docker).
 
 ## 2. Open the interface {#open}
 
-Open `http://<HOST>:8080` in a browser and sign in with the access password. You see the same Halo interface as on the desktop: workspaces, tasks, Digital Humans and tool calls are all there.
+Open `http://127.0.0.1:8080` in a browser and sign in with the access password. You see the same Halo interface as on the desktop: workspaces, tasks, Digital Humans and tool calls are all there.
 
 ## 3. Verify the service {#verify}
 

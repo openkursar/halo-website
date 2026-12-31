@@ -53,7 +53,7 @@ const LABELS = {
     no: 'No',
     top: 'Top-level fields',
     seeBelow: 'see below',
-    generated: '_Generated from the schema of Halo {version}._',
+    generated: '_Generated from the Halo schema._',
     status: {
       'schema-only': '**No effect:** accepted, but nothing reads it.',
       'no-producer': '**No effect:** no event source produces this trigger.',
@@ -68,7 +68,7 @@ const LABELS = {
     no: '否',
     top: '顶层字段',
     seeBelow: '见下文',
-    generated: '_本表由 Halo {version} 的 schema 生成。_',
+    generated: '_本表由 Halo 的 schema 生成。_',
     status: {
       'schema-only': '**无效果：** 可以写，但不会被读取。',
       'no-producer': '**无效果：** 没有事件来源会触发它。',
@@ -171,7 +171,7 @@ function humanBlock(spec, type, options, locale, overlay, problems) {
   const line = ({ row, text, status }, field) =>
     `| ${field} | ${typeCell(row, labels)} | ${row.required ? labels.yes : labels.no} | ${cell(valuesCell(row))} | ${descriptionCell(text, status, labels)} |`
 
-  const out = [labels.generated.replace('{version}', spec.appVersion), '']
+  const out = [labels.generated, '']
   // With `only`, the top table holds the listed plain fields; listed groups get their own tables below.
   const top = shown.filter(({ row }) => row.path === rootOf(row.path) && (!only || (only.has(row.path) && !containers.has(row.path))))
   if (top.length) {
@@ -199,7 +199,7 @@ function agentBlock(spec, type, options, overlay, problems) {
   const rows = spec.fields[type]
   if (!rows) throw new Error(`unknown spec type "${type}"`)
   const only = options.only ? new Set(options.only.split(',')) : null
-  const out = [`Generated from the schema of Halo ${spec.appVersion}.`, '', '| Field | Type | Req | Default / values | Effect |', '|---|---|---|---|---|']
+  const out = ['Generated from the Halo schema.', '', '| Field | Type | Req | Default / values | Effect |', '|---|---|---|---|---|']
   for (const row of rows) {
     if (only && !only.has(rootOf(row.path))) continue
     const { text, status, hidden } = textFor(row, 'en', overlay, problems)

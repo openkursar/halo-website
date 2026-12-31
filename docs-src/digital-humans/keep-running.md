@@ -42,7 +42,7 @@ Halo 窗口在前台时，通知显示在 Halo 里面；不在前台时，用系
 ## 不在电脑旁时查看进度 {#away}
 
 - 用手机或别的电脑打开 Halo：见 [远程访问](/features/remote-access) 和 [在手机上用 Halo](/features/mobile)。
-- 让数字人把结果发到企业微信、飞书或微信，问题也会私聊发给你：见 [消息通道概览](/digital-humans/channels)。
+- 让数字人把结果发到企业微信、飞书或微信，见 [消息通道概览](/digital-humans/channels)。出门前先私聊一次机器人，确认[谁能收到并回答问题](/digital-humans/permissions#questions)。
 
 ## 一个机器人只在一台电脑上用 {#one-computer}
 

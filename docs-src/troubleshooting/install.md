@@ -15,7 +15,7 @@ Halo 还没装好或打不开时没法问 Halo，按下面的情况逐项排查�
 | 系统 | 要求 | 不满足时 |
 |---|---|---|
 | macOS | macOS 12 或更新，Apple 芯片或 Intel | 更旧的 Mac 请继续使用 Halo 2.x |
-| Windows | 64 位（x64） | 没有 ARM 版 |
+| Windows | Windows 10 及以上，64 位（x64） | 没有 ARM 版 |
 | Linux | 64 位（x64），glibc 2.34 或更新（比如 Ubuntu 22.04、Debian 12） | glibc 更旧的系统请继续使用 2.1.15 |
 
 ## Mac 提示「无法打开」或「无法验证开发者」 {#macos-blocked}
@@ -28,13 +28,13 @@ Halo 还没装好或打不开时没法问 Halo，按下面的情况逐项排查�
 
 ## Windows 提示「Windows 已保护你的电脑」 {#smartscreen}
 
-Windows 安装程序没有代码签名，SmartScreen 会拦一下。点 **更多信息**，再点 **仍要运行**。
+SmartScreen 可能拦下未签名的程序。先核对来源，只在确认是官方或组织指定的安装包后，才点 **更多信息 › 仍要运行**。来源不明就取消，重新下载。
 
 ## Windows 第一次打开显示「需要首次设置」 {#git-bash}
 
 Halo 要用 Git Bash 来运行命令（比如 git、npm、pip）。电脑上没有找到时，第一次打开会显示这个页面：
 
-- 选 **自动下载并安装**（推荐），点 **继续**。安装包里自带 Git Bash，不用联网；显示「初始化完成」后就进入 Halo。
+- 选 **自动下载并安装**（推荐），点 **继续**。这表示本机和自带的 Git Bash 都不可用，补装时请保持联网。看到「初始化完成」后会自动进入下一步。
 - 选 **跳过,稍后手动安装** 也能用，但 AI 不能运行系统命令，只能聊天和写文件。
 
 ### 显示「初始化失败」 {#git-bash-failed}
@@ -49,8 +49,8 @@ Halo 进入「功能受限模式」，工作区页面顶部显示「未安装命
 
 ## Linux：AppImage 打不开 {#linux}
 
-- 只有 x64 的 AppImage，没有 deb 或 rpm。
-- 下载后先给文件加上可执行权限：在终端里运行 `chmod +x Halo-*.AppImage`，或者在文件属性里勾选「允许作为程序执行」，再双击打开。
+- 核对架构。`uname -m` 显示 `x86_64` 用 x64，`aarch64` 需要对应的 arm64 包。参见 [Linux 安装](/getting-started/install#install-linux)。
+- 在下载文件的属性里勾选「允许作为程序执行」，再双击打开。
 - 打开后马上退出，先看系统的 glibc 版本是否满足 [系统要求](#requirements)。
 - 在 Linux 上，关掉窗口就会退出 Halo，数字人的定时任务也会停下。
 

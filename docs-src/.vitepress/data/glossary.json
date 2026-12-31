@@ -1,6 +1,6 @@
 {
  "version": 1,
- "source": "hello-halo v3.0.4 locales",
+ "source": "hello-halo locales",
  "terms": [
   {
    "id": "workspace",
@@ -250,8 +250,8 @@
      "zh": "团队协作"
     }
    ],
-   "zh_def": "输入框 ＋ 里按会话开关的能力。AI 可以请你打开，但不能自己打开。",
-   "en_def": "Per-conversation switches in the composer ＋. The AI can ask you to turn one on but cannot turn it on itself.",
+   "zh_def": "在工作区会话里，点输入框旁的 ＋ 可以查看 AI 能做什么。网页控制、团队协作等内置能力由 AI 按需调用，不用逐项打开。数字人可用的能力在它自己的设置里选。",
+   "en_def": "In a workspace conversation, select ＋ next to the message box to see what the AI can do. It uses built-in capabilities such as Web Control and Team Collaboration as needed. Choose what a Digital Human can use in its own settings.",
    "page": "features/capabilities",
    "avoid_zh": "工具集、插件",
    "avoid_en": "toolsets, plugins",
@@ -306,6 +306,23 @@
    ],
    "zh_def": "通过 Model Context Protocol 接入的外部工具服务。",
    "en_def": "An external tool server connected through the Model Context Protocol.",
+   "page": "features/mcp",
+   "avoid_zh": "",
+   "avoid_en": "",
+   "note": ""
+  },
+  {
+   "id": "tool-loading",
+   "zh": "工具加载",
+   "en": "tool loading",
+   "ui": [
+    { "key": "Halo SDK tool loading", "en": "Halo SDK tool loading", "zh": "Halo SDK 工具加载" },
+    { "key": "Always loaded", "en": "Always loaded", "zh": "始终加载" },
+    { "key": "On demand", "en": "On demand", "zh": "按需" },
+    { "key": "Capability description", "en": "Capability description", "zh": "能力描述" }
+   ],
+   "zh_def": "决定 Halo SDK 何时读取 MCP 工具的详细说明。默认「始终加载」；选「按需」后，AI 先看服务的能力描述，需要时再查具体工具。这个设置不改变连接状态或工具权限。",
+   "en_def": "When Halo SDK reads detailed descriptions of MCP tools. The default is Always loaded. With On demand, the AI sees a service description first and looks up individual tools as needed. This doesn’t change the connection or tool permissions.",
    "page": "features/mcp",
    "avoid_zh": "",
    "avoid_en": "",
@@ -517,7 +534,7 @@
    "page": "features/ai-browser",
    "avoid_zh": "爬虫",
    "avoid_en": "scraper",
-   "note": "The composer switch that enables it is 网页控制 / Web Control."
+   "note": "Listed under 网页控制 / Web Control in workspace conversations."
   },
   {
    "id": "ai-terminal",
@@ -847,6 +864,54 @@
    "note": ""
   },
   {
+   "id": "load-balancing-group",
+   "zh": "负载均衡组",
+   "en": "load-balancing group",
+   "ui": [
+    { "key": "Create Load-Balancing Group", "en": "Create Load-Balancing Group", "zh": "创建负载均衡组" },
+    { "key": "Use in order", "en": "Use in order", "zh": "优先使用" },
+    { "key": "Spread across accounts", "en": "Spread across accounts", "zh": "分散使用" }
+   ],
+   "zh_def": "把几个账号下的模型放在一起，按顺序选用，或让新会话分散到不同账号。遇到配额用完或服务故障时，Halo 会尝试组内其他模型。切换后，处理会话的服务商和费用可能变化。",
+   "en_def": "A set of models Halo can try in order or spread new conversations across. If a service fails or runs out of quota, Halo tries another model in the group. This can change which provider receives your conversation and what you pay.",
+   "page": "features/load-balancing",
+   "avoid_zh": "",
+   "avoid_en": "",
+   "note": ""
+  },
+  {
+   "id": "model-assignments",
+   "zh": "模型分配",
+   "en": "model assignments",
+   "ui": [
+    { "key": "Configure model assignments", "en": "Configure model assignments", "zh": "配置模型分配" },
+    { "key": "Inherit parent Agent", "en": "Inherit parent Agent", "zh": "继承父 Agent" },
+    { "key": "AI selects by task", "en": "AI selects by task", "zh": "AI 按任务选择" }
+   ],
+   "zh_def": "决定新建的子 Agent 用哪个模型。默认沿用分派任务的 Agent 的模型，也可以让 AI 根据你写的用途来选。主会话的模型不变。",
+   "en_def": "How new subagents get their models. By default they use the model of the agent that delegated the work. You can let the AI choose based on the purposes you describe. The main conversation keeps its model.",
+   "page": "features/multi-model",
+   "avoid_zh": "",
+   "avoid_en": "",
+   "note": ""
+  },
+  {
+   "id": "image-generation",
+   "zh": "图片生成",
+   "en": "image generation",
+   "ui": [
+    { "key": "Image generation", "en": "Image generation", "zh": "图片生成" },
+    { "key": "Add image source", "en": "Add image source", "zh": "添加图片来源" },
+    { "key": "Image model", "en": "Image model", "zh": "图片模型" }
+   ],
+   "zh_def": "让 Halo 根据描述画图，或按要求修改已有图片。图片模型可以单独配置，移除图片来源不会断开对话账号。",
+   "en_def": "Ask Halo to create an image from a description or edit an existing one. You can configure the image model separately. Removing an image source leaves your chat accounts connected.",
+   "page": "features/image-generation",
+   "avoid_zh": "",
+   "avoid_en": "",
+   "note": ""
+  },
+  {
    "id": "deep-thinking",
    "zh": "深度思考",
    "en": "Deep Thinking",
@@ -893,8 +958,8 @@
      "zh": "AI Agent 引擎"
     }
    ],
-   "zh_def": "驱动 AI 干活的运行时：默认是 Claude Code SDK，另有 Halo SDK、Codex SDK 和 DeepSeek dsh（后三个为实验性）。",
-   "en_def": "The runtime that drives the AI's work: Claude Code SDK by default, plus Halo SDK, Codex SDK and DeepSeek dsh (the last three are experimental).",
+   "zh_def": "负责把模型的指令变成实际操作，例如读文件、运行命令。默认是 Halo SDK，其他选项包括 Claude Code、Codex 和 DeepSeek dsh。更改默认引擎只影响新会话和新任务。",
+   "en_def": "The software that carries out a model’s instructions, such as reading files or running commands. Halo SDK is the default. Other options include Claude Code, Codex and DeepSeek dsh. Changing the default affects only new conversations and tasks.",
    "page": "features/agent-engines",
    "avoid_zh": "",
    "avoid_en": "",
@@ -929,8 +994,8 @@
      "zh": "操作 Halo"
     }
    ],
-   "zh_def": "一项能力：打开后，AI 可以通过 Halo 自己的接口替你改设置、管理工作区和数字人。",
-   "en_def": "A capability that lets the AI change settings and manage workspaces and Digital Humans through Halo's own API.",
+   "zh_def": "让 AI 通过 Halo 自己的接口替你改设置、管理工作区和数字人。在工作区会话里可以直接提出要求，例如「帮我建一个每周写周报的数字人」。",
+   "en_def": "Lets the AI use Halo’s own API to change settings and manage workspaces and Digital Humans. In a workspace conversation, try “Create a Digital Human that writes my weekly report.”",
    "page": "features/operate-halo",
    "avoid_zh": "",
    "avoid_en": "",
@@ -975,7 +1040,7 @@
    "page": "features/conversations",
    "avoid_zh": "",
    "avoid_en": "",
-   "note": "Halo SDK engine only in 3.0.4 (inventory area 01)."
+   "note": ""
   },
   {
    "id": "processing-notice",

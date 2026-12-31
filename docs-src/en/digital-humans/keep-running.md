@@ -42,7 +42,7 @@ When the Halo window is in front, the notice appears inside Halo; otherwise you 
 ## Checking progress when you're away {#away}
 
 - Open Halo from your phone or another computer: see [Remote Access](/en/features/remote-access) and [Halo on your phone](/en/features/mobile).
-- Have Digital Humans post results to WeCom, Feishu or WeChat, where their questions also reach you in a direct chat: see [Message channels overview](/en/digital-humans/channels).
+- Have Digital Humans post results to WeCom, Feishu or WeChat. See [Message channels overview](/en/digital-humans/channels). Before you leave, message the bot privately and check [who can receive and answer questions](/en/digital-humans/permissions#questions).
 
 ## Use one bot on one computer only {#one-computer}
 

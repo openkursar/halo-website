@@ -39,22 +39,26 @@ The `Dockerfile` starts from the public image `python:3.12-slim-bookworm` (Debia
 Mount a local folder as the persistent data volume and set the access password and model through environment variables:
 
 ```bash
+: "${HALO_REMOTE_PASSWORD:?Export a random access password}"
+: "${HALO_AI_API_URL:?Export your gateway base URL}"
+: "${HALO_AI_API_KEY:?Export your gateway API key}"
+: "${HALO_AI_MODEL:?Export your model ID}"
 docker run -d \
   --name halo-server \
-  -p 8080:8080 \
+  -p 127.0.0.1:8080:8080 \
   -v /srv/halo-data:/data \
   -e HALO_DATA_DIR=/data \
-  -e HALO_REMOTE_PASSWORD=<YOUR_ACCESS_PASSWORD> \
+  -e HALO_REMOTE_PASSWORD \
   -e HALO_AI_PROVIDER=openai \
-  -e HALO_AI_API_URL=https://ai-gateway.example.com/v1 \
-  -e HALO_AI_API_KEY=<YOUR_API_KEY> \
-  -e HALO_AI_MODEL=<MODEL_NAME> \
+  -e HALO_AI_API_URL \
+  -e HALO_AI_API_KEY \
+  -e HALO_AI_MODEL \
   halo-server:latest
 ```
 
-- `<YOUR_ACCESS_PASSWORD>`: a random password of 8–64 characters, for example the output of `openssl rand -hex 24`. The sign-in page does not accept fewer than 8 characters.
-- `<YOUR_API_KEY>`, `<MODEL_NAME>`: the key and model name of your model gateway.
-- `-p 8080:8080`: maps the container's `8080` (the `PORT` default) to the host.
+- `HALO_REMOTE_PASSWORD`: a random password of 8–64 characters, for example the output of `openssl rand -hex 24`. There is no default password on first startup.
+- `HALO_AI_API_URL`, `HALO_AI_API_KEY`, `HALO_AI_MODEL`: the base URL, key and model ID for your OpenAI-compatible gateway.
+- `-p 127.0.0.1:8080:8080`: only the host can reach this port. Use an HTTPS reverse proxy with WebSocket support for other computers rather than exposing plain HTTP.
 - `-v /srv/halo-data:/data` with `-e HALO_DATA_DIR=/data`: data goes to the mounted volume and survives a rebuilt container. Global skills, the AI engine's conversation records and the built-in browser profile go to `/data/home` too.
 - The image already sets `HALO_SERVER_MODE=1`.
 
@@ -70,7 +74,7 @@ Halo Server runs the full Electron (Chromium) main process and needs a fair amou
 
 ## 3. Run with docker compose {#compose}
 
-The repository's `deploy/server/docker-compose.yml` works as is: after building the bundle, set the password and model values in it and run `docker compose up -d` in `deploy/server`. The equivalent configuration:
+Use Compose instead of `docker run`, not alongside it. The repository's `deploy/server/docker-compose.yml` requires `HALO_REMOTE_PASSWORD`, contains example model values and publishes on all interfaces. This alternative binds only to host loopback and reuses the data directory and environment variables above. Save it as `compose.yaml` in a separate directory and run the command there.
 
 ```yaml
 services:
@@ -79,16 +83,16 @@ services:
     container_name: halo-server
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
-      - ./data:/data
+      - /srv/halo-data:/data
     environment:
       HALO_DATA_DIR: /data
-      HALO_REMOTE_PASSWORD: <YOUR_ACCESS_PASSWORD>
+      HALO_REMOTE_PASSWORD: "${HALO_REMOTE_PASSWORD:?required}"
       HALO_AI_PROVIDER: openai
-      HALO_AI_API_URL: https://ai-gateway.example.com/v1
-      HALO_AI_API_KEY: <YOUR_API_KEY>
-      HALO_AI_MODEL: <MODEL_NAME>
+      HALO_AI_API_URL: "${HALO_AI_API_URL:?required}"
+      HALO_AI_API_KEY: "${HALO_AI_API_KEY:?required}"
+      HALO_AI_MODEL: "${HALO_AI_MODEL:?required}"
     mem_limit: 8g
 ```
 
@@ -125,7 +129,7 @@ Output:
 ```
 
 ::: done
-Open `http://<HOST>:8080` in a browser and sign in with the access password. When you see the same Halo interface as on the desktop, the deployment works.
+Open `http://127.0.0.1:8080` in a browser and sign in with the access password. When you see the same Halo interface as on the desktop, the deployment works.
 :::
 
 Read the logs. On start the container lists any shared libraries it is missing, which helps when you change the base image:

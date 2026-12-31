@@ -14,7 +14,7 @@ A Digital Human is an AI member that works on its own: on a schedule, when an ev
 | Part | What it holds | More |
 |---|---|---|
 | Spec | Its instructions (`system_prompt`), triggers, settings form, capabilities and dependencies, in one `spec.yaml` with `type: automation` | [Spec reference](/en/developers/digital-humans/spec) |
-| Workspace | Its working directory: the files it reads and writes, and its skills under `.claude/skills/` | [Writing skills](/en/developers/skills) |
+| Workspace | Its working directory: the files it reads and writes, and its skills under `.agents/skills/` | [Writing skills](/en/developers/skills) |
 | Memory | A `memory.md` file kept in Halo's data folder, not in the working directory, loaded every time it starts working unless its memory is turned off | [Memory](/en/developers/digital-humans/production#memory) |
 | Work activity | One record per run: its reports, outputs and questions | [Manage Digital Humans](/en/digital-humans/manage#work-activity) |
 | Threads | Its chats: the main thread, threads created through the API, and one per bot chat | [One thread per user](/en/developers/api/recipes#thread-per-user) |
@@ -46,10 +46,10 @@ When a run starts, the Digital Human gets:
 - its memory file;
 - what started it. For a webhook that is the request's `path`, `method`, `body` and `query`; for a file change, the file's path and the kind of change. Request headers and the caller's address are left out.
 - its tools:
-  - always: `report_to_user`, web search, Halo's own documentation and on-device text recognition (OCR), plus notifications through the channels set up in **Settings › Message Channels**;
-  - by permission: AI Browser, terminal, email, IM push, and, when turned on, Operate Halo and Conversation Collaboration;
-  - the MCP servers listed in `requires.mcps`;
-  - every skill in its workspace and in the global scope.
+  - `report_to_user`, Halo's documentation and on-device text recognition (OCR), plus notifications through the channels set up in **Settings › Message Channels**;
+  - Operate Halo by default for the owner's own Digital Human. AI Browser, terminal, email, IM push, web search and Conversation Collaboration depend on permissions. Some also require setup;
+  - connected MCP servers listed in `requires.mcps`;
+  - active workspace and global skills. Only dependencies declared in `requires.skills` travel with a Digital Human when you share it.
 
 ## Ask Halo, or write the spec {#ask-or-write}
 

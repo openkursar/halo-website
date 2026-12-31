@@ -8,14 +8,14 @@ related: [advanced/security, advanced/deployment, server/, troubleshooting/diagn
 
 # 管理员与 IT
 
-要在公司里推广 Halo 3.0.4，这里按顺序整理了你会遇到的问题：先回答安全评审，再看怎样部署到多台电脑、接入公司的模型网关和代理、管理更新和私有商店。需要不带界面、长期在线的部署时，看 Halo Server；排查问题时，看日志和诊断。
+要在公司里推广 Halo，这里按顺序整理了你会遇到的问题：先回答安全评审，再看怎样部署到多台电脑、接入公司的模型网关和代理、管理更新和私有商店。需要不带界面、长期在线的部署时，看 Halo Server；排查问题时，看日志和诊断。
 
 ## 安全评审 {#security-review}
 
-[安全、隐私与数据流](/advanced/security)：安全评审需要的事实都在这一页，包括 Halo 会连接的每个对象和你能怎样控制。先记住这几点：
+[安全、隐私与数据流](/advanced/security)：先确认聊天模型、图片生成、第三方工具和远程访问分别把哪些数据发到哪里。审查时重点看以下几项：
 
 - **在本机运行**：对话、文件、记忆和密钥都存在用户自己的电脑上，Halo 没有保存这些内容的云端。发出去的主要是给所选模型服务商的对话内容，见[数据流](/advanced/security#data-flow)。
-- **凭据明文存放**：公开版把 API Key 和令牌以明文存在本机配置文件里，界面上始终显示为 `***`，见[密钥和凭据](/advanced/security#credentials)。
+- **凭据明文存放**：公开版把 API Key 和令牌以明文存在本机配置文件里，即使界面显示 `***`，也要保护配置目录和备份，见[密钥和凭据](/advanced/security#credentials)。
 - **工具不逐次确认**：用户本人使用时，AI 执行工具不会每次征求确认；对 IM 访客和其他电脑上的同事另有限制，见[AI 权限](/advanced/security#tool-permissions)。
 - **远程访问等于完全控制**：打开 **远程访问** 后，知道访问密码的人就能完全控制这台电脑上的 Halo，见[远程访问的风险](/advanced/security#remote-access)。
 - **使用统计**：公开版会发送使用事件（不含消息文字），设置里没有关闭开关，见[数据流](/advanced/security#data-flow)。
@@ -25,7 +25,7 @@ related: [advanced/security, advanced/deployment, server/, troubleshooting/diagn
 - [批量部署](/advanced/deployment)：给很多台电脑装 Halo 前，先确认系统要求、安装包和首次启动时的默认设置。
 - [更新 Halo](/advanced/updates)：Halo 怎样自动检查和下载更新，Windows 的快速更新和强制更新怎样进行。
 - [数据与配置位置](/advanced/config-paths)：在每个系统上，Halo 的数据、配置、日志和技能放在哪个文件夹，备份和清理前先看这里。
-- [换电脑迁移](/advanced/migrate)：员工换电脑时要拷贝哪两个文件夹、哪些要重新登录，或只带走某个数字人。
+- [换电脑迁移](/advanced/migrate)：员工换电脑时如何带走数据和个人技能、哪些账号要重新登录，或只带走某个数字人。
 
 ## 网络 {#network}
 

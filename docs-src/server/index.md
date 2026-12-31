@@ -8,9 +8,9 @@ platforms: [server]
 
 # Halo Server 快速开始
 
-Halo Server 是 Halo 的无头服务端形态，和桌面版是同一套应用：它在 Linux 容器里以无头模式运行 Halo 主进程（`HALO_SERVER_MODE=1`），不打开窗口，改为提供 HTTP API 和 WebSocket。桌面版的能力它都有。
+Halo Server 是 Halo 的无头服务端形态，和桌面版是同一套应用：它在 Linux 容器里以无头模式运行 Halo 主进程（`HALO_SERVER_MODE=1`），不打开窗口，改为提供 HTTP API 和 WebSocket。你可以在浏览器里使用会话、任务和数字人，或由后台系统调用 API。默认服务端配置使用自定义 API 接入模型，登录后可以在 **设置 › 高级** 查看引擎，在 **设置 › 联邦网关** 连接团队网关。**系统** 和 **远程访问** 只在桌面端显示。
 
-部署后用浏览器打开地址，看到的就是和桌面版一样的 Halo 界面；你的后台系统也可以通过 API 调用它。
+**一个实例是一套共享数据。** 访问密码授予管理权限，不要把它分发给业务用户。多人使用时，由你自己的后端鉴权，参见[集成指南](/server/integration)。
 
 ## 开始之前 {#before-you-start}
 
@@ -18,7 +18,10 @@ Halo Server 是 Halo 的无头服务端形态，和桌面版是同一套应用�
 
 ## 1. 构建并运行 {#run}
 
-下面是最短的命令，与 [Docker 部署](/server/deployment-docker) 的第 1、2 步相同，数据写在挂载的 `/srv/halo-data` 中：
+在 Linux x64 主机上用 Node.js 22.14.0 或更高版本构建。先通过部署平台的密钥管理功能，或在当前终端中导出以下变量。命令中的 `-e` 直接读取同名环境变量。
+
+- `HALO_REMOTE_PASSWORD`：用 `openssl rand -hex 24` 生成并妥善保存。没有默认密码。
+- `HALO_AI_API_URL`、`HALO_AI_API_KEY`、`HALO_AI_MODEL`：OpenAI 兼容网关的完整基础地址（例如 `https://ai-gateway.example.com/v1`）、密钥和模型 ID。
 
 ```bash
 git clone https://github.com/openkursar/hello-halo.git
@@ -27,26 +30,29 @@ npm ci
 npm run build:server
 docker build -t halo-server deploy/server
 
+: "${HALO_REMOTE_PASSWORD:?请导出随机访问密码}"
+: "${HALO_AI_API_URL:?请导出网关地址}"
+: "${HALO_AI_API_KEY:?请导出网关密钥}"
+: "${HALO_AI_MODEL:?请导出模型 ID}"
 docker run -d --name halo-server \
-  -p 8080:8080 \
+  -p 127.0.0.1:8080:8080 \
   -v /srv/halo-data:/data \
   -e HALO_DATA_DIR=/data \
-  -e HALO_REMOTE_PASSWORD=<YOUR_ACCESS_PASSWORD> \
+  -e HALO_REMOTE_PASSWORD \
   -e HALO_AI_PROVIDER=openai \
-  -e HALO_AI_API_URL=https://ai-gateway.example.com/v1 \
-  -e HALO_AI_API_KEY=<YOUR_API_KEY> \
-  -e HALO_AI_MODEL=<MODEL_NAME> \
+  -e HALO_AI_API_URL \
+  -e HALO_AI_API_KEY \
+  -e HALO_AI_MODEL \
   halo-server
 ```
 
-- `<YOUR_ACCESS_PASSWORD>`：8–64 位的随机密码，例如 `openssl rand -hex 24` 的输出。登录页不接受少于 8 位的密码，所以不要依赖默认值。
-- `<YOUR_API_KEY>`、`<MODEL_NAME>`：你的模型网关的密钥和模型名。
+数据保存在宿主机的 `/srv/halo-data`。示例只在宿主机本地开放端口；从其他电脑访问，请设置支持 WebSocket 的 HTTPS 反向代理，或先建立 SSH 端口转发。不要直接把明文 HTTP 端口暴露到公网。
 
 每个参数的含义、`docker compose` 写法和基础镜像见 [Docker 部署](/server/deployment-docker)。
 
 ## 2. 打开管理界面 {#open}
 
-用浏览器打开 `http://<HOST>:8080`，输入访问密码登录。你看到的是和桌面版一样的 Halo 界面：工作区、任务、数字人和工具调用都在。
+用浏览器打开 `http://127.0.0.1:8080`，输入访问密码登录。你看到的是和桌面版一样的 Halo 界面：工作区、任务、数字人和工具调用都在。
 
 ## 3. 验证服务 {#verify}
 

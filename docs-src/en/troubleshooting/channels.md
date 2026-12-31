@@ -11,7 +11,7 @@ related: [digital-humans/channels, digital-humans/wecom-bot, digital-humans/feis
 ::: say
 > My WeCom bot stopped replying. Can you check what's wrong?
 
-Halo works through the official troubleshooting guide and asks you what you see, step by step. With **Operate Halo** on (**＋ › Capabilities** in the message box), it can also check the bot's connection status itself and reconnect it if needed.
+Ask in a regular workspace conversation. Include the bot’s name, whether you sent a direct or group message, and when you sent it. Halo can check the connection as needed without a switch in **＋**. Keep bot secrets out of chat.
 :::
 
 ## First: did "已收到，正在处理…" arrive? {#processing-notice}
@@ -19,7 +19,7 @@ Halo works through the official troubleshooting guide and asks you what you see,
 The **Processing Notice** is on by default: if the Digital Human hasn't replied within 5 seconds, the bot first sends "已收到，正在处理…" ("Received, working on it…").
 
 - **You got it**: the message reached the Digital Human and it's working. Give it a moment; if nothing follows, see [The message arrived but there's no reply](#no-answer).
-- **You didn't**: the message never reached Halo. Start from [step 1](#halo-running).
+- **You didn’t**: check the [conversation history](#no-answer). If the message is there, it reached Halo. If it’s missing, start at [step 1](#halo-running).
 
 With **Streaming** on, the line appears right away inside the reply being written (WeCom shows "ℹ️ 已收到，正在处理…"). With the **Processing Notice** off and Streaming off, it isn't sent.
 
@@ -64,7 +64,7 @@ With **Permission Control** on and no owner yet, the bot does nothing in groups 
 
 ## The message arrived but there's no reply {#no-answer}
 
-1. Open the Digital Human, switch to the **IM sessions** tab, find the contact, and check whether the message and a reply are in the conversation.
+1. Open the Digital Human linked to the bot. Under **IM / Remote**, find the contact or group and check the time, incoming message and reply. If a team handles the conversation, click **Open team task**. If a reply is already there, check the channel connection and delivery errors before repeating the task.
 2. If it's been replying for a long time without finishing, click **Stop generation**, then resend from the chat app; you can also send `/stop` in the chat.
 3. If it replies "The model returned an empty response. Please send your message again.", resend.
 4. If the Digital Human's AI model has a problem (an invalid key, used-up quota), it can't reply either. Chat with it in Halo to see, and look up the error in [Error messages](/en/troubleshooting/common-errors).
@@ -101,7 +101,7 @@ More in [Feishu Bot](/en/digital-humans/feishu-bot#troubleshooting).
 More in [WeChat Bot](/en/digital-humans/personal-wechat#troubleshooting).
 
 ::: done
-You message the bot from the chat app and it replies; the conversation shows up in the Digital Human's **IM sessions**.
+You message the bot from the chat app and it replies; the conversation shows up in the Digital Human’s **IM / Remote** tab.
 :::
 
 ## Next steps {#next-steps}

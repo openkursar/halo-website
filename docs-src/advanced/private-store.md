@@ -13,7 +13,7 @@ related: [digital-humans/store, developers/dhp, advanced/security]
 
 Halo 会把这个地址加进 **设置 › 应用商店**，之后在 [商店](/digital-humans/store) 里就能看到这个源里的数字人和技能。它也能帮你开关、移除来源。
 
-**前提**：在输入框 **＋ › 能力** 里打开 **操作 Halo**。AI 加来源时不会弹确认框。
+普通对话会按需使用 **操作 Halo**。先核对来源网址；如果需要 API 密钥，请在设置里自己填写，不要发进对话。
 :::
 
 ## 开始之前 {#before-you-start}

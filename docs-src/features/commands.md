@@ -21,8 +21,8 @@ related: [features/conversations, digital-humans/channels, features/code-review]
 
 | AI Agent 引擎 | / 菜单 |
 |---|---|
-| Claude Code SDK（默认） | 列出引擎报告的命令和你的技能 |
-| Halo SDK <Badge type="warning" text="实验性" /> | 列出引擎报告的命令和你的技能 |
+| Halo SDK（默认） | 列出引擎报告的命令和技能 |
+| Claude Code | 列出引擎报告的命令和技能 |
 | Codex SDK、DeepSeek dsh | 不报告命令，不出现菜单 |
 
 想知道现在有哪些命令，输入 **/** 看列表：
@@ -33,7 +33,7 @@ related: [features/conversations, digital-humans/channels, features/code-review]
 - 新会话在第一条回复之前，列表可能是空的，或者全部显示为 **内置**。第一条回复到达后会更新。
 - 在目标模式里选命令，会退出目标模式。
 
-`/compact` 这类命令只有引擎在列表里报告了才有。用它手动压缩上下文时，对话里会出现「上下文已智能压缩」，不带 token 数；自动压缩时会带上数量。
+`/compact` 这类命令只有引擎在列表里报告了才有。手动压缩时，**工作经过** 里显示「上下文已压缩」；自动压缩时显示「上下文已自动压缩」。历史消息还在，可以[跳回以前的提问](/features/conversations#find-my-messages)。
 
 在 Halo 窗口里，`/halo-stop`、`/halo-clear` 这些 IM 命令不起作用：
 
@@ -75,7 +75,7 @@ related: [features/conversations, digital-humans/channels, features/code-review]
 
 ### 回答数字人的提问：直接回复，没有命令 {#answer-in-im}
 
-3.0.4 没有 `/answer` 命令。旧文档里教的「`/answer` 加编号和选项」已经不能用了。
+直接回复选项或自己的答案，不要加 `/answer` 或问题编号。
 
 数字人需要你拍板时，问题会发到你和机器人的私聊里。开头是「「名字」的任务需要你决定：…」，后面列出 A、B 等选项，最后一行是「直接回复我就行，也可以在 Halo 里回答。」
 
@@ -101,7 +101,7 @@ related: [features/conversations, digital-humans/channels, features/code-review]
 |---|---|---|---|
 | <kbd>⌘</kbd> <kbd>T</kbd> | <kbd>Ctrl</kbd> <kbd>T</kbd> | 在画布里新开一个 [AI 浏览器](/features/ai-browser) 标签页 | 会话页，画布关着也能用 |
 | <kbd>⌘</kbd> <kbd>W</kbd> | <kbd>Ctrl</kbd> <kbd>W</kbd> | 关闭当前画布标签页 | 画布打开时 |
-| <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>W</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd> | 关闭全部画布标签页 | 画布打开时 |
+| <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>W</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd> | 批量关闭画布标签页，[AI 在用的标签有单独规则](/features/files-and-canvas#ai-tabs) | 画布打开时 |
 | <kbd>⌃</kbd> <kbd>Tab</kbd> / <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Tab</kbd> | <kbd>Ctrl</kbd> <kbd>Tab</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Tab</kbd> | 下一个 / 上一个画布标签页 | 画布打开时 |
 | <kbd>⌘</kbd> <kbd>1</kbd>–<kbd>9</kbd> | <kbd>Ctrl</kbd> <kbd>1</kbd>–<kbd>9</kbd> | 跳到第 1–9 个画布标签页 | 画布打开时 |
 | <kbd>Esc</kbd> | <kbd>Esc</kbd> | 收起画布，回到对话 | 画布打开，且画布里的菜单或查看器没有先用掉这一下 |

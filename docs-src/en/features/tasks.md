@@ -29,8 +29,10 @@ The panel lists items from every workspace, not only the current one. The deskto
 
 With nothing in it, the panel shows "No active tasks" and "Tasks and pinned conversations appear here".
 
-::: info Coming from 2.x
-2.x kept pinned conversations inside the conversation list. Since 3.0 they live in the task panel on the nav rail, together with running work.
+::: tip Where to pick up your work
+- For running replies or questions across workspaces, open **Tasks**.
+- To revisit a project, expand **Pinned** or [Categories](/en/features/conversations#categories) in the conversation list. Removing a conversation from a category doesn't stop the task.
+- For a live page or terminal, return to the workspace, click **Expand canvas** and look for [tabs with a dot](/en/features/files-and-canvas#ai-tabs). The task panel isn't a process list.
 :::
 
 ## The three groups {#groups}
@@ -83,7 +85,7 @@ Click a row in the task panel and Halo takes you back to that piece of work:
 | Conversation | That conversation. If it is in another workspace, Halo switches to that workspace first |
 | Digital Human chat | Your chat with that Digital Human |
 | Digital Human run | That Digital Human's **Work activity** under **Digital Humans › My Digital Humans**. If it is waiting for you, Halo jumps straight to the question; answer it and click **Submit and continue this work** |
-| Team | That team's workbench under **Digital Humans › Teams** |
+| Team | The team task conversation where your decision is needed. If Halo can't open that task, it takes you to the team page |
 
 To see every question from your Digital Humans and teams at once, open **Digital Humans › My Digital Humans** and click **Handle all (N)**, which opens "Needs my attention". See [Manage Digital Humans](/en/digital-humans/manage).
 
@@ -98,7 +100,7 @@ After you open a finished or failed conversation, it stays in the task panel for
 
 Digital Human runs and teams skip this step: once they are no longer running or waiting for you, they leave the panel right away, with no countdown.
 
-Halo saves finished-but-unseen conversations and the ones you chose to keep. Work that finished while Halo was closed or its window was hidden is still in Needs you after a restart. When a conversation, Digital Human or workspace is deleted, its items go too.
+Halo saves finished-but-unseen conversations and the ones you chose to keep. Work that finished while Halo was running with its window hidden is still in Needs you after a restart. When a conversation, Digital Human or workspace is deleted, its items go too.
 
 ## What the task panel doesn't do {#not-in-panel}
 

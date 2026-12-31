@@ -64,7 +64,7 @@ When the error is `404`, `model_not_found`, or "There's an issue with the select
 1. Open the model card next to the composer, click the model name and pick a model from the list.
 2. If a signed-in account's model list is out of date, click ↻ **Refresh Models** at the bottom of the model list.
 3. With a **Custom API** source, go to **Settings › AI Model**, click **Edit** on that provider's card, and check the **API URL** and model ID against the provider's documentation.
-4. If **Settings › Advanced › Claude CLI Integration** uses the **Claude CLI Default** config directory, settings in `~/.claude/settings.json` can override the model Halo picked; see [Overrides from a shared ~/.claude](/en/advanced/gateway-and-proxy#claude-cli-overrides).
+4. If **Settings › Advanced › Claude Code compatibility** uses the **Claude CLI Default** config directory, settings in `~/.claude/settings.json` can override the model Halo picked; see [Overrides from a shared ~/.claude](/en/advanced/gateway-and-proxy#claude-cli-overrides).
 
 ## Conversation too long {#context-too-long}
 
@@ -109,7 +109,7 @@ Errors while signing in with Claude, ChatGPT, GitHub Copilot and other accounts:
 | "OAuth token expired or invalid. Please login again." | The sign-in expired and the automatic refresh failed too | Sign in again with the same account; see [Connect an AI model › Troubleshooting](/en/getting-started/setup-ai#troubleshooting) |
 | "A different account was authorized. Add it as a new account instead." | While signing an account in again, the browser was signed in to a different account | Sign in with the original account; to use the new one, add it as a new account |
 | "Failed to bind 127.0.0.1:1455 or 1457" (ChatGPT) | ChatGPT sign-in receives its callback on these two local ports, and another program is using them, often a Codex sign-in in progress | Close the program that holds the ports, or let it finish signing in, then try again in Halo |
-| "CLI-delegated sources run on the Claude Code engine…" | A source signed in with **Claude Code CLI** only works on the default engine | Switch **Settings › Advanced › AI Agent Engine** back to **Claude Code SDK**; see [Agent engines](/en/features/agent-engines#differences) |
+| "CLI-delegated sources run on the Claude Code engine…" | **Claude Code CLI** credentials require the **Claude Code** engine | Pick another source to stay on the default Halo SDK. To keep CLI sign-in, connect Claude Code under **Settings › Advanced**, then click the model name in this conversation and choose Claude Code under **Advanced**. Changing the default does not change existing conversations. See [Agent engines](/en/features/agent-engines#differences) |
 
 For other sign-in problems, such as Halo still waiting after you finished signing in or a sign-in page that won't open, see [Connect an AI model › Troubleshooting](/en/getting-started/setup-ai#troubleshooting).
 

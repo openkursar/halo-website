@@ -51,7 +51,7 @@ You don't have to wait for Halo to finish. While it works, keep typing and sendi
 1. Type the extra detail, for example "only use the East region data", and send it. It appears under the running reply, marked **Queued**.
 2. Halo reads it as soon as it finishes its current step. The mark changes to **Appended**, and Halo carries on with the new instruction.
 
-A queued message can't carry images and can't be edited or withdrawn. If you press Stop before Halo reads it, it is marked **Stopped, not handled** and never runs. Details: [Conversations › Keep adding while Halo works](/en/features/conversations#queue).
+In a workspace chat you can paste a screenshot into a follow-up. If you stop a turn, check which messages say **Stopped, not handled** before resending. See [Keep adding while Halo works](/en/features/conversations#queue).
 
 ## Follow the progress of each task {#follow-progress}
 
@@ -90,9 +90,9 @@ When a job splits into parts that can run in parallel, or needs someone to revie
 ::: say
 > Put together a small team: one to research, one to write, one to review, and produce a competitor report
 
-Halo assembles a temporary team of 1–5 members and coordinates it itself, while the members work in the background. A panel such as "Team: name · 2/3 working" appears at the bottom of the conversation, one row per member with a status dot. Member reports arrive in the conversation, marked as sent by a team member.
+Halo coordinates the work while members run in the background. Look for **Temporary team** and **Team progress** above the composer. Members report back in chat. To change their assignments, tell the main chat; temporary members can't be messaged directly.
 
-**Prerequisite**: **Team Collaboration** is on under **＋ › Capabilities** in the composer. New conversations have it on by default (if you turned it off before, new conversations keep your last choice).
+Regular workspace conversations use **Team Collaboration** as needed. There's no switch to turn on. To use different models for research and review, configure [model assignments](/en/features/multi-model) in **Settings › AI Model**, then name the assignments in your request.
 :::
 
 - Click **Open team view** on the panel to follow the team in the canvas.

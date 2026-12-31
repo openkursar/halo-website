@@ -1,6 +1,6 @@
 ---
 title: "Operate Halo: let the AI manage your workspaces"
-description: Turn on Operate Halo and the AI can rename conversations, create workspaces, pause Digital Humans, bind knowledge bases and switch models in Halo for you.
+description: Ask Halo to rename conversations, create workspaces, check Digital Human runs, connect knowledge bases and switch models. See what still needs your input.
 type: how-to
 audience: [office]
 since: "3.0"
@@ -14,44 +14,21 @@ related: [features/capabilities, features/cross-conversation, advanced/security]
 
 Halo finds the current conversation and renames it, and the new name shows in the conversation list right away. You can also say "Create a workspace called 'Annual plan'", "Turn off memory for this workspace" or "Pause the news assistant for now".
 
-**Prerequisite**: turn on **Operate Halo** in the composer under **＋ › Capabilities**. It is off by default. The AI can ask you to turn it on, but it cannot turn it on itself.
 :::
 
-## Turn on Operate Halo {#turn-on}
+## Do I need to turn it on? {#turn-on}
 
-**Operate Halo** is a [capability](/en/features/capabilities), and it is off by default everywhere. With it on, the AI can change workspaces, Digital Humans, knowledge bases and settings for you through Halo's own interface.
+No. **Operate Halo** is a [built-in capability](/en/features/capabilities). Its entry under **+ › Capabilities** in a workspace conversation is a description, not a switch. With [Remote Access](/en/features/remote-access), changes still apply to the computer running Halo.
 
-### In a normal conversation
-
-1. Click **＋** on the left of the composer (its tooltip reads "Add files, context and capabilities"; while the AI is replying it reads "Capabilities").
-2. In the **Capabilities** group, turn on **Operate Halo**. Its description reads "AI operates Halo for you: spaces, digital humans, knowledge bases, settings".
-3. Send your next message. The switch takes effect from the **next message**. A reply that is already running is not affected.
-
-New conversations keep the capability switches you set last. Once you turn it on, conversations you create afterwards have it on too, until you turn it off.
-
-### For a Digital Human
-
-A Digital Human's chat has no capability switches in the composer. Turn it on in the Digital Human's own settings:
-
-1. Open **Digital Humans** and select the Digital Human.
-2. Go to **Capabilities and settings › Model & Capabilities**.
-3. Turn on **Operate Halo**. Here the description reads "Allow this app to manage Halo itself: spaces, digital humans, knowledge bases and settings".
-
-Once it is on, your chats with this Digital Human and its scheduled runs can use Operate Halo. Guests who reach it through IM and requests from colleagues on other computers never get this capability.
-
-### The AI asks when it needs it
-
-If what you ask for needs Operate Halo and the switch is off, the AI explains why, and Halo opens the **＋** panel with the **Operate Halo** switch highlighted. Turn it on, then send another message so the AI can continue. The AI has no way to turn the switch on itself.
-
-The switch works in the desktop app, in a browser opened through [Remote Access](/en/features/remote-access) and in the Android app: the AI always works on the computer that runs Halo.
-
-::: done
-With the switch on, say "Rename this conversation to 'Q3 review'". When the name changes in the conversation list, Operate Halo is working.
-:::
+Your chats with a Digital Human and its scheduled runs can use it too. Select a Digital Human and open **Capabilities and settings › Model & Capabilities › Other: web search, memory, operate Halo**. It’s marked **Built-in · always on**. IM guests and team requests from other computers don’t get this capability.
 
 ## What the AI can do for you {#what-it-can-do}
 
-With Operate Halo on, you can ask the AI for any of the following in one sentence. The requests below are examples; your own words work too.
+When you don’t know what went wrong, start with a request to investigate:
+
+> Check the news assistant’s last three runs. Why didn’t I get the last briefing? Did the run fail to start, stop early or fail to deliver? Show me the evidence. Don’t rerun it or send notifications yet.
+
+After reviewing the answer, follow up: “Change only the news assistant’s schedule to 8:30 every morning. Show me the new schedule without running it now.”
 
 | Area | What the AI can do | You can say |
 |---|---|---|
@@ -70,7 +47,7 @@ To switch models, the model source must already be added in **Settings › AI Mo
 
 ## What stays manual {#what-stays-manual}
 
-Even with Operate Halo on, the AI cannot do the following. When you ask, the AI tells you where to go in Halo and walks you through it.
+These tasks need your input. When you ask, the AI tells you where to go in Halo and walks you through it.
 
 | Task | Where to do it |
 |---|---|
@@ -82,7 +59,6 @@ Even with Operate Halo on, the AI cannot do the following. When you ask, the AI 
 | Publish a Digital Human or skill to the Store | See [Store](/en/digital-humans/store) |
 | Update Halo | See [Update Halo](/en/advanced/updates) |
 | Answer a question card the AI shows you in a conversation | Choose or type the answer yourself in the conversation |
-| Turn capability switches on or off (including Operate Halo itself) | Composer **＋ › Capabilities**, or the Digital Human's **Capabilities and settings** |
 
 **Enter keys and tokens in Settings yourself.** A few routes do accept secrets: if you give the AI the value, it can set the token of an existing WeChat bot or the API key of a Store source. The route that edits an existing model source would also take an API key, but Halo tells the AI not to send one. Either way, a key typed into a conversation stays in the conversation history and is sent to your model provider. Change API keys in **Settings › AI Model**, bot tokens in **Settings › Message Channels** and Store source keys in **Settings › App Store**.
 
@@ -96,16 +72,15 @@ Other facts you should know:
 
 - **Secrets in responses are masked**: in what the AI reads back through the interface, values such as API keys, passwords and tokens are masked.
 - **Open only inside this computer**: the interface the AI uses listens only on the computer that runs Halo. Other devices on the network cannot reach it.
-- **Turning it off takes it back**: after you turn off **Operate Halo**, the AI loses this access from the next message. Turn it off when you don't need it, especially since new conversations keep your last switches.
-- **Guests never get it**: IM guests and requests from other computers cannot use it, even when they reach a Digital Human that has Operate Halo on.
+- **Guests never get it**: IM guests and team requests from other computers cannot use a Digital Human to operate Halo.
 
 ::: warning It covers all of Halo, not just this workspace
-With Operate Halo on, the AI can act on **every** workspace, Digital Human and team in this Halo, not only the workspace you are in.
+The AI can act on **every** workspace, Digital Human and team in this Halo, not only the workspace you are in.
 :::
 
 For Halo's overall safety model (including that tool calls run without per-call approval, and how keys are stored), see [Security](/en/advanced/security). If you are a developer and want to call this interface yourself, see the [HTTP API](/en/developers/api/).
 
-## Managing Digital Humans without Operate Halo {#digital-humans-without-operate-halo}
+## How does Digital Human management differ? {#digital-humans-without-operate-halo}
 
 Managing Digital Humans and installing skills **does not need** Operate Halo. In any normal conversation or Digital Human chat, you can say these by default:
 
@@ -121,27 +96,21 @@ How the two differ:
 
 | | Built-in Digital Human management | Operate Halo |
 |---|---|---|
-| Default | On | Off |
+| Default | On | Built-in, always on |
 | Scope | Digital Humans and skills in the current workspace | All of Halo: conversations, workspaces, Digital Humans, teams, knowledge bases, message channels, settings, Store |
 | Typical use | Create, edit, schedule, run, pause and delete Digital Humans; install skills | A Digital Human's permissions, memory, reminders and run history, and everything else in the table above |
 
 ::: danger Deleting a Digital Human from a chat is permanent
-Without Operate Halo, asking the AI to "delete" a Digital Human removes it and all its data permanently, with no confirmation dialog.
+Asking the AI to "delete" a Digital Human removes it and all its data permanently, with no confirmation dialog.
 :::
 
-Built-in Digital Human management is controlled by **Settings › Advanced › Built-in MCP Extensions › Digital Humans**, which is on by default. Advanced settings exist only in the desktop app.
+Built-in Digital Human management is controlled by **Settings › Advanced › Built-in MCP Extensions › Digital Humans**, which is on by default. Turning those tools off doesn’t disable Operate Halo.
 
 ## Troubleshooting {#troubleshooting}
 
 ### The AI says it needs "Operate Halo"
 
-The switch is still off. Turn on the highlighted **＋ › Capabilities › Operate Halo**, then send another message so the AI continues.
-
-### I turned the switch on, but the AI still says it can't
-
-- The switch takes effect from the **next message**. Send another message after turning it on.
-- Are you in a Digital Human's chat? For a Digital Human, turn it on in **Digital Humans › Capabilities and settings › Model & Capabilities**; the composer has no such switch there.
-- The task may be on the [What stays manual](#what-stays-manual) list. The AI tells you where to do it.
+Say “Check which Halo operations you have access to now. Just check the status; don’t change anything.” If an older conversation still can’t find the tools, try a new workspace conversation. Check whether the task [requires your input](#what-stays-manual).
 
 ### A colleague messages a Digital Human in IM, and it can't change Halo
 
@@ -149,6 +118,6 @@ This is by design. IM guests and requests from other computers never get Operate
 
 ## Next steps {#next-steps}
 
-- [Capabilities](/en/features/capabilities): what Web Control, AI Terminal, Text Recognition and the other switches do, and which are on by default
-- [Conversations that work together](/en/features/cross-conversation): let conversations read, hand over to and ask each other, without Operate Halo
+- [Built-in capabilities](/en/features/capabilities): what Web Control, AI Terminal and Text Recognition can do
+- [Conversations that work together](/en/features/cross-conversation): read, hand off work and ask questions across chats
 - [Security](/en/advanced/security): how Halo protects your data before you grant more access

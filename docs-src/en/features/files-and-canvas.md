@@ -26,7 +26,7 @@ The workspace resources rail sits to the right of the conversation. It lists the
 | Tab | What it shows | What a click does |
 |---|---|---|
 | **Files** | A live file tree of the workspace folder | Previews the file in the canvas, see [Files list](#files-tab) |
-| **Digital Humans** | The Digital Humans in this workspace and their status (read-only) | Opens its page; on hover, **Chat** starts a new conversation with it. See [Digital Humans overview](/en/digital-humans/overview) |
+| **Digital Humans** | The Digital Humans in this workspace and their status (read-only) | Opens its page; on hover, **Chat** resumes your latest conversation or starts one if needed. See [Digital Humans overview](/en/digital-humans/overview) |
 | **Skill** | Skills you can use here, marked **This workspace** or **Global** | Opens the skill's instructions in the canvas; on hover, **Use** puts `/skill-name` in the composer. See [Skills](/en/features/skills) |
 | **MCP** | MCP servers in effect in this workspace, with their scope | Opens its details on the Digital Humans page; no management here. See [MCP servers](/en/features/mcp) |
 
@@ -95,10 +95,20 @@ The canvas is the tabbed area to the right of the conversation. It shows files, 
 - Click **+** (**New Tab (⌘T)**) to open a browser tab at the browser homepage.
 - Opening a file that is already open switches to its tab.
 - A tab with unsaved edits shows a small dot.
-- Up to 30 tabs stay open at once. Beyond that, the least recently used tabs close automatically with a message such as "Closed 2 least recently used tabs". Tabs with unsaved edits, the active tab and terminals are never closed automatically.
+- The 30-tab limit excludes tabs the AI is using. Beyond that, the least recently used tabs close automatically with a message such as "Closed 2 least recently used tabs". Tabs with unsaved edits, the active tab and terminals are never closed automatically.
 - Each workspace keeps its own set of tabs. Switching workspaces swaps the whole set; unsaved edits and running terminals survive and are there when you switch back.
 
 Right-click a tab for the system menu <Badge type="info" text="Desktop only" />: **Close**, **Close Others**, **Close to the Right**, **Copy Path** and **Refresh** (the last two for file tabs only). These labels are English in every UI language.
+
+### Find pages and terminals the AI is using {#ai-tabs}
+
+Suppose Halo is researching in a browser while a build runs in a terminal. Both get tabs in their workspace's canvas. Adding a tab doesn't take you away from the file you're reading.
+
+1. Click **Expand canvas**. Look for a dot on the browser or terminal icon. Open the tab to see **AI is operating** or **AI is idle**. Idle doesn't mean the process has ended.
+2. [Complete verification](/en/features/ai-browser#watch-and-take-over) on the same page or [sign in through the terminal](/en/features/ai-terminal#ssh). To leave work running, choose **Collapse canvas** rather than closing the tab.
+3. Closing an AI-opened page asks “Close this page?”. **Close page** loses unsaved content. Closing a running terminal the AI used asks “End this terminal?”. **End and close** terminates its process. Terminals you opened and the AI never used end with their tabs without asking.
+
+When you close ordinary and AI tabs together, Halo closes the ordinary tabs and keeps the AI tabs. If only AI tabs are selected, Halo lists them so you can **Cancel** or **End all**. Remote clients can't close an AI-opened page.
 
 ### Collapse, fullscreen and width {#layout}
 
@@ -107,13 +117,13 @@ The canvas has three buttons at the top right:
 | Button | What it does |
 |---|---|
 | **Enter fullscreen** / **Exit fullscreen** | Maximizes the window and hides the conversation, header and rail; a round **Return to conversation** button on the left exits fullscreen |
-| **Close canvas (clears all tabs)** | Closes the canvas and all its tabs |
+| **Close canvas** | Closes tabs in bulk. Look for “keeps tabs the AI is using” when AI work is present |
 | **Collapse canvas** | Goes back to the conversation and keeps the tabs; <kbd>Esc</kbd> does the same. An **Expand canvas** handle stays at the edge and shows the tab count |
 
 While the canvas is open, drag the divider between conversation and canvas to set the conversation width: 320–800 px, default 420 px, remembered per workspace.
 
 ::: warning
-When you close a tab, close all with <Shortcut mac="⌘ ⇧ W" other="Ctrl Shift W" />, or click **Close canvas (clears all tabs)**, Halo does **not** warn you about unsaved edits. They are lost. Only Goal tabs ask first; closing a terminal tab the AI used on its own also asks. Save before you close.
+Save before closing file tabs. Whether you close one or several, unsaved file edits are lost without a warning. The goal editor has a separate prompt before it discards edits.
 :::
 
 ## Keyboard shortcuts {#shortcuts}
@@ -122,7 +132,7 @@ When you close a tab, close all with <Shortcut mac="⌘ ⇧ W" other="Ctrl Shift
 |---|---|---|
 | <Shortcut mac="⌘ T" other="Ctrl T" /> | Open a new browser tab | Anywhere in the conversation view, even with the canvas closed |
 | <Shortcut mac="⌘ W" other="Ctrl W" /> | Close the current tab | Canvas open |
-| <Shortcut mac="⌘ ⇧ W" other="Ctrl Shift W" /> | Close all tabs | Canvas open |
+| <Shortcut mac="⌘ ⇧ W" other="Ctrl Shift W" /> | [Close tabs in bulk](#ai-tabs) | Canvas open |
 | <Shortcut mac="⌃ Tab" other="Ctrl Tab" /> / add <kbd>Shift</kbd> | Next / previous tab | Canvas open |
 | <Shortcut mac="⌘ 1–9" other="Ctrl 1–9" /> | Go to tab 1–9 | Canvas open |
 | <kbd>Esc</kbd> | Collapse the canvas back to the conversation | Canvas open, not editing a file |
@@ -221,7 +231,7 @@ When you use Halo in a browser through [Remote Access](/en/features/remote-acces
 | Tab right-click menu | Not available |
 | PDF | Uses the built-in page-by-page reader |
 | HTML preview | Always the stricter sandboxed preview |
-| Browser tabs | Show "Browser features are only available in the desktop client" |
+| Browser tabs | Choose **View this page** to [take over remotely](/en/features/ai-browser#remote-view) when a live page is available. **Open in new window** only opens the address on your device |
 | New, rename, move, delete, save | All work; deleted files go to that computer's Trash |
 
 On screens narrower than 640 px (all phones), the rail isn't docked on the right. Tap the small tab on the right edge of the screen to slide it in, and tap × to close it. The canvas covers the whole screen; tap **Return to conversation** to go back.

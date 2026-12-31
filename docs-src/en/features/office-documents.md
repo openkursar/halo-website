@@ -94,9 +94,9 @@ Office documents open read-only in the canvas. To change one, tell Halo, or open
 
 `docx`, `xlsx`, `pptx`, `pdf` and the diagnostic `office-runtime-check` are global [skills](/en/features/skills): every conversation and every Digital Human in every workspace can use them.
 
-- You find them under **Digital Humans › Capability library › Skills**, with the **Bundled** badge on the card. Set the source filter to **Built in** to see only built-in skills.
+- Go to **Digital Humans › Capability library › Skills**, choose **Global** and filter by **Built-in skills**.
 - To call one by hand, type `/docx`, `/xlsx`, `/pptx` or `/pdf` in the message box. Whether the `/` menu appears depends on the [AI Agent Engine](/en/features/agent-engines); see [Commands and shortcuts](/en/features/commands).
-- If you don't need a skill, click **Uninstall** in the card's **More** menu. It stays uninstalled after you restart Halo. To get it back later, reinstall it from the **Uninstalled** group.
+- Click **Disable** to stop using a skill and **Enable** to bring it back. This affects every workspace and Digital Human using that copy without deleting its files.
 
 ## Documents from Digital Humans {#digital-humans}
 
@@ -108,7 +108,7 @@ Halo asks you a few questions first (such as where the data comes from), then se
 
 - To send files by email, set up a mailbox in **Settings › Message Channels › Email** first; then the Digital Human can attach the files. See [Email and calendar](/en/features/email).
 - A Digital Human connected to a WeCom, Feishu or WeChat bot can send the file to you in the chat. Only files inside the Digital Human's workspace folder or the system temp folder can be sent. See [Message channels overview](/en/digital-humans/channels).
-- When other people reach a Digital Human through a bot, by default they can only read files, not run commands, and the document skills need to run commands to produce a file. To let guests get documents, allow **Change files and run commands** in [Permission Control](/en/digital-humans/permissions). That option is marked as risky, so think it through before you turn it on.
+- To create a document for a guest, the Digital Human needs the document skill and permission to write files and run the necessary commands. Sending the file back through a bot also requires file sending. Check these separately under [Permission Control](/en/digital-humans/permissions). Don’t allow arbitrary commands just to deliver a document.
 
 For the full setup, see [Create a Digital Human](/en/digital-humans/create); for timing, see [Schedules and triggers](/en/digital-humans/triggers).
 
@@ -123,7 +123,7 @@ The AI cannot see how a document looks when rendered; it checks its work by read
 | Excel formulas | There is no recalculation engine. The AI computes each formula's result as it writes it; after it changes inputs in an existing sheet, some results refresh only when you open the file in Excel | The AI tells you which formulas need a refresh |
 | Excel charts, pivot tables, macros (`.xlsm`) | Editing a workbook that has them would drop them, so the AI asks you first; it can't create charts in a sheet | Save a copy without them, or have the AI prepare the data table and insert the chart in Excel yourself |
 | Charts in decks | Common types such as bar, line and pie charts are supported | Check the chart slides once |
-| Scanned PDFs | No text layer, so no text can be read | The AI asks you to turn on **Text Recognition** under **＋ › Capabilities**; see [Text recognition](/en/features/image-input#text-recognition) |
+| Scanned PDFs | No text layer, so no text can be read | Ask the AI to turn the pages you need into images and use [Text Recognition](/en/features/image-input#text-recognition). Double-check amounts and dates |
 | Encrypted PDFs | Can't be opened | Give the password or an unencrypted copy |
 | Rewording text inside an existing PDF | Not supported in place | Have the AI extract the text and produce a new PDF or Word file |
 | Tables in PDFs | Extraction returns text in reading order; table structure is rebuilt on a best-effort basis | Provide the original spreadsheet if you have it |
@@ -151,7 +151,7 @@ Tell Halo "Run /office-runtime-check". It checks each library in the bundled run
 
 ### Halo replies with text instead of making a file
 
-The matching skill may have been uninstalled. Look under **Digital Humans › Capability library › Skills** and reinstall it from the **Uninstalled** group. You can also say outright in your message: "Make it a .docx file."
+Name the deliverable: “Create a .docx file, save it in this workspace and give me a link.” If that doesn’t work, select this workspace under **Digital Humans › Capability library › Skills**. Check that the skill is enabled and that a local version hasn’t overridden the built-in one.
 
 ## Next steps {#next-steps}
 

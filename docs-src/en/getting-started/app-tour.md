@@ -1,6 +1,6 @@
 ---
 title: "A tour of Halo: rail, conversations and tasks"
-description: "Learn the Halo 3.0 window: the six entries on the left rail, the conversation view, composer buttons, the More menu, the task panel, search and Settings."
+description: "Learn the Halo window: the six entries on the left rail, the conversation view, composer buttons, the More menu, the task panel, search and Settings."
 type: explanation
 audience: [beginner]
 related: [getting-started/first-chat, features/spaces, features/capabilities]
@@ -19,7 +19,7 @@ The column of icons on the far left. The top four are the main places; the botto
 | Entry | What it's for |
 |---|---|
 | **Conversation** | Talk to Halo and give it tasks. It opens your most recently used workspace; the first time, that's the Halo Workspace |
-| **Digital Humans** (hover shows "Digital Humans · Extensions") | AI members that stay on duty. The page has three tabs: **My Digital Humans**, **Teams** and **Capability library** (skills and MCP connections) |
+| **Digital Humans** (hover shows "Digital Humans · Extensions") | AI members that stay on duty. The page has three tabs: **My Digital Humans**, **Teams** and **Capability library** (skills, MCP connections and command-line tools) |
 | **Knowledge Base** | Import your documents so the AI can cite them in answers |
 | **Store** (hover shows "Explore · Store") | Install Digital Humans and skills that others have made |
 | **Tasks** (bottom) | Opens the task panel. The number on the icon counts tasks that are running or need you |
@@ -29,7 +29,7 @@ The column of icons on the far left. The top four are the main places; the botto
 
 Click **Conversation**. From left to right there are four areas:
 
-1. **Conversation list**: **＋ New** at the top, then **Pinned**, **Digital Humans** (conversations with Digital Humans in this workspace) and **Conversations** (your direct conversations with Halo). Each conversation's **⋯** menu has **Rename** and **Delete**. Deleting an ordinary conversation doesn't ask for confirmation, so be sure first.
+1. **Conversation list**: **New** at the top. Depending on your workspace, you may see **Pinned**, **Categories**, **Teams**, **Digital Humans** and **Conversations**. Look under **Conversations** for tasks you gave Halo directly. Each conversation's **⋯** menu has **Rename** and **Delete**. Deleting an ordinary conversation doesn't ask for confirmation, so be sure first.
 2. **Conversation**: your messages and Halo's, including its thinking, the tools it uses and its task plans. The message box is at the bottom.
 3. **Canvas**: appears on the right when you preview a file or open the browser or a terminal. You can maximize it or close it.
 4. **Workspace resources**: the far right, with **Files**, **Digital Humans**, **Skill** and **MCP** tabs. It opens by itself when Halo writes a file.
@@ -44,21 +44,27 @@ Along the top:
 
 | Button | What it does |
 |---|---|
-| **＋** (Add files, context and capabilities) | **Add**: attach files and folders from your computer, nothing is uploaded. **Context**: reference a conversation, or chat with a Digital Human. **Capabilities**: switches for Web Control, AI Terminal, Text Recognition, Operate Halo and Team Collaboration |
+| **＋** (Add files, context and capabilities) | **Add**: attach files and folders in the desktop app, or upload files from a remote device. **Context**: set a goal, reference a conversation or chat with a Digital Human. **Capabilities**: see what Halo can use as needed |
 | **Knowledge** | Load knowledge bases into this conversation |
 | The model name (next to Send) | Change this conversation's model and its "Deep Thinking" level |
 | Send / Stop | Turns into a red square while a reply runs; click it or press <kbd>Esc</kbd> to stop |
 
 Type `@` in the message box to pick Digital Humans, files and conversations, or `/` for skills and commands.
 
-New conversations start with **Web Control** and **Team Collaboration** on; the other capabilities start off. When Halo needs one that's off, it asks you and highlights the switch in the ＋ panel, but it can't turn it on itself. More in [Capabilities](/en/features/capabilities).
+**Only seeing Capabilities under ＋?** While Halo is replying, that’s the only section shown. Add and Context return when the reply finishes.
+
+**Working across several messages?** In a regular conversation, click **＋ › Context › Set a goal**, describe what the finished work should include and send it. The goal stays above the message box, where you can edit it. For a quick correction, just send another message.
+
+**Looking for a switch?** Items marked “AI will automatically use these when needed”, such as Web Control, Text Recognition and Operate Halo, don’t need a switch. To check prices on a page, for example, send the URL and the items to check. See [Capabilities](/en/features/capabilities).
+
+**Need a different engine?** Fresh installations use Halo SDK by default. The model generates answers; the engine coordinates the work. In an existing regular conversation, click the model name and expand **Advanced** to see the [conversation engine](/en/features/agent-engines).
 
 ## The More menu {#more-menu}
 
 Click **More** (⋯) at the top right:
 
 - **Open browser**: opens the built-in AI Browser window. Desktop app only.
-- **Open terminal**: opens a terminal in the current workspace's folder. macOS and Windows only.
+- **Open terminal**: opens a terminal in the current workspace's folder. Available on macOS, Windows and Linux x64.
 - **Changes**: review, stage and commit Git changes. Shortcut <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>G</kbd> (macOS) / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>G</kbd> (Windows, Linux).
 
 ![The More menu at the top right, open: Open browser, Open terminal and Changes](/images/getting-started/app-tour/more-menu.en.webp)
@@ -92,7 +98,7 @@ The **Halo Workspace** is the built-in default: it works without choosing a fold
 
 ## Settings {#settings}
 
-Click **Settings** at the bottom of the rail. The sections on the left are: AI Model, Message Channels, App Store, Appearance, System, Advanced, Remote Access, Recommend Halo and About. System, Advanced and Remote Access appear only in the desktop app, not when you open Halo remotely from a phone or browser. Each setting is explained in the [Settings reference](/en/features/settings).
+Click **Settings** at the bottom of the rail. The sections on the left are: AI Model, Message Channels, App Store, Appearance, System, Advanced, Remote Access, Recommend Halo and About. When you connect to the desktop app remotely, System, Advanced and Remote Access are hidden. The web client for Halo Server includes some Advanced settings. Each setting is explained in the [Settings reference](/en/features/settings).
 
 ## After you close the window {#closing}
 
@@ -106,5 +112,5 @@ In the Android app, or when you open Halo remotely in a phone browser, the scree
 
 - [Workspaces](/en/features/spaces): give a project its own workspace.
 - [Digital Humans overview](/en/digital-humans/overview): what AI members on duty can do for you.
-- [Capabilities](/en/features/capabilities): what Web Control, AI Terminal, Operate Halo and the other switches do.
+- [Capabilities](/en/features/capabilities): what Web Control, AI Terminal and Operate Halo can do.
 - [Glossary](/en/guide/glossary): what workspace, Digital Human, skill, knowledge base and other terms mean.

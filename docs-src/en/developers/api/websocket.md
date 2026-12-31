@@ -21,7 +21,7 @@ Take the [HTTP API base URL](/en/developers/api/#base-url), replace `http` with 
 
 ## Authenticate {#auth}
 
-A new connection is not authenticated yet. Send the access password as the first message:
+Authenticate in the first message. Set `token` to the access password for a direct connection or to the `session` returned by [HTTP login](/en/developers/api/#lockout) for a relay connection:
 
 ```json
 { "type": "auth", "payload": { "token": "<ACCESS_PASSWORD>" } }
@@ -39,10 +39,10 @@ On failure you receive the message below, and the server closes the connection a
 { "type": "auth:failed", "error": "Invalid token" }
 ```
 
-- The password travels in the message, not in a header. It is the same access password the HTTP requests use.
-- Failed sign-ins share the [lockout rules](/en/developers/api/#lockout) with the HTTP login: repeated failures from one IP lock it out for a while, and every sign-in during the lockout fails.
+- Send the credential in the message, not in a header.
+- Failed password checks on direct connections share the [lockout rules](/en/developers/api/#lockout) with the HTTP login: repeated failures from one IP lock it out for a while, and every sign-in during the lockout fails.
 - `subscribe` or terminal messages sent before authenticating get `{ "type": "error", "error": "Not authenticated" }`.
-- After changing the access password, restart Halo so connections that are already open are closed.
+- Changing the access password disconnects remote clients. Sign in again with the new password.
 
 ## Message format {#messages}
 
@@ -113,7 +113,6 @@ Events carry file paths, tool inputs and outputs, whatever was printed in a term
 | `agent:input-arrived` | User or IM input is recorded in the conversation | `messages`, `live` |
 | `agent:input-stopped` | A stop voided input that was not handled yet | `messages` |
 | `toolsets:changed` | A capability of the conversation is opened or closed | `toolsetId`, `action` (`open` or `close`), `openedBy`, `open` (the capabilities now open) |
-| `toolsets:requested` | The AI asks the user to open a capability | `toolsetId`, `displayName` |
 
 ### Assembling the reply {#assemble-reply}
 
@@ -182,7 +181,7 @@ If you only need the final answer, take the `content` of the event with `isCompl
 
 ## Terminal streaming {#terminal}
 
-Terminal output reaches every connection as `terminal:data` events: `data` holds the `sessionId` and a chunk of raw terminal output, ANSI escape codes included. `terminal:lifecycle` reports a session being created, exiting, changing its title or being removed, with `sessionId`, `type` and `info`. The terminal is available on macOS and Windows only.
+Terminal output reaches every connection as `terminal:data` events: `data` holds the `sessionId` and a chunk of raw terminal output, ANSI escape codes included. `terminal:lifecycle` reports a session being created, exiting, changing its title or being removed, with `sessionId`, `type` and `info`. Terminal sessions are available on macOS, Windows and Linux x64.
 
 - **Input**: send `terminal-input`; `data` is raw keystrokes and `\r` is Enter. It does the same as [`POST /api/terminal/input`](/en/developers/api/terminal#post-api-terminal-input) without an HTTP request per keystroke.
 - **Resize**: send `terminal-resize` with positive integers `cols` and `rows`.

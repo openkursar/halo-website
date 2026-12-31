@@ -14,7 +14,7 @@ Deploy Halo Server to a Knative-based serverless function platform. The image is
 
 At build time, `deploy/server/Dockerfile` does three things:
 
-1. **Reassembles the app bundle**: the linux-x64 app produced by `npm run build:server` is split into parts under 90 MB (`bundle/halo-bundle.tgz.part-*`, so it fits in a git repository); the build joins them and unpacks them to `/app/linux-unpacked`.
+1. **Reassembles the app bundle**: the linux-x64 app produced by `npm run build:server` is split into parts of up to 90 MiB by default (`bundle/halo-bundle.tgz.part-*`, so it fits in a git repository); the build joins them and unpacks them to `/app/linux-unpacked`.
 2. **Installs system libraries and fonts**: the GTK, X11, nss and other libraries Chromium and Electron need, plus a CJK font (WenQuanYi Micro Hei). The slim base image has no fonts, so text would render blank without it.
 3. **Sets runtime defaults**: `HALO_SERVER_MODE=1`, `PORT=8080` and `HOME=/tmp` (without `HALO_DATA_DIR`, data goes to `/tmp/.halo`), with tini starting the main process.
 
@@ -27,7 +27,7 @@ The base image is the public `python:3.12-slim-bookworm` (Debian 12). To use an 
 Pick one:
 
 - **Push an image (recommended)**: build the image locally as in [Deploy with Docker](/en/server/deployment-docker#build-image), push it to a registry the platform can reach, and create the service from it.
-- **Let the platform build from git**: put the files of `deploy/server/` together with the generated `bundle/` into a private git repository of your own (`bundle/` is already split into parts under 90 MB) and point the platform's code source at it. Choose the Dockerfile build with the path `./Dockerfile` at the repository root. The build needs internet access to install system libraries.
+- **Let the platform build from git**: put the files of `deploy/server/` together with the generated `bundle/` into a private git repository of your own (`bundle/` is already split into parts of up to 90 MiB by default) and point the platform's code source at it. Choose the Dockerfile build with the path `./Dockerfile` at the repository root. The build needs internet access to install system libraries.
 
 ### 2. Set environment variables {#env}
 
@@ -65,7 +65,9 @@ Give one instance enough resources rather than spreading the load over several; 
 
 ### 5. Expose the port {#port}
 
-Set the service's external port to the container's `8080`, or the `PORT` you set.
+Route HTTPS requests to container port `8080` or your chosen `PORT`. Allow WebSocket upgrades on `/ws`. Don't publish the container's plain HTTP port directly. Inject the access password and model key through the platform's secret manager. Keep `.env` and runtime data out of the build repository.
+
+For scheduled runs or persistent messaging connections, set both minimum and maximum instances to 1 and check that background work continues when there are no requests. During upgrades, stop the old instance before mounting the same volume on its replacement. Rolling updates can otherwise leave two writers active.
 
 ## Path prefix {#path-prefix}
 

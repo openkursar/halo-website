@@ -59,7 +59,7 @@ If you clicked **Remind me later** for that version before, it no longer counts.
 To find out right away whether there's a new version, without waiting for the next automatic check:
 
 1. Open [**Settings**](/en/features/settings) and find **About**.
-2. The **Version** row shows the version number and build time, for example `3.0.4 (2026-10-17-1530)`.
+2. The **Version** row shows the version number and build time, for example `X.Y.Z (YYYY-MM-DD-HHmm)`.
 3. Click **Check for updates** on the right of that row. The button text follows the progress:
 
 | Button shows | Meaning |

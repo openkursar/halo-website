@@ -1,12 +1,14 @@
 ---
-title: Image input and file attachments in Halo
-description: Give Halo images, files and folders. The desktop app reads files in place, web and Android upload them, and models without image input get on-device OCR.
+title: File and image input, audio and video analysis
+description: Attach files and folders, use local text recognition and check frames, captions and sound in recordings. Learn what the model receives.
 type: how-to
 audience: [beginner]
 related: [features/conversations, features/models, features/files-and-canvas]
 ---
 
-# Files and images
+# Files, images, audio and video
+
+Want Halo to create or retouch a picture? See [Generate and edit images](/en/features/image-generation). For a screen recording or voice memo, jump to [Analyze recordings](#media).
 
 ::: say
 > Summarize the risks in this contract.
@@ -54,7 +56,7 @@ You can send screenshots, photos, charts and design mockups straight to the AI. 
 | Size per image | Up to 20 MB before compression |
 | Formats | JPEG, PNG, GIF, WebP. Other formats such as BMP or TIFF are attached as regular files |
 | Before sending | Resized to at most 1568 px on the long side |
-| While the AI is working | A queued message can't carry images; send them after the reply finishes |
+| While the AI is working | In a workspace chat, paste or drop images into a follow-up. The **+** menu shows only capabilities during a reply. |
 
 Click a sent image to view it: <kbd>←</kbd> <kbd>→</kbd> move between images, <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> or the mouse wheel zoom (0.5× to 3×), and <kbd>Esc</kbd> closes the viewer.
 
@@ -65,7 +67,7 @@ Click a sent image to view it: <kbd>←</kbd> <kbd>→</kbd> move between images
 Not every model can see images. When you send an image to a model without vision, Halo doesn't fail. It switches to on-device **Text Recognition** instead:
 
 - The composer shows "Current model has no vision — images will be read via local OCR (text only)". Send as usual.
-- Halo saves the images as files in the workspace and turns on **Text Recognition** for the conversation, so the AI can read the text in them.
+- Halo saves the images as files in the workspace so the AI can use **Text Recognition** to extract the text.
 - The AI gets only the text, not the picture. It knows nothing about layout, colors or the shape of a chart.
 
 ::: info
@@ -81,10 +83,28 @@ Since 2.1.15, a model without vision no longer errors on images, and you don't n
 | Formats | PNG, JPG, JPEG, WebP, BMP, TIF, TIFF, GIF |
 | Size | Up to 50 MB per image file, up to 20 images per pass |
 
-You can also turn it on yourself: click **+** and switch on **Text Recognition** under **Capabilities** ("Reads text in images on this device, no tokens used"). It applies from the next message. This suits reading the text on a batch of screenshots or scans in the workspace, and costs fewer tokens than sending each image to the model. See [Capabilities](/en/features/capabilities) for every switch.
+Regular workspace conversations use **Text Recognition** as needed. There's no switch. For a batch of scans, try “Use local text recognition to extract invoice numbers and dates. Flag any uncertain readings.” Recognition runs locally, but text passed to the model still goes to its provider and uses tokens. See [Capabilities](/en/features/capabilities).
 
 - Halo decides from the model whether it can see images. If it gets this wrong, check or clear **Vision** in that model's **Model Configuration** in [Models and accounts](/en/features/models).
 - Knowledge bases use the same on-device text recognition when they learn images. See [Knowledge Base](/en/features/knowledge-base).
+
+## Analyze recordings {#media}
+
+Attach a local screen recording or audio file as a **file**, or use `@` to reference one in your workspace. Give Halo a question and a time range so you can check the answer against the recording.
+
+::: say
+> Check 01:10–01:40 in this screen recording. When does the first error appear after I click Submit? Give me the timestamp, exact error and preceding action. If you can hear the recording, check whether the alert sounds before or after the error appears.
+:::
+
+Halo can locate visual changes and sound timing on your computer, then sample relevant passages. **Detecting a change doesn't tell the model what appeared or what someone said.**
+
+| Question | What's needed |
+|---|---|
+| Where did the scene change or sound start? | Local analysis suggests timestamps. Even a text-only model can use these clues. |
+| What appeared on screen? What did the captions say? | A model with image input. Sampling can miss a brief flash. Ask for consecutive frames around the suspected time. |
+| Did the speech match the screen? | Both the model and engine must support audio input. Try Halo SDK with an audio-capable model. Otherwise provide a transcript or captions and ask Halo to distinguish those from anything it heard. |
+
+Frames and audio excerpts used by the model go to its provider and may use quota. Halo reads passages in batches of up to five frames and 30 seconds of sound. It can continue through a longer recording; one sample doesn't cover the whole file. Check permission before sharing meeting recordings.
 
 ## Upload from the web or Android {#remote-upload}
 
@@ -144,7 +164,7 @@ The file is over 100 MB. Split it before uploading, or attach it from the deskto
 
 ### I can't add images while the AI is working
 
-While the AI is replying you can keep sending text, but a queued message can't carry images. Wait for the reply to finish, or press <kbd>Esc</kbd> to stop it, then send the images.
+During a reply, the **+** menu in a workspace chat hides the file picker. Paste or drop your screenshot and wait for the thumbnail before sending. If the current input doesn't accept images, as in a Digital Human's run details, send them from chat instead.
 
 ### My file isn't in the @ menu
 

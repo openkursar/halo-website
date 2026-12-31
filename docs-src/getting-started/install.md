@@ -1,6 +1,6 @@
 ---
 title: 安装 Halo：macOS、Windows、Linux 下载与系统要求
-description: 下载并安装 Halo，处理第一次打开时的系统提示；Windows 会多一步安装命令执行环境。看到「让我们开始设置」，就说明 Halo 装好了。
+description: 下载并安装 Halo，处理第一次打开时的系统提示；Windows 版自带命令执行环境。看到「让我们开始设置」，就说明 Halo 装好了。
 type: tutorial
 audience: [beginner]
 platforms: [macos, windows, linux]
@@ -9,7 +9,7 @@ related: [getting-started/setup-ai, troubleshooting/install, advanced/updates]
 
 # 安装 Halo
 
-这是 [快速开始](/getting-started/) 的第 1 步。这一步 Halo 帮不上忙，因为它还没装好。按你的系统做，大多数人几分钟就能完成。
+按你的电脑系统选择安装包。第一次打开时选好语言和主题，就可以[连接 AI 模型](/getting-started/setup-ai)。默认使用内置的 Halo SDK，不需要另装 Claude Code 或 Codex。
 
 ## 开始之前 {#before-you-start}
 
@@ -57,34 +57,25 @@ related: [getting-started/setup-ai, troubleshooting/install, advanced/updates]
 ### Windows {#install-windows}
 
 1. 双击 `Halo-Setup-<版本号>.exe`。
-2. 如果出现「Windows 已保护你的电脑」，点 **更多信息**，再点 **仍要运行**。Halo 的 Windows 安装程序目前没有数字签名，所以 Windows 和部分杀毒软件会这样提示。
+2. 如果出现「Windows 已保护你的电脑」，先核对安装包来源。只有确认来自官方或组织指定渠道后，才点 **更多信息 › 仍要运行**。来源不明时取消安装，重新下载。
 3. 按安装向导完成安装。向导里可以更换安装位置。
 4. 安装完成后打开 Halo。
 
 ### Linux {#install-linux}
 
-1. 给下载的文件加上可执行权限：
-
-   ```bash
-   chmod +x Halo-<版本号>.AppImage
-   ```
-
-2. 双击这个文件运行，或者在终端里运行：
-
-   ```bash
-   ./Halo-<版本号>.AppImage
-   ```
+1. 核对下载的 `.AppImage` 是否适合你的电脑。运行 `uname -m` 查看架构：`x86_64` 对应 x64，`aarch64` 需要该版本提供 arm64 安装包。
+2. 在文件属性中勾选「允许作为程序执行」，再双击打开。也可在终端输入 `chmod +x`，加一个空格，把下载的文件拖进终端，按回车。再把文件拖进终端，按回车运行。
 
 ::: warning Linux 上关掉窗口就会退出
-在 macOS 和 Windows 上，关闭窗口只是把 Halo 收到后台，数字人和定时任务照常运行。在 Linux 上，关闭窗口会直接退出 Halo，后台工作也会停下。另外，Linux 版没有 AI 终端，「开机自动启动」也不起作用。
+在 macOS 和 Windows 上，关闭窗口只是把 Halo 收到后台，数字人和定时任务照常运行。在 Linux 上，关闭窗口会直接退出 Halo，后台工作也会停下。Linux x64 支持 AI 终端，但不会自动设置开机启动。
 :::
 
 ## 3. Windows：安装命令执行环境 {#git-bash}
 
-这一步只在 Windows 上出现，而且排在其他页面之前。没有在电脑上找到 Git 时，Halo 会先显示「需要首次设置」：AI 要运行 git、npm、pip 这类系统命令，需要先装好命令执行环境，而且只需要装一次。
+Windows 版自带 Git Bash。看到语言和主题选择页，直接去[下一步](#first-launch)。只有电脑上和安装包里的 Git Bash 都不可用时，才会看到「需要首次设置」。
 
 1. 保持选中 **自动下载并安装**（标着「推荐」），点 **继续**。
-2. 页面显示「首次初始化,请稍候...」，等进度走完。安装包里已经带了需要的文件，一般不用再从网上下载。
+2. 页面显示「首次初始化,请稍候...」，等进度走完。补装时请保持联网。
 3. 看到「初始化完成」后，Halo 会自动进入下一步。
 
 如果选了 **跳过,稍后手动安装**，Halo 会进入「功能受限模式」：AI 只能对话和生成代码，不能运行系统命令。之后想补装，点会话页顶部提示条里的 **立即安装** 即可。
@@ -103,12 +94,14 @@ Halo 打开后显示「让我们开始设置」：
 看到「欢迎使用 Halo」和「选择一种方式开始」，就说明 Halo 装好了。下一步是连接 AI 模型。
 :::
 
+Windows 正式版和安装在 Mac「应用程序」里的正式版会尝试设置登录时自动启动。不需要的话，可以在 **设置 › 系统** 关闭 **开机自动启动**。
+
 ## 以后怎么更新 {#updates}
 
 - Halo 会自动检查新版本并在后台下载。准备好后会弹出「Halo {版本号} 新版本可用」，点 **立即重启**，几秒后就是新版本。Windows 上如果显示的是 **立即安装**，说明这次要用安装程序更新，跟着它操作即可。
 - 暂时不想更新，点 **稍后提醒我**，6 小时后会再提醒。标为强制更新的版本不能推迟。
 - 想马上检查：打开 **设置 › 关于**，点 **版本** 一行的 **检查更新**。
-- 从 Halo 2.x 升级到 3.0 的 Windows 用户，这一次仍然要用安装程序；之后的版本会在后台准备好，点重启即可完成。
+- 自动更新失败时，点 **前往下载**，用新安装包覆盖安装。详见[更新 Halo](/advanced/updates)。
 
 更新、覆盖安装和在 Windows 上卸载都会保留你的数据（工作区、会话记录、数字人）。数据存放的位置见 [数据与配置位置](/advanced/config-paths)。
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "3.0.4",
+  "appVersion": "3.2.1",
   "source": "src/main/apps/spec/schema.ts",
   "specTypes": [
     "automation",
@@ -263,6 +263,13 @@
         "required": false,
         "default": [],
         "description": "Free-form tags for discovery"
+      },
+      {
+        "id": "store.changelog",
+        "path": "store.changelog",
+        "type": "string",
+        "required": false,
+        "description": "Release notes retained when publishing an updated resource."
       },
       {
         "id": "store.locale",
@@ -1038,6 +1045,13 @@
         "description": "Free-form tags for discovery"
       },
       {
+        "id": "store.changelog",
+        "path": "store.changelog",
+        "type": "string",
+        "required": false,
+        "description": "Release notes retained when publishing an updated resource."
+      },
+      {
         "id": "store.locale",
         "path": "store.locale",
         "type": "string",
@@ -1478,6 +1492,13 @@
         "description": "Free-form tags for discovery"
       },
       {
+        "id": "store.changelog",
+        "path": "store.changelog",
+        "type": "string",
+        "required": false,
+        "description": "Release notes retained when publishing an updated resource."
+      },
+      {
         "id": "store.locale",
         "path": "store.locale",
         "type": "string",
@@ -1618,7 +1639,35 @@
         "path": "skill_files",
         "type": "map<string, string>",
         "required": false,
-        "description": "All files in the skill folder, keyed by filename (e.g. { 'SKILL.md': '...' }). Used for registry installs."
+        "description": "UTF-8 files in the skill folder, keyed by relative path."
+      },
+      {
+        "id": "skill_assets",
+        "path": "skill_assets",
+        "type": "map<string, object>",
+        "required": false,
+        "description": "Binary supporting files retain their original bytes."
+      },
+      {
+        "id": "skill_assets.<key>.encoding",
+        "path": "skill_assets.<key>.encoding",
+        "type": "literal",
+        "required": true,
+        "values": [
+          "base64"
+        ]
+      },
+      {
+        "id": "skill_assets.<key>.content",
+        "path": "skill_assets.<key>.content",
+        "type": "string",
+        "required": true
+      },
+      {
+        "id": "skill_modes",
+        "path": "skill_modes",
+        "type": "map<string, number>",
+        "required": false
       }
     ],
     "extension": [
@@ -1875,6 +1924,13 @@
         "required": false,
         "default": [],
         "description": "Free-form tags for discovery"
+      },
+      {
+        "id": "store.changelog",
+        "path": "store.changelog",
+        "type": "string",
+        "required": false,
+        "description": "Release notes retained when publishing an updated resource."
       },
       {
         "id": "store.locale",

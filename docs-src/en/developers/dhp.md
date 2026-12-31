@@ -23,7 +23,7 @@ weekly-report.dhpkg
 ```
 
 - `spec.yaml` sits at the root of the archive. Importing in Halo also accepts the same files inside one top-level folder, which is what most zip tools produce.
-- Each bundled skill sits under `skills/<id>/`, and the spec lists it in `requires.skills` with `bundled: true` and its `files`. See [Browser scripts](/en/developers/digital-humans/production#script-location) for why scripts belong there.
+- Each bundled skill sits under `skills/<id>/`, and the spec lists it in `requires.skills` with `bundled: true` and its `files`. Here `id` is a single folder name such as `weekly-report`. A Store reference like `author/weekly-report` is not a directory path in the package. See [Browser scripts](/en/developers/digital-humans/production#script-location) for why scripts belong there.
 - Keep a package under 10 MB: that is the most the import dialog reads (a folder has no such limit). Export stops when the files add up to more than 50 MB, and other import routes refuse archives over 50 MB or that unpack to more than 200 MB. Every route refuses entries whose path contains `..` or starts with `/`.
 - Never put API keys, tokens or passwords in a package: they travel to everyone who installs it.
 

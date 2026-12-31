@@ -21,7 +21,7 @@ ws://<HOST>:<PORT>/ws
 
 ## 鉴权 {#auth}
 
-连接建立后还没有鉴权。第一条消息发送访问密码：
+连接建立后还没有鉴权。第一条消息的 `token` 在直连时填访问密码，通过中继时填 [HTTP 登录](/developers/api/#lockout)返回的 `session`：
 
 ```json
 { "type": "auth", "payload": { "token": "<ACCESS_PASSWORD>" } }
@@ -39,10 +39,10 @@ ws://<HOST>:<PORT>/ws
 { "type": "auth:failed", "error": "Invalid token" }
 ```
 
-- 密码放在消息里，不放在请求头里；它和 HTTP 请求用的是同一个访问密码。
-- 鉴权失败与 HTTP 登录共用[锁定规则](/developers/api/#lockout)：同一 IP 连续失败会被暂时锁定，锁定期间的鉴权一律失败。
+- 凭据放在消息里，不放在请求头里。
+- 直连时密码验证失败与 HTTP 登录共用[锁定规则](/developers/api/#lockout)：同一 IP 连续失败会被暂时锁定，锁定期间的鉴权一律失败。
 - 鉴权之前发送 `subscribe` 或终端消息，会收到 `{ "type": "error", "error": "Not authenticated" }`。
-- 修改访问密码后，请重启 Halo，已经建立的连接才会断开。
+- 修改访问密码会断开远程连接。请使用新密码重新登录。
 
 ## 消息格式 {#messages}
 
@@ -113,7 +113,6 @@ ws://<HOST>:<PORT>/ws
 | `agent:input-arrived` | 用户或即时通讯消息被记录进会话 | `messages`、`live` |
 | `agent:input-stopped` | 停止操作作废了尚未处理的输入 | `messages` |
 | `toolsets:changed` | 会话的某项能力被打开或关闭 | `toolsetId`、`action`（`open` 或 `close`）、`openedBy`、`open`（当前打开的能力） |
-| `toolsets:requested` | AI 请用户打开某项能力 | `toolsetId`、`displayName` |
 
 ### 拼接回复文本 {#assemble-reply}
 
@@ -182,7 +181,7 @@ ws://<HOST>:<PORT>/ws
 
 ## 终端实时流 {#terminal}
 
-终端会话的输出用 `terminal:data` 事件推送给每个连接：`data` 里有 `sessionId` 和一段原始终端输出（含 ANSI 转义序列）。`terminal:lifecycle` 报告会话的创建、退出、标题变化和移除，`data` 里有 `sessionId`、`type` 和 `info`。终端只在 macOS 和 Windows 上提供。
+终端会话的输出用 `terminal:data` 事件推送给每个连接：`data` 里有 `sessionId` 和一段原始终端输出（含 ANSI 转义序列）。`terminal:lifecycle` 报告会话的创建、退出、标题变化和移除，`data` 里有 `sessionId`、`type` 和 `info`。终端支持 macOS、Windows 和 Linux x64。
 
 - **输入**：发送 `terminal-input`，`data` 是原始按键，`\r` 表示回车。它和 [`POST /api/terminal/input`](/developers/api/terminal#post-api-terminal-input) 效果相同，但每次按键不用发一个 HTTP 请求。
 - **调整大小**：发送 `terminal-resize`，`cols` 和 `rows` 是正整数。

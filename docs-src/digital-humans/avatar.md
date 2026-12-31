@@ -33,7 +33,7 @@ related: [digital-humans/create, digital-humans/channels, digital-humans/wecom-b
 
 ### 为什么我的头像不会动 {#motion}
 
-页面上的预览会像 Halo 里一样看向两侧、眨眼，下载的图片是静态的。如果系统开启了「减少动态效果」，预览也不会动。
+本页的预览会看向两侧、眨眼。下载的图片和 Halo 数字人列表里的头像都是静态的。如果系统开启了「减少动态效果」，预览也不会动。
 
 ### 不同的名字会得到同样的头像吗 {#same-face}
 

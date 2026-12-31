@@ -60,7 +60,7 @@ More complex timing rules (such as the last Friday of every month) can be viewed
 
 - If a run is still going when the next time comes, that time is skipped, and **Work activity** notes how many were skipped.
 - After **Pause automatic tasks**, all scheduled runs stop. Chats, reminders and manual runs keep working.
-- While the Digital Human has a question waiting for your answer, scheduled runs that come due are skipped; once you answer, that piece of work finishes and the schedule carries on as usual.
+- An unanswered question doesn't block the next scheduled run. Your answer goes back to the original work only. While that work is queued or running, overlapping scheduled runs are still skipped.
 
 ## Let bot messages wake it {#im-messages}
 
@@ -102,7 +102,7 @@ Check, in order:
 
 1. Is Halo running, and is the computer awake? A run that came due while the computer slept runs once when it wakes (even if several were missed); runs that came due while Halo was quit are not made up, so click **Run now** after opening Halo if you need one.
 2. Is the Digital Human **Paused**? Click **Enable automatic tasks** to resume.
-3. Is it waiting for your answer to a question? Answer it at the top of **Work activity** or in the **Tasks** panel.
+3. Filter **Work activity** by **Independent executions**. A run can finish without sending a message.
 4. With "Only on mainland China working days" on, was that day a holiday, or did the calendar fail to download?
 5. Was the previous run still going?
 

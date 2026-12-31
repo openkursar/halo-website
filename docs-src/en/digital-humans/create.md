@@ -48,7 +48,7 @@ More in [Store](/en/digital-humans/store).
 2. Stay on the **Visual** tab and fill in:
    - **App Name**, **Description** and **Author**;
    - **System Prompt**: the Digital Human's job description, which it follows on every run.
-3. The **Schedule** switch is on by default, with a run every hour. Change the timing as you need, or turn it off (then it works only when you run it or a bot message arrives). How to set the timing: [Schedules and triggers](/en/digital-humans/triggers).
+3. The **Schedule** switch is on by default, with a run every hour. Change the timing as you need, or turn it off (manual runs, chats and bot messages still work). How to set the timing: [Schedules and triggers](/en/digital-humans/triggers).
 4. Choose a model (it follows the global setting by default) and pick a workspace under **Install to**. You can also create a new workspace right there.
 5. Click **Create Digital Human**.
 
@@ -72,7 +72,7 @@ For every field in the YAML, see the [Digital Human spec reference](/en/develope
 2. Drag the file onto "Drop a digital human file here". `.zip`, `.dhpkg` and `.yaml` are supported; you can also click **Browse folder...** to pick a folder.
 3. Check the preview, choose a workspace under **Install to**, and install. "Installation complete" means you're done.
 
-Skills included in the file are installed along with the Digital Human.
+Bundled skills install with the Digital Human. **Partially installed** means the Digital Human is installed but some skills failed. Check the list and install any missing skills before the first run.
 
 ::: done
 The Digital Human appears under **Digital Humans › My Digital Humans** as **Standing by** or **Running**. Open it to see its runs in **Work activity**; to try it right away, click **Run now**.
@@ -86,7 +86,7 @@ A workspace can't have two Digital Humans with the same name. Use another name, 
 
 ### It was created in the wrong workspace
 
-Open the Digital Human, click **⋮** at the top right, and choose **Move to another workspace**. Files and history stay where they are; new work starts in the new workspace.
+Open the Digital Human and choose **⋮ › Change workspace** at the top right. Select the destination and click **Preview change**. Check which work will stop and how skills and connections will change, then click **Move here**. Memory, pending decisions and conversations stay with the Digital Human. Project files stay in the original folder. If the instructions use relative paths, check that the files are available in the new workspace.
 
 ### You asked Halo, but it didn't create anything
 

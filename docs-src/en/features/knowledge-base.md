@@ -13,7 +13,7 @@ related: [features/memory, features/conversations, digital-humans/capabilities]
 
 Halo creates the knowledge base, sets the folder as a watched folder and starts learning it. You can follow up with "How far along is the learning?"
 
-**Prerequisite**: turn on **Operate Halo** under **＋ › Capabilities** in the message box. It is off by default. The AI can ask you to turn it on, but it can't turn it on itself.
+Ask directly in a workspace conversation. The folder needs to be on the computer running Halo. To try it once, add “Load it only in this conversation. Don’t make it the default.”
 :::
 
 ## Open the Knowledge Base page {#open}
@@ -193,7 +193,7 @@ Sources appear on the **Chat** tab and in normal conversations. In normal conver
 First load the knowledge base that holds the contract template with the **Knowledge** button in the message box, then send this. Halo finds the template in the knowledge base, reads it and lists the terms, with **Sources** under the answer.
 :::
 
-1. In the conversation's message box, click **Knowledge** next to **＋** (tooltip "Load knowledge bases into this conversation").
+1. Wait for the current reply to finish, then click **Knowledge** in the composer toolbar (tooltip "Load knowledge bases into this conversation").
 2. In the "Load knowledge bases" menu, click a knowledge base to load or unload it for **this conversation**. The number on the button is how many are loaded.
 3. Send your next message. Changes take effect from the next message.
 
@@ -234,7 +234,7 @@ Under **Settings › Connected workspaces**, a knowledge base also lists the Dig
 
 ## Let the AI manage knowledge bases {#operate-halo}
 
-With [Operate Halo](/en/features/operate-halo) on, the AI can create, rename and pause knowledge bases, set the default, connect workspaces or Digital Humans, add files by path, set watched folders, start learning, re-index and delete. The same rules and limits apply as in the UI, such as the 500-file limit for watched folders.
+Using the built-in [Operate Halo](/en/features/operate-halo) tools, the AI can create, rename and pause knowledge bases, set the default, connect workspaces or Digital Humans, add files by path, set watched folders, start learning, re-index and delete. The same rules and limits apply as in the UI, such as the 500-file limit for watched folders.
 
 This is also the only way to add files to a knowledge base from Remote Access or on Halo Server: tell the AI where the files or folder are on the computer that runs Halo.
 

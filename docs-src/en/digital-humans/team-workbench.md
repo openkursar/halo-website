@@ -1,6 +1,6 @@
 ---
 title: "The team workbench: tasks, members and outputs"
-description: "Open a saved Halo team to hand it tasks, follow members' progress and outputs, answer the decisions waiting for you, and run, pause, leave or dissolve the team."
+description: "Give a saved Halo team a task, follow members’ progress, find files and answer questions. Learn when to end a task, pause a run or dissolve the team."
 type: how-to
 audience: [office]
 since: "3.0"
@@ -11,90 +11,73 @@ related: [digital-humans/saved-teams, digital-humans/cross-computer-teams, digit
 # The team workbench
 
 ::: say
-> How is the competitor research team doing?
+> How is the competitor research team doing? Is anything waiting for my decision?
 
-Halo sums up the team's members, open tasks, latest results and the decisions waiting for you. Ask in the team's workspace, with **Team Collaboration** on under **＋ › Capabilities** in the message box.
+Ask in the team's workspace. Halo summarizes open tasks, results and questions that need your attention.
 :::
 
 ## Open the team workbench {#open}
 
-1. Click **Digital Humans** on the left rail and switch to the **Teams** tab.
-2. Click a team's card. The card shows the number of members and a status: **Working**, **Ready**, **Waiting for decision** or **Needs attention**; when something is waiting for you, it also says "N decisions waiting for you".
+In the sidebar, choose **Digital Humans › Teams**. Each card shows how many members the team has, its status and any decisions waiting for you. Open a card to see the team. For a [temporary collaboration](/en/digital-humans/collaboration) you haven't saved, go back to the conversation where it started.
 
-Temporary collaborations don't appear here; they live in the team panel below their conversation. See [Digital Human teams](/en/digital-humans/collaboration).
+Choose **Start task** for a new request, such as “Compare these three companies' prices this week.” Choose **Run** to have the lead work toward the team's standing goal once, for example to produce another weekly report.
 
-![The team workbench: the task list on the left, the task conversation in the middle, the member rail on the right](/images/digital-humans/team-workbench/workbench.en.webp)
+![Team details with members, tasks and actions](/images/digital-humans/team-workbench/workbench.en.webp)
 
-## The three columns {#layout}
+## Find your way around {#layout}
 
-- **Left: tasks**. Search them, or filter with **All**, **In progress** and **Completed**. Tasks are grouped, in order: **Needs my decision**, **Started by me**, **Involving me**, **Other tasks**, **IM conversations** (conversations received from WeCom, Feishu and so on) and **Automated tasks** (runs started by a schedule, an HTTP request and the like).
-- **Middle: the task conversation**. Here you talk to **your own** Digital Human in the team, which then works with its teammates.
-- **Right: members**, grouped as **Working**, **On standby** and **Offline**. Hover over a member to see its owner, its duty in the team and the tasks it's on.
-
-In a narrow window the side columns fold away; open them with the **Tasks** and **Members** buttons at the top. Click ⓘ next to the team name to **View team goal**.
+- **Find a task.** Search by title or use **Task source** to filter by **Started by me**, **Involves me**, **Automatic runs** or **IM**. Check **Awaiting your confirmation** and any errors before reviewing work in progress and completed tasks.
+- **Find a member.** Click the group of avatars and pick a member to see their duties and tasks. To change responsibilities, see [Manage members](/en/digital-humans/saved-teams#members).
+- **Find a file.** Click the team's output count. Search by filename, member or task, or narrow the list to the last 7 or 30 days.
 
 ## Give the team a task {#new-task}
 
-1. Click **＋** (New task) above the task list.
-2. If several of your Digital Humans are in the team, first pick one under "Choose which of your digital humans to talk to".
-3. Write the task and send it. Your first message creates the task; its title comes from the start of that message, and you can change it later with the pencil icon (**Rename task**).
-4. Your Digital Human works with its teammates to get it done. Their exchanges appear collapsed between your messages; expand them to see the latest few.
+1. Click **Start task**. Halo opens a team conversation in the workspace.
+2. If you have several Digital Humans on the team, choose who to talk to. If you don't have one on the team yet, [add a member](/en/digital-humans/saved-teams#members) first.
+3. The first message starts the task. Specify the deliverable and what to check: “Make a table of prices from the three companies' websites. Include links and flag changes since last week.”
+4. Add instructions in the same conversation. You can get back to it from **Task details › Open conversation**. You can view a colleague's Digital Human at work, but to ask it for help, go through your own Digital Human.
 
-Click a member in the member rail to see what it did in the same task. Colleagues' Digital Humans are view-only: you can't message them for their owners, but while one is running you can click **Stop**.
+External chats are read-only. Reply to the group on the original messaging platform. You can still answer the team's internal questions in Halo.
 
-Automated tasks and IM conversations are read-only: you can look, but not send messages there.
+## Respond to requests for approval {#decisions}
 
-## Answer the team's decisions {#decisions}
+Open a task under **Awaiting your confirmation**. Check who asked and what they need. Click **Reply** to answer, or follow **Reply in conversation** to the original chat. If several decisions are waiting in a conversation, click **View** to work through them.
 
-When a member needs someone to decide, the task conversation shows "N decisions need your answer"; click **View** to see the question cards.
-
-- Only the Digital Human's owner can answer. Others can follow the decision but can't answer it.
-- The member that asked doesn't stop and wait, so several questions can be open at once, oldest first.
-- These decisions also appear in the **Tasks** panel on the left rail.
+Only the Digital Human's owner can answer on its behalf. If another owner needs to confirm something, there's no need to send the task again. Members can continue work that doesn't depend on that decision.
 
 ## Task activity and outputs {#activity}
 
-Click **Task activity** at the top of the task conversation to open the side drawer:
+Select a task to open **Task details**. Check **Work process** for assignments, progress, questions and results. To verify a handoff, expand **Collaboration record** and inspect a member's **Execution record**. From a team conversation, click the progress summary to open **Team progress**.
 
-- **Needs my decision**: click **Go to conversation to answer**.
-- **Progress**: the unfinished items on the team board, who's on each and how far they've got.
-- **Outputs**: files members published to the team; click one to open it.
-- **Member executions**: what one member actually did, including the original request, its reasoning and the tools it used.
-- **Collaboration history**: a timeline of tasks assigned, progress updates, outputs, reports and more.
-
-![The Task activity drawer: two tasks with their status under Progress, then Outputs, Member executions and Collaboration history](/images/digital-humans/team-workbench/task-activity.en.webp)
-
-A file on a colleague's computer is copied to yours before it opens, up to 100 MB per file, and can't be fetched while that computer is offline. Files that could run a program (such as `.exe` or `.bat`) aren't opened; they're shown in their folder instead.
+Open delivered files under **Outputs**. Files on a colleague's computer are copied to yours first, up to 100 MB each. Their computer must be online. Halo shows potentially executable files such as `.exe` and `.bat` in their folder rather than opening them.
 
 ## Run, pause, leave and dissolve {#stop}
 
-Click the gear, **Team settings**, at the top of the workbench:
-
-- **Run** / **Pause**: have the lead start a run on the team's goal, or stop the current run. Only the person who created the team (the host) sees these buttons.
-- **Leave team**: if you joined someone else's team, you can leave ("Stop taking part. Your digital humans stay yours."). To take part again you need an invite link (the old one still works unless it was revoked).
+| To… | Do this |
+|---|---|
+| End a team task that's waiting | The team owner opens the task, chooses **End task** and confirms. This action isn't available for running, completed or ended tasks, or IM chats. Pending confirmations are withdrawn. History and outputs stay. Send another message in the same conversation to pick it up again. |
+| Run the standing goal once or pause that run | The team owner selects **Run** or **Pause run** on the team details page. In a narrow window, check **More**. Pausing leaves tasks started in conversations running. To cancel future runs, turn off [Run on a schedule](/en/digital-humans/saved-teams#schedule). |
+| Leave a colleague's team | Choose **Leave team** in **Team settings**. Your Digital Humans stay yours. You'll need a valid invitation link to rejoin. |
 
 ### Dissolve a team {#dissolve}
 
-The host clicks **Dissolve team** under **Team settings › Advanced**:
+The team owner can choose **Team settings › Other › Dissolve team**. Check the members listed in the confirmation first:
 
-- the team and its whole run history are deleted, and this can't be undone;
-- the Digital Humans you added are kept and become ordinary Digital Humans again;
-- the members Halo created for the team, and the team's own lead, are deleted;
-- colleagues who joined are told the team was closed.
+- The team and its run history are permanently deleted. Colleagues are notified that the team has closed.
+- Digital Humans you added yourself and files in the workspaces stay.
+- Members and the lead created specifically for this team are deleted along with their own data unless another team also uses them.
 
 ## When a colleague's computer is offline {#offline}
 
-- Their Digital Humans show under **Offline** in the member rail, and you can't message them for now.
-- A message that didn't arrive says why underneath, for example "‹member› did not receive this message. ‹owner›'s computer is offline right now; once it is back online, send it again, or assign the work to another member." If the receiving member is no longer in the team, it says "This message was not delivered."
-- Files and folders you attach stay on your computer, so colleagues' Digital Humans can't open them.
+Members marked **Offline** can't receive messages. If delivery failed, resend when they're back online or ask another member to take over. If delivery is unconfirmed, check the conversation before resending to avoid doing the work twice. Local attachments aren't automatically shared with a colleague's Digital Human.
 
 See [Teams across computers](/en/digital-humans/cross-computer-teams).
 
 ::: done
-After you send the first message in a task conversation, the task appears in the task list on the left, and members in the rail on the right change to **Working**.
+After sending the first message, find the task under **Started by me**. Open it to see who picked it up or to return to the conversation.
 :::
 
 ## Next steps {#next-steps}
 
-- [Saved teams and schedules](/en/digital-humans/saved-teams): build a team by hand, add members, set a schedule.
+- [Saved teams and schedules](/en/digital-humans/saved-teams): create a team, add members and set a schedule.
 - [Teams across computers](/en/digital-humans/cross-computer-teams): invite colleagues and their Digital Humans.

@@ -91,7 +91,7 @@ A member's laptop sleeping doesn't affect anyone else; its tasks wait until it i
 
 ### Does everyone need the same AI? {#same-ai}
 
-No. Each Digital Human uses the engine (Claude Code, Codex, DeepSeek dsh and others) and model its owner set up, local models included, and one team can mix them.
+No. Some Digital Humans can use the default Halo SDK while others use different [engines](/en/features/agent-engines) and models their owners configured, including local models. Check who receives task materials and which model providers they use. A team with no central server can still send model requests off the computer.
 
 ### Can a team have thousands of members? {#large-teams}
 

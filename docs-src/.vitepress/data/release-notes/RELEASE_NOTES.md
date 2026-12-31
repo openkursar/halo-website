@@ -1,5 +1,33 @@
 ## Next
 
+- 录音和视频：定位本地文件中的声音或画面变化，再用兼容模型查看相关片段。比如「演示里哪一步开始报错？」
+- 长对话导航：跳回之前的提问，问题很多时还可以按关键词查找。
+- 团队任务：查看谁交付了哪些文件、何时交付，再回到对话里追问。
+- 命令行工具：从提供这类工具的商店安装，在能力库中查看已安装的工具。
+
+- Audio and video: locate changes in sound or picture in a local recording, then review the relevant passages with a compatible model.
+- Long conversations: jump back to a question or search your prompts when there are too many to show.
+- Team tasks: see who delivered each file and when, then return to the conversation to follow up.
+- CLI tools: install command-line tools from stores that offer them and find installed tools in the capability library.
+
+## v3.2.1
+- Halo SDK 成为默认引擎，仍可切换到 Claude Code 或 Codex。
+- 负载均衡：多个模型或账号可按优先级尝试，或分担新对话。
+- 多模型协作：为子代理配置可选模型，让不同模型分担同一个任务。
+- 图片生成：用 ChatGPT 账号生成或编辑图片。
+
+- Halo SDK became the default engine. You can still switch to Claude Code or Codex.
+- Load balancing: try models or accounts in order or spread new conversations across the group.
+- Multi-model collaboration: choose which models subagents can use to work on parts of the same task.
+- Image generation: create or edit images with a ChatGPT account.
+
+## v3.0.5
+- 支持用 WorkBuddy 或 CodeBuddy 账号登录，使用账号有权访问的模型。
+- 企业微信、飞书和微信机器人在断网、唤醒或换网后自动重连。修复了部分流式回复丢失和 Windows 文件列表意外变空的问题。
+
+- Sign in with a WorkBuddy or CodeBuddy account to use the models available to that account.
+- WeCom, Feishu and WeChat bots reconnect after a network interruption, wake or network change. Fixes include missing streamed replies and file lists appearing empty on Windows.
+
 ## v3.0.4
 Halo 3.0：数字人团队 · 新首页与界面 · 飞书机器人 · 日常助理与提醒 · 会话通信与操作 Halo · 记忆进化 · Office 文档处理 · 多账号与模型选择
 Halo 3.0: Digital human teams · New home and interface · Feishu bot · Everyday assistant and reminders · Conversations that work together and operate Halo · Evolving memory · Office documents · Multiple accounts and model choice

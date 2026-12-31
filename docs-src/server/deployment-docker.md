@@ -36,25 +36,29 @@ docker build -t halo-server:latest deploy/server
 
 ## 2. 运行容器 {#run}
 
-挂载一个本地目录作为持久化数据卷，并通过环境变量设置访问密码和大模型：
+先在宿主机导出 `HALO_REMOTE_PASSWORD`、`HALO_AI_API_URL`、`HALO_AI_API_KEY` 和 `HALO_AI_MODEL`，或用部署平台注入。下面的命令从当前环境读取这些值，变量说明见[配置示例](/server/configuration#example-env)。
 
 ```bash
+: "${HALO_REMOTE_PASSWORD:?请导出随机访问密码}"
+: "${HALO_AI_API_URL:?请导出网关地址}"
+: "${HALO_AI_API_KEY:?请导出网关密钥}"
+: "${HALO_AI_MODEL:?请导出模型 ID}"
 docker run -d \
   --name halo-server \
-  -p 8080:8080 \
+  -p 127.0.0.1:8080:8080 \
   -v /srv/halo-data:/data \
   -e HALO_DATA_DIR=/data \
-  -e HALO_REMOTE_PASSWORD=<YOUR_ACCESS_PASSWORD> \
+  -e HALO_REMOTE_PASSWORD \
   -e HALO_AI_PROVIDER=openai \
-  -e HALO_AI_API_URL=https://ai-gateway.example.com/v1 \
-  -e HALO_AI_API_KEY=<YOUR_API_KEY> \
-  -e HALO_AI_MODEL=<MODEL_NAME> \
+  -e HALO_AI_API_URL \
+  -e HALO_AI_API_KEY \
+  -e HALO_AI_MODEL \
   halo-server:latest
 ```
 
-- `<YOUR_ACCESS_PASSWORD>`：8–64 位的随机密码，例如 `openssl rand -hex 24` 的输出。登录页不接受少于 8 位的密码。
-- `<YOUR_API_KEY>`、`<MODEL_NAME>`：你的模型网关的密钥和模型名。
-- `-p 8080:8080`：把容器的 `8080`（`PORT` 的默认值）映射到宿主机。
+- `HALO_REMOTE_PASSWORD`：8–64 位的随机密码，例如 `openssl rand -hex 24` 的输出。首次启动没有默认密码。
+- `HALO_AI_API_URL`、`HALO_AI_API_KEY`、`HALO_AI_MODEL`：OpenAI 兼容网关的基础地址、密钥和模型 ID。
+- `-p 127.0.0.1:8080:8080`：仅宿主机本地可访问。跨机器使用时，通过支持 WebSocket 的 HTTPS 反向代理连接，不要公开明文端口。
 - `-v /srv/halo-data:/data` 与 `-e HALO_DATA_DIR=/data`：数据写到挂载卷，容器重建后不会丢失。全局技能、AI 引擎的会话记录和内置浏览器数据也会放进 `/data/home`。
 - 镜像已设置 `HALO_SERVER_MODE=1`，不需要再传。
 
@@ -70,7 +74,7 @@ Halo Server 运行完整的 Electron（Chromium）主进程，内存需求较大
 
 ## 3. 用 docker compose 运行 {#compose}
 
-仓库里的 `deploy/server/docker-compose.yml` 可以直接使用：生成应用包后，改好其中的密码和模型配置，在 `deploy/server` 目录执行 `docker compose up -d`。等价配置如下：
+这是 `docker run` 的替代方案，不要同时启动两份。仓库的 `deploy/server/docker-compose.yml` 要求提供 `HALO_REMOTE_PASSWORD`，模型项是示例值，默认发布到所有网卡。下面改为只监听宿主机回环地址，复用上面的数据目录和变量。把以下内容保存到单独目录的 `compose.yaml`，在该目录运行命令。
 
 ```yaml
 services:
@@ -79,16 +83,16 @@ services:
     container_name: halo-server
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
-      - ./data:/data
+      - /srv/halo-data:/data
     environment:
       HALO_DATA_DIR: /data
-      HALO_REMOTE_PASSWORD: <YOUR_ACCESS_PASSWORD>
+      HALO_REMOTE_PASSWORD: "${HALO_REMOTE_PASSWORD:?required}"
       HALO_AI_PROVIDER: openai
-      HALO_AI_API_URL: https://ai-gateway.example.com/v1
-      HALO_AI_API_KEY: <YOUR_API_KEY>
-      HALO_AI_MODEL: <MODEL_NAME>
+      HALO_AI_API_URL: "${HALO_AI_API_URL:?required}"
+      HALO_AI_API_KEY: "${HALO_AI_API_KEY:?required}"
+      HALO_AI_MODEL: "${HALO_AI_MODEL:?required}"
     mem_limit: 8g
 ```
 
@@ -125,7 +129,7 @@ curl -X POST http://127.0.0.1:8080/api/remote/login \
 ```
 
 ::: done
-浏览器打开 `http://<HOST>:8080`，用访问密码登录，看到和桌面版一样的 Halo 界面，就说明部署成功了。
+浏览器打开 `http://127.0.0.1:8080`，用访问密码登录，看到和桌面版一样的 Halo 界面，就说明部署成功了。
 :::
 
 查看日志。容器启动时会打印缺失的共享库，便于排查基础镜像差异：

@@ -26,7 +26,7 @@ Your back end owns user identity, the entry point, the interface and the synchro
 
 Make the base URL a configuration value; never hard-code it:
 
-- Direct: `http://<HOST>:8080`
+- Direct: `http://127.0.0.1:8080`
 - Behind a reverse proxy path prefix: `https://<HOST>/<PATH_PREFIX>`
 
 Every HTTP endpoint and the WebSocket live under the base URL: sending a message is `<BASE_URL>/api/apps/<APP_ID>/chat/send`, and the WebSocket is `<BASE_URL>` with `http` replaced by `ws`, plus `/ws`.
@@ -84,7 +84,9 @@ Every later call needs the Digital Human's `appId` and the `spaceId` of its work
 
 ## 2. Give each end user a chat thread {#threads}
 
-One Digital Human serves all your end users. Each user gets a chat thread of their own, so their contexts never mix. The thread is chosen with `conversationId`, which accepts these forms:
+One Digital Human can maintain separate chat histories for different users. **A thread is not an access boundary.** Memory, workspace files and tools may still be shared. Authenticate users on your back end and look up each user's thread there. Never accept arbitrary `conversationId` values from clients. If customers need isolated data, don't share a Digital Human and workspace across them.
+
+For ordinary application threads, use these `conversationId` forms:
 
 | `conversationId` | Use |
 |---|---|
@@ -94,7 +96,7 @@ One Digital Human serves all your end users. Each user gets a chat thread of the
 
 The second form is the one to use: user 12345's thread is `app-chat:<APP_ID>:http:direct:user-12345`. When the user comes back, keep using the same key and the context continues; a new user gets a new key.
 
-::: warning Other forms are refused
+::: warning Don't invent team or IM session keys
 A bare custom string such as `user-12345` returns `400`, with the accepted forms in the error message. A thread bound to an IM chat cannot be written to through the API either: the API never speaks for a person in a real chat.
 :::
 

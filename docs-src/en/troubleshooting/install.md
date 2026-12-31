@@ -15,7 +15,7 @@ You can't ask Halo for help before it's installed and running, so work through t
 | System | Requirement | If yours is older |
 |---|---|---|
 | macOS | macOS 12 or later, Apple silicon or Intel | Older Macs stay on Halo 2.x |
-| Windows | 64-bit (x64) | There's no ARM build |
+| Windows | Windows 10 or later, 64-bit (x64) | There's no ARM build |
 | Linux | 64-bit (x64), glibc 2.34 or later (for example Ubuntu 22.04, Debian 12) | Systems with an older glibc stay on 2.1.15 |
 
 ## Mac says Halo "can't be opened" or the developer "can't be verified" {#macos-blocked}
@@ -28,13 +28,13 @@ Halo from the official site is notarized by Apple, so you only see the usual "do
 
 ## Windows says "Windows protected your PC" {#smartscreen}
 
-The Windows installer isn't code-signed, so SmartScreen steps in. Click **More info**, then **Run anyway**.
+SmartScreen can flag unsigned installers. Choose **More info › Run anyway** only if you’ve verified that the installer came from the official site or your organization. Otherwise cancel and download a fresh copy.
 
 ## Windows shows "First-time setup required" on first launch {#git-bash}
 
 Halo uses Git Bash to run commands (such as git, npm or pip). If none is found, this page appears on first launch:
 
-- Choose **Auto download and install** (recommended) and click **Continue**. Git Bash is bundled in the installer, so no internet is needed; once it says "Initialization complete", Halo opens.
+- Choose **Auto download and install** (recommended) and click **Continue**. If neither the installed nor bundled copy of Git Bash works, stay online for the recovery download. Halo moves on after “Initialization complete”.
 - **Skip, install manually later** works too, but the AI can't run system commands; it can only chat and write files.
 
 ### It says "Initialization failed" {#git-bash-failed}
@@ -49,8 +49,8 @@ Halo runs in "Limited functionality mode", and the workspace page shows "Command
 
 ## Linux: the AppImage won't open {#linux}
 
-- There's only an x64 AppImage; no deb or rpm.
-- After downloading, make the file executable: run `chmod +x Halo-*.AppImage` in a terminal, or tick "Allow executing file as program" in the file's properties, then double-click it.
+- Check `uname -m`. Use x64 for `x86_64`; `aarch64` needs a matching arm64 package. See [Linux installation](/en/getting-started/install#install-linux).
+- In the downloaded file’s properties, select “Allow executing file as program”, then double-click it.
 - If it quits right after opening, check that your glibc meets the [system requirements](#requirements).
 - On Linux, closing the window quits Halo, and Digital Humans' scheduled tasks stop too.
 

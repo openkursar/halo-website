@@ -47,7 +47,7 @@ Buzzwords and concepts churn fast out there; we neither chase them nor measure o
 
 > The best direction comes from the most direct feedback of individuals and teams, from the feedback of efficiency itself — not from the evolution or refinement of any concept.
 
-The buzzwords change every day. We only ask one question: **does it make people faster and freer of hassle.**
+The buzzwords change every day. We only ask one question: **Does it help people get things done faster and with less effort?**
 
 ---
 
@@ -79,8 +79,8 @@ We believe the computing platform of the future should not merely offer Copilot 
 
 ## About the DHP Protocol
 
-Based on the above philosophy, we proposed **DHP (Digital Human Protocol)** — an open AI digital human distribution protocol.
+That belief led us to propose **DHP (Digital Human Protocol)**, an open protocol for sharing Digital Humans.
 
-Developers write a `spec.yaml` and submit it to the DHP Registry; once it is reviewed and merged, users can install and use your digital human with a single click.
+Developers describe a Digital Human’s role, instructions and required skills in `spec.yaml`. They can bundle that file and any included skills into a `.dhpkg` package to share directly or distribute through a store.
 
 See [DHP protocol](/en/developers/dhp).

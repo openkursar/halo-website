@@ -61,7 +61,7 @@ Halo 读取 `spec.yaml` 文件时（**导入**，或 [`POST /api/apps/import-spe
 字段路径里，`[]` 表示列表中的每一项，`<…>` 表示映射的键。路径后面括号里的值，例如（`schedule`），表示该字段只用于这种触发类型。
 
 <!-- generated:spec-fields automation -->
-_本表由 Halo 3.0.4 的 schema 生成。_
+_本表由 Halo 的 schema 生成。_
 
 ### 顶层字段 {#fields-top}
 
@@ -74,7 +74,7 @@ _本表由 Halo 3.0.4 的 schema 生成。_
 | `author` | `string`（非空） | 是 | — | 作者。发布后它会成为商店地址的命名空间：`<author>/<name>`。技能可以不写。 |
 | `description` | `string`（非空） | 是 | — | 用一两句话说明它做什么，显示在列表和商店里。 |
 | `icon` | `string` | 否 | — | 一个 emoji 或图片 URL。其他值会退回类型图标；没有图标的数字人会得到自动生成的头像。 |
-| `permissions` | `string[]` | 否 | — | 安装时要打开的能力：`ai-browser`、`ai-terminal`、`email`、`im-push`（这四项默认就是开的），以及默认关闭的 `halo-api-ref`（操作 Halo）和 `conversation-collab`（对话协作）。spec 只能增加能力，用户仍可以关掉其中任何一项。 |
+| `permissions` | `string[]` | 否 | — | 安装时要打开的能力：`ai-browser`、`ai-terminal`、`email`、`im-push`、`web-search`（默认开启），以及默认关闭的 `conversation-collab`。`halo-api-ref` 不是权限开关：主人的数字人默认可以操作 Halo，外部发送者和临时团队成员不因此获得该能力。spec 只能增加可开关的能力，用户仍可以关闭它。 |
 | `requires` ([见下文](#field-requires)) | `object` | 否 | — | 依赖的 MCP 服务器和技能。 |
 | `config_schema` ([见下文](#field-config-schema)) | `object[]` | 否 | — | 用户在安装时填写、之后还能修改的设置表单。每次运行和聊天，数字人都会拿到按 `key` 给出的当前值，未填写的用默认值补上。 |
 | `store` ([见下文](#field-store)) | `object` | 否 | — | 商店条目信息，发布或从商店安装时使用。 |
@@ -87,7 +87,7 @@ _本表由 Halo 3.0.4 的 schema 生成。_
 | `output` ([见下文](#field-output)) | `object` | 否 | — | **无效果：** 可以写，但不会被读取。本意是配置通知和输出格式。请在系统提示词里写明要发通知：数字人会通过 设置 里配置的通知通道发送。 |
 | `escalation` ([见下文](#field-escalation)) | `object` | 否 | — | 它的提问等待回答的时长。数字人随时都可以停下来提问。 |
 | `recommended_model` | `string` | 否 | — | 推荐使用的模型。在用户选择模型的地方作为提示显示，不会自动切换模型。 |
-| `browser_login` ([见下文](#field-browser-login)) | `object[]` | 否 | — | 数字人工作前，用户需要在 AI 浏览器里登录的网站。Halo 会请用户登录，数字人永远拿不到密码。 |
+| `browser_login` ([见下文](#field-browser-login)) | `object[]` | 否 | — | 需要用户在 AI 浏览器里登录的网站。Halo 会提示登录，但不会阻止运行。请在指令中要求数字人先检查登录状态，未登录就停止操作。 |
 
 ### `requires` {#field-requires}
 
@@ -98,11 +98,11 @@ _本表由 Halo 3.0.4 的 schema 生成。_
 | `mcps[].reason` | `string` | 否 | — | 为什么需要这个服务器，显示在依赖旁边。 |
 | `mcps[].bundled` | `boolean` | 否 | — | **无效果：** 可以写，但不会被读取。本意是标记随包附带的 MCP 服务器。 |
 | `mcps[].enabled` | `boolean` | 否 | — | 设为 `false` 会保留声明，但这位数字人在运行和聊天中都不再使用这个服务器。服务器本身对其他人照常可用。 |
-| `skills` | `(string \| object)[]` | 否 | — | 随它一起安装的技能，可以写 id 或对象。它所在工作区和全局范围里的技能本来就都能用；这个列表只决定要安装哪些。 |
-| `skills[].id` | `string`（非空） | 是 | — | 技能 id。 |
+| `skills` | `(string \| object)[]` | 否 | — | 随数字人分享、安装的技能，可以写 id 或对象。声明提示词实际依赖的所有非内置技能，包括自己的技能文件夹。分享只携带声明项：商店引用或打包文件。它不是运行时白名单，技能库可用状态和发送者权限仍然生效。 |
+| `skills[].id` | `string`（非空） | 是 | — | 本地技能文件夹名或商店技能 slug。除非 bundled 为 true，创建和更新会把本地已安装的商店技能归一为商店 slug；不要填显示标题或绝对路径。 |
 | `skills[].reason` | `string` | 否 | — | 为什么需要这个技能。 |
-| `skills[].bundled` | `boolean` | 否 | — | 技能放在包内 `skills/<id>/` 下、而不是来自商店时设为 `true`。 |
-| `skills[].files` | `string[]` | 否 | — | 包内技能的文件列表，路径相对于 `skills/<id>/`，例如 `SKILL.md` 和 `index.js`。 |
+| `skills[].bundled` | `boolean` | 否 | — | 设为 `true` 表示打包技能文件，而不是只保留商店引用。发布也会自动打包没有匹配商店条目的可用本地依赖。包内路径为 `skills/<folder>/`；带命名空间的商店 slug 不会直接变成多层目录。 |
+| `skills[].files` | `string[]` | 否 | — | 包内技能的文件列表，路径相对于包内目录 `skills/<folder>/`，例如 `SKILL.md` 和 `index.js`。发布会把 bundled id 对齐为该目录名。 |
 
 ### `config_schema` {#field-config-schema}
 
@@ -126,6 +126,7 @@ _本表由 Halo 3.0.4 的 schema 生成。_
 | `slug` | `string` | 否 | — | 包在商店里的地址。发布时会自动设为 `<author>/<name>`。 |
 | `category` | `string` | 否 | — | 在商店里归属的分类。 |
 | `tags` | `string[]` | 否 | = `[]` | 帮助别人在商店里找到它的标签。 |
+| `changelog` | `string` | 否 | — | 向商店发布更新时保留的版本说明。 |
 | `locale` | `string` | 否 | — | 包的主要语言，用语言标签表示，例如 `zh-CN`。 |
 | `min_app_version` | `string` | 否 | — | 适用的最低 Halo 版本。商店会显示它，但 Halo 不会因此阻止旧版本安装。 |
 | `license` | `string` | 否 | — | 许可证，使用 SPDX 标识，例如 `MIT`。随包保存。 |
@@ -150,7 +151,7 @@ _本表由 Halo 3.0.4 的 schema 生成。_
 
 | 字段 | 类型 | 必填 | 默认值 / 可选值 | 说明 |
 |---|---|---|---|---|
-| `id` | `string` | 否 | — | 这个触发器的 id，在 spec 内唯一。不写时按顺序编号为 `0`、`1`…… |
+| `id` | `string` | 否 | — | 触发器 id，在 spec 内唯一。未指定时模型看到的是按顺序排列的 `#1`、`#2`……。如果指令中需要引用某个触发器，建议明确填写 id。 |
 | `source` | `object` | 是 | — | 什么会启动一次运行。 |
 | `source.type` | `enum` | 是 | `schedule`, `file`, `webhook`, `webpage`, `rss`, `custom`, `wecom` | 会启动运行的是 `schedule`、`file` 和 `webhook`。`webpage`、`rss`、`custom` 和 `wecom` 可以写，但没有任何事件来源会产生它们的事件。发给机器人的消息通过机器人绑定交给数字人，不需要触发器。 |
 | `source.config`（`schedule`） | `object` | 是 | — | 运行时间：`every` 或 `cron`。 |

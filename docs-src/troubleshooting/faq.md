@@ -20,10 +20,10 @@ Halo 会查自己的官方文档来回答。下面这些问题，都可以这样
 
 ### Halo 收费吗？ {#is-it-free}
 
-Halo 不按使用收费，也不需要注册 Halo 账号。要花钱的是 AI 模型：用 API Key 时，按用量付费给模型服务商；用 Claude、ChatGPT、GitHub Copilot 这类账号登录时，用的是你在那边的订阅。怎么选，见 [连接 AI 模型](/getting-started/setup-ai)。
+Halo 不按使用收费，也不需要注册 Halo 账号。要花钱的是 AI 模型：用 API Key 时，按用量付费给模型服务商；用 Claude、GitHub Copilot 这类账号登录时，用的是你在那边的订阅。怎么选，见 [连接 AI 模型](/getting-started/setup-ai)。
 
 <!-- public:start -->
-Halo 是 MIT 许可证的开源软件，代码在 [GitHub](https://github.com/openkursar/hello-halo) 上。登录方式里，**腾讯** 和 **Kiro** 两项的说明写着可以免费使用，额度和条件由这两家决定。
+Halo 是 MIT 许可证的开源软件，代码在 [GitHub](https://github.com/openkursar/hello-halo) 上。不同版本提供的登录方式可能不同。如果页面列出 **腾讯** 或 **Kiro**，是否有免费额度、额度多少由服务商决定。
 <!-- public:end -->
 
 ### 用了多少 token、花了多少钱，在哪里看？ {#token-usage}
@@ -38,7 +38,7 @@ Halo 是 MIT 许可证的开源软件，代码在 [GitHub](https://github.com/op
 
 ### API Key 存在哪里，安全吗？ {#are-keys-safe}
 
-公开版把 API Key、登录令牌等以明文保存在本机的 `~/.halo/config.json` 里，界面上只显示 `***`。不要把这个文件发给别人，也不要放进网盘同步。见 [密钥和凭据](/advanced/security#credentials)。
+公开版把 API Key、登录令牌等以明文保存在本机的 `~/.halo/config.json` 里。即使界面遮住了密钥，配置文件仍含敏感信息。不要把这个文件发给别人，也不要放进网盘同步。见 [密钥和凭据](/advanced/security#credentials)。
 
 ### AI 会不会不经我同意就改文件、删文件？ {#does-ai-ask-first}
 
@@ -48,7 +48,7 @@ Halo 是 MIT 许可证的开源软件，代码在 [GitHub](https://github.com/op
 
 ### 支持哪些模型？ {#which-models}
 
-两类都行：用账号登录（Claude、ChatGPT、GitHub Copilot 等），或者用 **自定义 API** 填 API Key，接入 DeepSeek、Kimi、智谱这类兼容 OpenAI 或 Anthropic 接口的服务，公司自己的模型网关也可以。每个会话可以单独选模型。见 [模型与账号](/features/models) 和 [获取 API Key](/getting-started/api-keys)。
+两类都行：用账号登录（Claude、GitHub Copilot 等），或者用 **自定义 API** 填 API Key，接入 DeepSeek、Kimi、智谱这类兼容 OpenAI 或 Anthropic 接口的服务，公司自己的模型网关也可以。每个会话可以单独选模型。见 [模型与账号](/features/models) 和 [获取 API Key](/getting-started/api-keys)。
 
 ### 不联网能用吗？ {#offline}
 
@@ -86,11 +86,11 @@ Halo 是 MIT 许可证的开源软件，代码在 [GitHub](https://github.com/op
 
 ### 我的电脑系统比较旧，能用吗？ {#older-systems}
 
-Halo 3.0 需要 macOS 12 及以上、64 位的 Windows 10 及以上，或 glibc 2.34 及以上的 64 位 Linux。更旧的系统请继续使用 2.x，见 [旧系统继续使用 2.x](/advanced/updates#older-systems)。
+Halo 需要 macOS 12 及以上、64 位的 Windows 10 及以上，或 glibc 2.34 及以上的 64 位 Linux。更旧的系统请继续使用 2.x，见 [旧系统继续使用 2.x](/advanced/updates#older-systems)。
 
 ### 照着教程找不到按钮，界面对不上 {#ui-does-not-match}
 
-这份文档对应 Halo 3.0.4。2.x 的很多菜单和名称已经变了，例如「空间」改叫「工作区」，聊天框里的「工具」按钮换成了 **＋** 面板。先更新到最新版；还在用 2.x 的，见 [旧系统继续使用 2.x](/advanced/updates#older-systems)。
+先在 **设置 › 关于** 看版本。旧教程里的「空间」现在叫「工作区」，聊天框的「工具」改为 **＋**。在普通对话里，网页控制、文字识别和操作 Halo 等能力会按需调用，不需要找开关。见[输入框里的按钮](/getting-started/app-tour#composer)。还在用 2.x 的，见[旧系统继续使用 2.x](/advanced/updates#older-systems)。
 
 ### 卸载 Halo 会删掉我的数据吗？ {#uninstall}
 

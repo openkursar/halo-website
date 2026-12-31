@@ -36,8 +36,8 @@
   },
   "permissions": {
     "source": "cb60a948de04",
-    "en": "Capabilities to turn on at install: `ai-browser`, `ai-terminal`, `email`, `im-push` (on by default anyway), `halo-api-ref` (Operate Halo) and `conversation-collab` (Conversation Collaboration), both off by default. A spec can only add a capability; the user can still turn any of them off.",
-    "zh": "安装时要打开的能力：`ai-browser`、`ai-terminal`、`email`、`im-push`（这四项默认就是开的），以及默认关闭的 `halo-api-ref`（操作 Halo）和 `conversation-collab`（对话协作）。spec 只能增加能力，用户仍可以关掉其中任何一项。"
+    "en": "Capabilities to turn on at install: `ai-browser`, `ai-terminal`, `email`, `im-push`, `web-search` (on by default), and `conversation-collab` (off by default). `halo-api-ref` is not a permission switch: the owner's digital human receives Operate Halo by default, but outside senders and disposable team members do not. A spec can only add a switchable capability; the user can turn it off.",
+    "zh": "安装时要打开的能力：`ai-browser`、`ai-terminal`、`email`、`im-push`、`web-search`（默认开启），以及默认关闭的 `conversation-collab`。`halo-api-ref` 不是权限开关：主人的数字人默认可以操作 Halo，外部发送者和临时团队成员不因此获得该能力。spec 只能增加可开关的能力，用户仍可以关闭它。"
   },
   "requires": {
     "source": "1a9cdea77aba",
@@ -72,13 +72,13 @@
   },
   "requires.skills": {
     "source": "2ad66d4b890f",
-    "en": "Skills to install together with it, as ids or objects. Every skill in its workspace or global scope is available to it anyway; this list only decides what gets installed.",
-    "zh": "随它一起安装的技能，可以写 id 或对象。它所在工作区和全局范围里的技能本来就都能用；这个列表只决定要安装哪些。"
+    "en": "Skills to carry with the Digital Human, as ids or objects. Declare every non-built-in skill its prompt relies on, including personal folders. Sharing includes only declared dependencies, by Store reference or packaged files. This is not a runtime allowlist; library availability and sender policies still apply.",
+    "zh": "随数字人分享、安装的技能，可以写 id 或对象。声明提示词实际依赖的所有非内置技能，包括自己的技能文件夹。分享只携带声明项：商店引用或打包文件。它不是运行时白名单，技能库可用状态和发送者权限仍然生效。"
   },
   "requires.skills[].id": {
     "source": "23a7a30ef349",
-    "en": "Skill id.",
-    "zh": "技能 id。"
+    "en": "Local skill folder name or a Store skill slug. Unless bundled is true, creation and update normalize a locally installed Store skill to its Store slug; do not use a display title or absolute path.",
+    "zh": "本地技能文件夹名或商店技能 slug。除非 bundled 为 true，创建和更新会把本地已安装的商店技能归一为商店 slug；不要填显示标题或绝对路径。"
   },
   "requires.skills[].reason": {
     "source": "1214e1bef302",
@@ -87,13 +87,13 @@
   },
   "requires.skills[].bundled": {
     "source": "11b80591ba1d",
-    "en": "`true` when the skill ships inside the package under `skills/<id>/` rather than coming from the Store.",
-    "zh": "技能放在包内 `skills/<id>/` 下、而不是来自商店时设为 `true`。"
+    "en": "`true` requests files inside the package rather than a Store reference. Publishing also bundles available local dependencies that no matching Store listing resolves. The package uses `skills/<folder>/`; a namespaced Store slug is not a nested folder path.",
+    "zh": "设为 `true` 表示打包技能文件，而不是只保留商店引用。发布也会自动打包没有匹配商店条目的可用本地依赖。包内路径为 `skills/<folder>/`；带命名空间的商店 slug 不会直接变成多层目录。"
   },
   "requires.skills[].files": {
     "source": "89f39a6f3d9f",
-    "en": "For a bundled skill, its files relative to `skills/<id>/`, such as `SKILL.md` and `index.js`.",
-    "zh": "包内技能的文件列表，路径相对于 `skills/<id>/`，例如 `SKILL.md` 和 `index.js`。"
+    "en": "For a bundled skill, its files relative to the package directory `skills/<folder>/`, such as `SKILL.md` and `index.js`. Publishing aligns the bundled id to that folder.",
+    "zh": "包内技能的文件列表，路径相对于包内目录 `skills/<folder>/`，例如 `SKILL.md` 和 `index.js`。发布会把 bundled id 对齐为该目录名。"
   },
   "config_schema": {
     "source": "94cd56d0f0df",
@@ -270,8 +270,8 @@
   },
   "subscriptions[].id": {
     "source": "5b61baeedc1c",
-    "en": "Id of this trigger, unique in the spec. Without one, triggers are numbered `0`, `1`, … in order.",
-    "zh": "这个触发器的 id，在 spec 内唯一。不写时按顺序编号为 `0`、`1`……"
+    "en": "Trigger id, unique within this spec. Without one, the model sees `#1`, `#2`, … in order. Give each trigger an explicit id if your instructions refer to it.",
+    "zh": "触发器 id，在 spec 内唯一。未指定时模型看到的是按顺序排列的 `#1`、`#2`……。如果指令中需要引用某个触发器，建议明确填写 id。"
   },
   "subscriptions[].source": {
     "source": "f5740e91635c",
@@ -507,8 +507,8 @@
   },
   "browser_login": {
     "source": "5920993e7c7c",
-    "en": "Websites the user must be signed in to in the AI Browser before it can work. Halo asks the user to sign in; the Digital Human never sees the password.",
-    "zh": "数字人工作前，用户需要在 AI 浏览器里登录的网站。Halo 会请用户登录，数字人永远拿不到密码。"
+    "en": "Sites where Halo prompts the user to sign in through AI Browser. This does not block a run. Tell the Digital Human to check the session before acting and to stop if sign-in is required.",
+    "zh": "需要用户在 AI 浏览器里登录的网站。Halo 会提示登录，但不会阻止运行。请在指令中要求数字人先检查登录状态，未登录就停止操作。"
   },
   "browser_login[].url": {
     "source": "fc4eac441e6b",
@@ -566,8 +566,33 @@
     "zh": "单文件技能的完整 `SKILL.md` 内容。"
   },
   "skill_files": {
-    "source": "80a4180de5da",
-    "en": "Every file of the skill, keyed by its path in the skill folder. Its `SKILL.md` wins over `skill_content`.",
-    "zh": "技能的全部文件，按它在技能文件夹中的路径区分。其中的 `SKILL.md` 优先于 `skill_content`。"
+    "source": "96030b68de1d",
+    "en": "UTF-8 text files keyed by relative path. `SKILL.md` takes precedence over `skill_content`.",
+    "zh": "按相对路径保存的 UTF-8 文本文件。其中的 `SKILL.md` 优先于 `skill_content`。"
+  },
+  "skill_assets": {
+    "source": "1f8f8efdbbce",
+    "en": "Binary files keyed by relative path. Do not repeat a path from `skill_files`.",
+    "zh": "按相对路径保存的二进制文件。路径不能与 `skill_files` 重复。"
+  },
+  "skill_assets.<key>.encoding": {
+    "source": "c26fcac7f589",
+    "en": "Encoding of this file.",
+    "zh": "此文件的编码。"
+  },
+  "skill_assets.<key>.content": {
+    "source": "12995ba47f59",
+    "en": "Base64-encoded file bytes.",
+    "zh": "文件字节的 Base64 编码。"
+  },
+  "skill_modes": {
+    "source": "9cd08a8bd839",
+    "en": "File modes by relative path, integers from 0 to 511. For example, 493 represents `0755`.",
+    "zh": "按相对路径指定文件权限，取 0 到 511 的整数。例如 493 表示 `0755`。"
+  },
+  "store.changelog": {
+    "source": "8dc46ad615d4",
+    "en": "Release notes for an update published to the Store.",
+    "zh": "向商店发布更新时保留的版本说明。"
   }
 }

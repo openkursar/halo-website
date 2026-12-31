@@ -15,7 +15,7 @@ You authorize this yourself in the WeCom client; Halo can't do it for you. It's 
 
 When a newly created WeCom Intelligent Bot receives a message, it doesn't get the sender's name, only an anonymous ID, and Halo can only show that. To show real names, give the bot the "Message" capability in WeCom as a separate authorization. It's unrelated to the bot's **Bot ID** and **Secret**.
 
-While it isn't set up and some direct-chat contact still shows as an ID, the Digital Human's **IM sessions** and **Reachable Contacts** show "Contacts show raw IDs because WeCom anonymizes senders for this bot…", and **Learn how** opens this page.
+While it isn't set up and some direct-chat contact still shows as an ID, the Digital Human's **IM / Remote** and **Reachable Contacts** show "Contacts show raw IDs because WeCom anonymizes senders for this bot…", and **Learn how** opens this page.
 
 ## Step 1: authorize in WeCom {#authorize}
 
@@ -47,7 +47,7 @@ The status appears under **Name Resolution URL**:
 Lookups run in the background and apply to the **next** message from the same person, so after setting it up, wait for them to send another message before the name appears.
 
 ::: done
-The status reads "Active — sender names are being resolved", and real names appear in **IM sessions** and **Reachable Contacts**.
+The status reads "Active — sender names are being resolved", and real names appear in **IM / Remote** and **Reachable Contacts**.
 :::
 
 ## What gets resolved {#what-resolves}
@@ -63,7 +63,7 @@ A name you gave a contact yourself (**Rename**) always wins and is never overwri
 
 The authorization is valid for 7 days from when you grant it. After that:
 
-- The status changes to "Authorization expired (valid 7 days)…", and **IM sessions** shows a notice too; **How to re-authorize** brings you back to this page.
+- The status changes to "Authorization expired (valid 7 days)…", and **IM / Remote** shows a notice too; **How to re-authorize** brings you back to this page.
 - Names already resolved are kept; new contacts show IDs.
 - Authorize again in WeCom and paste the new link into **Name Resolution URL**.
 

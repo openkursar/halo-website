@@ -37,8 +37,8 @@ Its addresses, API paths and field names are placeholders such as `your-oa.examp
 
 Open `spec.yaml`. Five parts matter:
 
-- **`requires.skills`** lists the three scripts as bundled skills, so they are installed with the Digital Human into its workspace's `.claude/skills/`, the paths the prompt's `browser_run` calls use.
-- **`system_prompt`** is a procedure: a list of forbidden actions, then numbered steps that each name the exact call, such as `browser_run({ file: ".claude/skills/oa-todo-list/index.js", params: { pageSize: 30 } })`, and what to do when it fails. The last step reports with `report_to_user`.
+- **`requires.skills`** lists three bundled skills. When you import the Digital Human, Halo installs them in the workspace's `.agents/skills/` directory.
+- **`system_prompt`** is a procedure: a list of forbidden actions, then numbered steps that each name the exact call, such as `browser_run({ file: ".agents/skills/oa-todo-list/index.js", params: { pageSize: 30 } })`, and what to do when it fails. The last step reports with `report_to_user`.
 - **`config_schema`** is the settings form. `auto_approve` is a `boolean` that defaults to `false`, so the Digital Human only reports until you turn it on. `max_approvals_per_run` caps how many it may handle in one run.
 - **`memory_schema`** keeps `processed_todos`, so an item is never handled twice, plus the time of the last run and running totals.
 - **`browser_login`** names the system's address, so Halo asks you to sign in there.
@@ -107,7 +107,7 @@ In the desktop app, on the Digital Human's page, click **⋮ › Share › Expor
 | What you see | What to do |
 |---|---|
 | The report says the OA login has expired (HTTP 401) | Sign in again with **Open to log in**. Sessions expire on the system's side |
-| `Path not allowed` | The script is outside the workspace and its `.claude/skills/` folder. Import the package with **Create Digital Human › Import** so the skills land in the workspace |
+| `Path not allowed` | Check that the script is inside the workspace or an [allowed skill directory](/en/developers/digital-humans/production#script-location). Import the package with **Create Digital Human › Import** so the skills land in the workspace |
 | The Digital Human doesn't run on its own | Check `subscriptions` (the sample runs on `every: "30m"`) and that it isn't paused. Scheduled runs are also skipped while one of its questions is unanswered, such as its request to sign in again: answer it in **Work activity** |
 | Items are handled twice | The last step must write the handled ids into memory before the report |
 

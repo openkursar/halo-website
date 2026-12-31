@@ -10,11 +10,11 @@ related: [advanced/config-paths, features/operate-halo, digital-humans/permissio
 
 Halo runs on your own computer. Conversations, files, memory and keys are stored locally, and Halo has no cloud service that keeps them. What leaves the computer is mainly the conversation content sent to the model provider you chose, plus the connections you turn on yourself. When you use Halo yourself, the AI runs tools without asking each time; for IM guests and colleagues on other computers, Halo applies the limits you set.
 
-This page covers the public build of Halo 3.0.4. A Halo provided by your company may have different settings for credential encryption, browser access, tunnels and more. Your screen is the authority.
+This page covers the public build of Halo. A Halo provided by your company may have different settings for credential encryption, browser access, tunnels and more. Your screen is the authority.
 
 ## What stays local and what leaves the computer {#data-flow}
 
-The table lists every party Halo connects to on its own. All other data stays on your computer.
+The table covers common connections. With [load balancing](/en/features/load-balancing), check every source in the group. With [multiple models](/en/features/multi-model), consider what each participating model can see. Third-party tools may contact additional services.
 
 | Connects to | When | What is sent | How you control it |
 |---|---|---|---|
@@ -23,11 +23,12 @@ The table lists every party Halo connects to on its own. All other data stays on
 | Store sources (the Digital Human Protocol official source, MCP Official Registry, Smithery, Claude Skills Registry, SkillHub) | When you open the Store; every 6 hours to check installed items for updates | Catalog queries; package downloads when you install | Turn off sources you don't need in **Settings › App Store** |
 | The update feed (the project's releases page on GitHub) | 5 s after launch, every 60 minutes, and after the computer wakes | A version check; the installer download when a new version exists | See [Update Halo](/en/advanced/updates) |
 | Usage statistics (Google Analytics, Baidu Tongji) | While Halo runs | Usage events such as launch, which page was opened, a message was sent, a Digital Human ran; together with a random install ID created on this computer, plus the version, operating system and similar details. Message events only record that a message was sent, not its text | The public build has no switch in Settings to turn this off |
-| The tunnel and Halo's address service | Only after you start the tunnel in **Settings › Remote Access › Internet Access** | All traffic between remote clients and this Halo, relayed through a Cloudflare tunnel; on the first start, a request to Halo's address service for this device's permanent address | **Stop Tunnel**. See [Remote Access](#remote-access) |
+| The tunnel and Halo's address service | Only after you start the tunnel in **Settings › Remote Access › Internet Access** | All traffic between remote clients and this Halo, relayed through a Cloudflare tunnel; on the first start, a request to Halo's address service for this device's permanent address | **Turn Off**. See [Remote Access](#remote-access) |
 | Federation Gateway | Only after you fill in **Federation Gateway** | Traffic of teams across networks; the gateway only relays it | Leave it empty to keep teams on the local network. The public build has no built-in gateway, see [Federation Gateway](/en/advanced/federation-gateway) |
 | IM platforms (WeCom, Feishu, WeChat) | When a bot is connected | Messages the bot receives and sends, and files it sends | Disconnect or delete the bot in **Settings › Message Channels** |
 | Web search | When the AI searches the web | The search terms, sent to Bing (English) or Baidu (Chinese) by default; Google only when asked for | This is a built-in capability and always available |
-| Websites the AI Browser visits | While **Web Control** is on (on by default in new conversations, then your last choice carries over) | Normal web traffic, carrying your sign-ins in the Halo browser | Turn off **Web Control** in the composer under **+ › Capabilities**, see [AI Browser](#browser) |
+| Websites the AI Browser visits | When the AI uses a website | Normal web traffic, potentially using accounts signed in to Halo's browser | Sign out of accounts you no longer need. See [AI Browser](#browser) |
+| [Image generation service](/en/features/image-generation) | When generating or editing an image | The prompt and any reference images for editing | Check that you can share the material with the image provider, not just the chat model provider |
 | MCP servers and mailboxes you add yourself | When they are called | Depends on that server or mail service | Manage them in the Capability library or **Settings › Message Channels** |
 
 A few more points:
@@ -38,7 +39,7 @@ A few more points:
 
 ## Where data lives {#data-location}
 
-Halo keeps its data in two folders:
+These are the two main directories. Personal skills can also live in `~/.agents/skills/` and a workspace's `.agents/skills/`. Check [skill paths](/en/advanced/config-paths#skills) before backing up.
 
 | Folder | What it holds |
 |---|---|
@@ -50,8 +51,8 @@ For the full paths on each OS, log locations and the `HALO_DATA_DIR` environment
 ## Keys and credentials {#credentials}
 
 - **The public build stores credentials in plain text.** API keys, sign-in tokens, the Remote Access password and similar secrets are written in plain text to `~/.halo/config.json`; MCP server environment variables and headers, and values entered in a Digital Human's configuration, are also stored in plain text in Halo's data folder. Anyone or any program that can read these files can read them.
-- **Secrets in Settings only show as `***`.** Model service API keys and sign-in tokens, message channel secrets and the Remote Access password are masked in the desktop app, the Remote Access web page, the Android app and API responses. **Exception**: MCP server environment variables and headers, values entered in a Digital Human's configuration and a Store source's API key are shown and returned as stored, so remote clients and the HTTP API holding the access password can read them. Content the AI reads through [Operate Halo](/en/features/operate-halo) has all of these masked.
-- **Encryption at rest is a build option, and the public build doesn't enable it.** A company build can turn it on, and then credentials are stored encrypted. Older release notes that mention "credentials encrypted locally" do not apply to the public 3.0.4 build.
+- **Masking isn't encryption.** The configuration API masks fields such as model keys with `***`, but you can still reveal and copy the Remote Access password on the desktop. Don't assume every API response, exported configuration, MCP environment variable or header has been redacted. [Operate Halo](/en/features/operate-halo) uses a narrower local API, separate from Remote Access.
+- **Encryption at rest is a build option, and the public build doesn't enable it.** A company build can turn it on, and then credentials are stored encrypted. Older release notes that mention "credentials encrypted locally" do not apply to the public build.
 - **The Claude Code CLI sign-in doesn't store its token in Halo.** With the **Claude Code CLI** sign-in, the CLI stores and refreshes its own credential, and Halo keeps no token.
 
 So protect the data folder as you would a keychain:
@@ -59,13 +60,13 @@ So protect the data folder as you would a keychain:
 - Don't put `~/.halo` in a cloud-sync folder, a shared folder or a public backup.
 - Don't send `config.json` to anyone. For troubleshooting, use **Settings › System › System Diagnostics › Export Report** instead: the report contains no secrets itself and masks Bearer tokens, JWTs and some `sk-` keys in error messages, but not formats such as Anthropic keys (`sk-ant-…`) or OpenAI project keys (`sk-proj-…`), so read it before you send it; see [Logs and diagnostics](/en/troubleshooting/diagnostics#report).
 - Protect the computer with a sign-in password and don't share your OS account.
-- Choosing **Claude CLI Default** under **Settings › Advanced › Claude CLI Integration › Config Directory** shares `~/.claude` with a standalone Claude CLI and is marked **High Risk**. Unless you need it, keep **Halo Default**.
+- Choosing **Claude CLI Default** under **Settings › Advanced › Claude Code compatibility › Config Directory** shares `~/.claude` with a standalone Claude CLI and is marked **High Risk**. Unless you need it, keep **Halo Default**.
 
 ## The AI runs tools without asking each time {#tool-permissions}
 
 When you use Halo yourself, the AI runs commands, edits and deletes files, and calls tools **without asking for your approval first**.
 
-At the top of **Settings › System**, the **Permissions** card shows the badge **Full Permission Mode** and a **Trust Mode** switch ("Automatically execute all operations") that is always on and cannot be turned off. Halo 3.0.4 has no "ask me before each call" mode.
+At the top of **Settings › System**, the **Permissions** card shows the badge **Full Permission Mode** and a **Trust Mode** switch ("Automatically execute all operations") that is always on and cannot be turned off. Halo has no "ask me before each call" mode.
 
 The only thing that makes the AI stop and wait for you is the question card it shows in a conversation: it continues after you answer. Unattended contexts, such as IM chats and scheduled runs, cannot use that card.
 
@@ -74,11 +75,11 @@ These are the limits that do apply:
 | Limit | Effect |
 |---|---|
 | The folder behind a workspace | The AI works mainly inside the workspace. Point workspaces only at folders you're comfortable letting the AI change |
-| Composer **+ › Capabilities** | Switches such as **Web Control**, **AI Terminal** and **Operate Halo** decide whether the AI has those tools. The AI cannot turn a switch on itself, see [Capabilities](/en/features/capabilities) |
+| Composer **+ › Capabilities** | In regular conversations the AI uses **Web Control**, **Operate Halo** and, on supported platforms, **AI Terminal** as needed. These entries have no switches. Check Digital Human permissions separately. See [Capabilities](/en/features/capabilities) |
 | **Settings › Advanced › Built-in MCP Extensions** | Turning off a group of built-in tools removes them from the AI |
 | Requests not made by you | IM guests and colleagues on other computers are bound by permission settings, see [IM guests](#guests) and [Other computers](#other-computers) |
 
-**Operate Halo** is off by default. When it is on, the AI can change **every** workspace, Digital Human and team in this Halo through Halo's own API, not only the current workspace, and deletions have no confirmation dialog; only actions that cannot be undone come with an instruction for the AI to confirm with you in plain language first. Even with it on, the AI cannot add model sources, change general settings such as permissions or appearance, or touch Remote Access. A few routes do accept secrets (an existing WeChat bot's token, a Store source's API key; the route that edits a model source would also take an API key, but Halo tells the AI not to send one). A key typed into a conversation stays in the conversation history and is sent to your model provider, so enter keys in Settings yourself. See [Operate Halo safety](/en/features/operate-halo#safety).
+**Operate Halo** in a regular conversation needs neither Remote Access nor its password. It can change other workspaces, Digital Humans and teams. Name the target and scope, for example, “List my old workspaces, but don't delete anything.” A request for confirmation in chat is not a system-enforced safeguard. Set up model sources and Remote Access in Settings yourself. Keep keys out of conversations: they become part of the history and model context. See [Operate Halo safety](/en/features/operate-halo#safety).
 
 ## What the logs contain {#logs}
 
@@ -123,7 +124,7 @@ For what each switch does, how to find your own user ID and example setups, see 
 
 In a [team across computers](/en/digital-humans/cross-computer-teams), a colleague's Digital Human, or the colleague in person, can ask your Digital Humans for work. Those requests run **on your computer**, limited by what you set for each member:
 
-- When you invite, join or add a member, Halo asks "What the people you invite can have your digital humans do", with the answers **Read only**, **Read and write files** and **Everything it can normally do**. In 3.0.4 the default is **Read only**.
+- When you invite, join or add a member, Halo asks "What the people you invite can have your digital humans do", with the answers **Read only**, **Read and write files** and **Everything it can normally do**. The default is **Read only**.
 - You can fine-tune it later in the member's **What others can ask it to do** setting, which uses the same switches as IM guests.
 - A request from another computer can always use memory, and its file access is limited to this workspace. Only with everything on can it reach files outside the workspace the way you do.
 - **Operate Halo** is never lent to a colleague.
@@ -143,7 +144,7 @@ Once **Settings › Remote Access** is on, anyone who has the access password ha
 | Global lockout | 10 failures within 60 minutes across all IPs lock out every client, you included, for 30 minutes |
 | Lockout alert | A desktop system notification. Restarting Halo resets the counters |
 | Local network | Uses `http://`, unencrypted. On a public network, use the tunnel's HTTPS address instead |
-| Internet Access | Relayed through a Cloudflare tunnel and Halo's address service — **not a peer-to-peer connection**. The QR code holds only the address, not the password |
+| Internet Access | Relayed through Cloudflare Tunnel or the configured relay gateway — **not a peer-to-peer connection**. The QR code holds only the address, not the password |
 
 Turn Remote Access off, or stop the tunnel, when you don't need it. If you suspect the password has leaked, change it at once, and use **Change address** to replace the public address if needed. See [Remote Access safety](/en/features/remote-access#safety).
 
@@ -167,9 +168,9 @@ In an IM chat, the AI can send reports, images and PDFs back to the chat, but **
 
 So don't keep sensitive files in the workspace of a Digital Human behind a public-facing bot.
 
-## Halo Server's default token {#server-token}
+## Halo Server access password {#server-token}
 
-If `HALO_REMOTE_PASSWORD` is not set, Halo Server uses the default token `halo123`. Anyone can guess it, and at 7 characters it is too short to sign in from the browser or the Android app. Always set a strong password of 8 or more characters before deploying, see [Server configuration](/en/server/configuration).
+Halo Server has no default password. Set `HALO_REMOTE_PASSWORD` on first deployment and replace any legacy default when upgrading. Generate a random password with `openssl rand -hex 24`, bind the host port to loopback and use a protected HTTPS endpoint for access from other machines. See [Server configuration](/en/server/configuration).
 
 ## Checklist for admins {#checklist}
 
@@ -179,7 +180,7 @@ If `HALO_REMOTE_PASSWORD` is not set, Halo Server uses the default token `halo12
 - [ ] Every public-facing WeCom and Feishu bot has **Permission Control** on, you are the owner, and guests have only the tools they need.
 - [ ] No personal WeChat bot is used where several people will message it.
 - [ ] In teams across computers, every member has **What others can ask it to do** set, and none shows "Not set separately yet".
-- [ ] **Operate Halo** is off when not needed; new conversations carry over your last choice.
+- [ ] Review **Settings › Advanced › Claude Code compatibility**. With **MCP servers** enabled, new local Halo SDK conversations can run commands or connect to external services through a project's `.mcp.json`. Use only trusted configurations.
 - [ ] Remote Access uses a strong password and is off when not needed; the tunnel is stopped when not in use.
 - [ ] The AI Browser is signed in only to the sites it needs.
 - [ ] Halo Server has its own `HALO_REMOTE_PASSWORD`.
@@ -187,5 +188,5 @@ If `HALO_REMOTE_PASSWORD` is not set, Halo Server uses the default token `halo12
 ## Next steps {#next-steps}
 
 - [Owner and guest permissions](/en/digital-humans/permissions): set which tools IM guests may use, switch by switch
-- [Operate Halo](/en/features/operate-halo): learn what it can change before you turn it on
+- [Operate Halo](/en/features/operate-halo): learn which changes the AI can make
 - [Config and data paths](/en/advanced/config-paths): find the folders to protect and back up

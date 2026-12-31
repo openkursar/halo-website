@@ -16,6 +16,18 @@ The release notes of every Halo version, newest first. Each entry describes the 
 To hear about new versions, subscribe to the [RSS feed](/en/feed.xml).
 <!-- public:end -->
 
+## 3.2.1 · 2026-12-13 {#v3-2-1}
+
+- Halo SDK became the default engine. You can still switch to Claude Code or Codex.
+- Load balancing: try models or accounts in order or spread new conversations across the group.
+- Multi-model collaboration: choose which models subagents can use to work on parts of the same task.
+- Image generation: create or edit images with a ChatGPT account.
+
+## 3.0.5 · 2026-11-01 {#v3-0-5}
+
+- Sign in with a WorkBuddy or CodeBuddy account to use the models available to that account.
+- WeCom, Feishu and WeChat bots reconnect after a network interruption, wake or network change. Fixes include missing streamed replies and file lists appearing empty on Windows.
+
 ## 3.0.4 · 2026-10-17 {#v3-0-4}
 
 Halo 3.0: Digital human teams · New home and interface · Feishu bot · Everyday assistant and reminders · Conversations that work together and operate Halo · Evolving memory · Office documents · Multiple accounts and model choice

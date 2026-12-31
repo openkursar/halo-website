@@ -21,7 +21,7 @@ An AI review is started with a button in **Changes**. Halo can't start a review 
 
 ## Before you start {#before-you-start}
 
-- A [workspace](/en/features/spaces) linked to a project folder, where the folder itself or a folder directly inside it is a Git repository.
+- A [workspace](/en/features/spaces) linked to a project folder, which can itself be a Git repository or contain one or more repositories.
 - Git 2.23 or newer. See [Install Git](#git).
 - For AI review, a working AI model. See [Models and accounts](/en/features/models).
 
@@ -53,9 +53,18 @@ Halo looks for Git repositories in two places: the workspace folder itself, and 
 
 - A folder with a `.git` counts as a repository. A `.git` file (worktrees, submodules) counts too.
 - Folders starting with `.` and symlinked folders are skipped. At most 1,000 subfolders are checked.
-- Deeper repositories are not found. To see one, point the workspace at that folder.
+- Halo doesn't scan the entire tree. Opening a nested file in the canvas can also identify the nearest repository containing that file.
 
-With more than one repository, the repository name in the top bar becomes a picker titled "Repositories in this space". Each entry shows its branch and relative path. The workspace folder comes first, the rest by name.
+### Open a nested repository or a worktree in a hidden folder {#open-repository}
+
+Say your workspace is `projects` but the repository you need is `projects/services/billing` or `projects/.worktrees/fix`. Keep the workspace where it is.
+
+1. Click the repository name at the top of **Changes**. Under **Repositories in this space**, check the full paths to distinguish repositories with the same name. If the list is empty, click **Open repository…** directly.
+2. If the repository is missing, choose **Open repository…**. On desktop, select the root folder itself, such as `billing`, not its parent `services` or `.git`. Worktrees under hidden folders must be opened explicitly. Use a directory inside the workspace without symlinks in the path.
+3. On the web or phone, enter the absolute path on the computer running Halo, such as `/home/me/projects/services/billing`, in **Repository directory on host**. Click **Open repository**.
+4. Check the branch at the top before choosing what to compare. Halo remembers repositories it finds. If an old path says **Unavailable**, check the drive and permissions. If the repository moved, open its new path.
+
+Manually opened repositories other than the workspace root have an × labeled **Remove from list**. It removes only the entry, not files, branches or commits. Open the repository again to bring it back. For non-hidden folders, opening a file inside can also rediscover it.
 
 The current branch shows next to the repository name. With a detached HEAD it shows "Detached at `<commit>`"; in a repository with no commits, "No commits yet". You can't switch branches in Changes.
 
@@ -165,7 +174,7 @@ If it can't fast-forward (both sides have new commits), sync stops. Merge in a t
 
 ## Graph {#graph}
 
-Since 3.0.4, Changes has a third page, **Graph**: a read-only commit history with one lane per branch line. It loads 300 commits at a time and more as you scroll.
+**Graph** shows a read-only commit history with one lane per branch line. It loads 300 commits at a time and more as you scroll.
 
 - Use **All branches** to choose which branches to show.
 - Type in "Filter by author (Enter)" or "Search commit messages (Enter)" and press <kbd>Enter</kbd>.
@@ -181,7 +190,7 @@ An AI review reads the changes in the current compare scope and the code around 
 2. Switch to **Overview & review** and find the **AI review** card ("Starts a new review conversation in this space").
 3. Click **Quick review** or **Team review**. The review starts at once, with no further confirmation.
 4. The card shows progress and notes "You can leave this page". To cancel, click **Stop**.
-5. When the review finishes, the report shows in the card.
+5. A finished report appears on the card. If you see **Review incomplete**, **Review stopped** or **The review ended without a report**, click **Open conversation** to inspect any results before choosing **Review again**. A missing report doesn't mean the review found no issues.
 
 | | Quick review | Team review |
 |---|---|---|
@@ -206,7 +215,7 @@ Card actions:
 |---|---|
 | **Open conversation** | Opens the review conversation. You can keep going, for example "Fix the must-fix items" |
 | **Add full report to chat** | Adds the whole report to the composer as a reference |
-| **Review again** ▾ | Runs another review: "Quick review · one agent" or "Team review · 3 sub-agents, more tokens" |
+| **Review again** ▾ | Runs another review: "Quick review · one agent" or "Team review · 3 collaborators, more tokens" |
 
 The card also shows the time, duration and token count. If files change after the review, the card says "Based on the changes at `<time>`. N files have changed since."
 
@@ -265,9 +274,9 @@ Changes lists your changed files, and committed files leave "Uncommitted changes
 
 ## Troubleshooting {#troubleshooting}
 
-### This space isn't a Git repository
+### No repositories found
 
-Halo looks only in the workspace folder and the folders directly inside it. Make sure the repository is in one of those, not deeper, and not in a folder starting with `.` or a symlink. If needed, point the [workspace](/en/features/spaces) at the repository folder.
+Choose [Open repository…](#open-repository) and select the folder containing `.git` inside the workspace. This action doesn't search subfolders. If the repository is outside the workspace, switch to the appropriate [workspace](/en/features/spaces).
 
 ### Git isn't installed
 

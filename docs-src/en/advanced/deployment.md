@@ -44,7 +44,9 @@ How the desktop app differs per platform:
 | Windows | `Halo-Setup-<version>.exe` (NSIS installer) | **Not signed** | An installer wizard with a UI, per-user; you can change the install folder |
 | Linux | `Halo-<version>.AppImage` | — | Make it executable, then run it |
 
-Replace `<version>` with the actual version, for example `3.0.4`.
+Replace `<version>` with the full version shown on the download page. Test one representative computer first. Check the default Halo SDK under **Settings › Advanced › AI Agent Engine**, send a message in a test workspace, then check the commands, models and proxy your team needs. If you need Claude Code, check its installation and connection separately. Don't assume the same external engine is available on every computer.
+
+![AI Agent Engine and tool options in Advanced settings](/images/features/settings/advanced.en.webp)
 
 Things to plan for:
 
@@ -141,7 +143,7 @@ To go through it item by item, see [Security, privacy and data flow › Checklis
 
 ## Shared or server deployment {#halo-server}
 
-To let several people use one Halo from a browser or the Android app, or to use Digital Humans as a backend service, use [Halo Server](/en/server/): the same Halo running without a window in a Linux x64 container, configured with environment variables. Halo Server connects to models through **Custom API** only, has no automatic updates, and doesn't show the **System**, **Advanced** or **Remote Access** settings.
+For Digital Humans that run as a back-end service, use [Halo Server](/en/server/). It runs in a Linux x64 container and uses **Custom API** by default. Upgrade by replacing the image. The browser shows **Settings › Advanced** and a separate **Federation Gateway** section, but not **System** or **Remote Access**. Treat the access password as an administrator credential, not a shared employee login.
 
 ## Troubleshooting {#troubleshooting}
 

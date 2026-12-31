@@ -1,193 +1,157 @@
 ---
 title: "AI Terminal: a real terminal you share with the AI"
-description: Halo's AI Terminal is a real terminal you and the AI share. Log in over SSH and hand over, run long jobs or drive REPLs. On macOS and Windows.
+description: Log in over SSH and hand over to Halo, run long jobs, use interactive tools and manage terminal processes in the canvas on macOS, Windows and Linux x64.
 type: how-to
 audience: [developer]
-platforms: [macos, windows]
+platforms: [macos, windows, linux]
 related: [features/capabilities, features/ai-browser, getting-started/install]
 ---
 
 # AI Terminal
 
 ::: say
-> SSH into the test server and check the logs
+> SSH into the test server and check the logs. Wait for me to enter the password. Only check errors from the last half hour and don't change any settings.
 
-If **AI Terminal** is off, the AI asks you in one line to turn it on, and Halo opens the composer's **+** panel with that switch highlighted. Turn it on and send another message. The AI then opens a terminal, and you watch every command it types in the canvas on the right. If a password is needed, you type it into the terminal yourself.
-
-**Prerequisite**: turn on **AI Terminal** under the composer's **+ › Capabilities** (off by default). The AI can only ask; it can't turn the switch on itself.
+Halo opens a terminal. Click **Open terminal** to see its commands in the canvas, sign in yourself and let Halo continue. Keep passwords and key passphrases out of chat.
 :::
 
 ## Before you start {#before-you-start}
 
-::: warning Caution
-The AI Terminal is available on macOS and Windows only. The Linux version has no AI Terminal: there's no such switch under **+ › Capabilities**, and the **More** menu has no **Open terminal**.
-:::
-
-The AI Terminal isn't how the AI usually runs commands. The AI can always run one-off commands such as `git status` or `npm install` with its own command tool, with no switch to turn on.
-
-The AI Terminal is for work that has to stay open: the login, the current directory and running programs all persist. It suits SSH, database shells and REPLs such as Python, interactive installers, other AI command-line tools, and long builds or deployments.
+AI Terminal keeps the login, current directory and running programs in place. Use it for SSH, database shells, Python REPLs, interactive installers, other AI command-line tools, long builds or deployments.
 
 | I want to… | Use |
 |---|---|
-| Have the AI run a command and look at the result | Just ask; no switch needed |
+| Run `git status` or `npm install` and see the result | Just ask. Halo can run a one-off command without opening the canvas |
 | Log in to a server, then let the AI carry on | AI Terminal; see [Log in to a server, then hand over](#ssh) |
-| Run something that takes a while and check back later | AI Terminal; see [Run long tasks](#long-tasks) |
-| Work step by step in a REPL or an interactive tool | AI Terminal |
+| Start a job and check back later | AI Terminal; see [Run long tasks](#long-tasks) |
+| Work step by step in an interactive tool | Ask Halo to keep using the same AI Terminal |
 
-## Turn on AI Terminal {#turn-on}
+## Ask Halo to open a terminal {#turn-on}
 
-1. In the conversation composer, click **+** (tooltip "Add files, context and capabilities").
-2. In the **Capabilities** group, find **AI Terminal**, described as "Interactive terminal you share with AI: SSH, other CLIs, long tasks".
-3. Turn it on. It applies from your next message. From then on the AI decides when to open a terminal, type commands and read the output.
+In a workspace conversation, try “Open Python in AI Terminal and wait for me to enter the first block of code.” On supported platforms, **AI Terminal** appears under **+ › Capabilities**. Halo uses it automatically when needed. There's no switch to turn on.
 
-- The switch belongs to each conversation. New conversations use the set of switches you last flipped. The other switches are on [Capabilities](/en/features/capabilities).
-- In a chat with a Digital Human, the **+** panel has no capability switches. A Digital Human has its own switch: **Capabilities and settings › Model & Capabilities › AI Terminal** ("Allow this app to run shell commands and interactive terminals"), on by default. See [Digital Human capabilities and settings](/en/digital-humans/capabilities).
-- Guests who reach a Digital Human through WeCom, Feishu or another chat app can't use terminals unless you allow it in [Permission Control](/en/digital-humans/permissions).
-
-::: info In 2.1.x
-In 2.1.x, turn on **Terminal** in the composer's **Tools** menu; the **Open terminal** button is in the file panel on the right.
-:::
+- A Digital Human has its own switch under **Capabilities and settings › Model & Capabilities › AI Terminal** for shell commands and interactive terminals. See [Digital Human capabilities and settings](/en/digital-humans/capabilities).
+- [Permission Control](/en/digital-humans/permissions) also applies to guests contacting a Digital Human through WeCom, Feishu or another chat app.
 
 ## Open a terminal yourself {#open-terminal}
 
-To log in or set things up yourself before handing over to the AI, open a terminal yourself:
+1. Click **⋯ More › Open terminal** (“Current workspace directory”) in the conversation header. In a narrow window, use the header's overflow menu.
+2. The terminal opens in the canvas in the current workspace's folder.
+3. Enter commands as usual. When you're ready to hand over, tell Halo which terminal to use, what to do and where to stop.
 
-1. In the conversation header, click **⋯ More › Open terminal** ("Current workspace directory"). In a narrow window, the same item is in the overflow menu.
-2. The terminal opens in the canvas on the right, starting in the current workspace's folder.
-3. Type commands as usual. Once **AI Terminal** is on, the AI can carry on in this terminal.
-
-After the AI uses a terminal, a terminal card appears in the conversation, showing "Started a terminal session", the command it typed or "Read terminal output". Click **Open terminal** on the card to open that terminal in the canvas.
+After Halo uses a terminal, the conversation card shows “Started a terminal session”, the command it typed or “Read terminal output”. Click **Open terminal** on the card to return to that terminal.
 
 ## Share one terminal with the AI {#shared-session}
 
-The AI Terminal is a real terminal, not a log of commands. You and the AI see the same screen, and both of you can type into it.
+You and the AI see the same screen and can both type into it.
 
-- **Take over at any time**: just type in the terminal in the canvas. <kbd>Ctrl</kbd> <kbd>C</kbd> always goes to the terminal, so you can interrupt the running command.
-- **See who's typing**: while the AI is typing, the terminal gets a highlighted border.
-- **Hand output to the AI**: select some output in the terminal and click **Add to chat**. It goes into the composer as a reference; see [Reference part of a reply](/en/features/conversations#references).
-- **Current workspace only**: the AI can see and drive only the terminals of the current workspace, including the ones you opened.
-- **Limit**: up to 12 terminals can run at once. The AI can open several, for example one per machine.
-- **Look**: the terminal follows Halo's light or dark theme as you switch. The light theme uses darkened colors so yellow and similar text stays readable. The font is 13 px, with 10,000 lines of scrollback.
-- **Reopen**: close the canvas or switch tabs, and when you come back the terminal replays its recent output, colors included.
+- **Take over**: ask Halo to wait, then type in the terminal. Paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> on Windows and Linux. While the terminal has focus, <kbd>Ctrl</kbd> + <kbd>C</kbd> goes to the terminal and usually interrupts the running command.
+- **Check activity**: a terminal the AI has used has a dot on its tab and a line saying **AI is operating** or **AI is idle**. Idle means the AI isn't interacting with the terminal right now. A build or download may still be running.
+- **Share output**: select some terminal output and click **Add to chat**. It goes into the composer as a reference. See [Reference passages in a reply](/en/features/conversations#references).
+- **Scope**: the AI can use terminals in the current workspace, including ones you opened. Up to 12 terminals can run at once.
+- **Scroll back**: the terminal follows Halo's light or dark theme, with 13 px text and 10,000 lines of scrollback. Collapse the canvas or switch tabs and the terminal replays recent output in color when you return.
 
 ### What the AI can do with a terminal {#ai-tools}
 
 | AI action | What it means |
 |---|---|
-| Open a terminal | Optionally with a start folder and a title; by default in the current workspace's folder |
-| List terminals | See this workspace's terminals, who opened each, and how long each has been idle |
-| Type and wait | Presses Enter for you and reads the output once it settles |
-| Read output | Reads new output, the current screen, or the history |
-| Search the history | Finds text such as an error in the output history |
-| Wait for some text | For example "build finished"; up to 10 minutes per wait |
-| Close a terminal | Ends that terminal's process |
+| Open a terminal | Optionally with a starting folder and title; defaults to the current workspace's folder |
+| List terminals | See this workspace's terminals, who opened each and how long each has been idle |
+| Type and wait | Press Enter and read the output once it settles |
+| Read output | Read new output, the current screen or the history |
+| Search the history | Find text such as an error in the output history |
+| Wait for text | For example “build finished”; up to 10 minutes per wait |
+| Close a terminal | End that terminal's process |
 
 Each read gives the AI at most 2,000 lines or 50 KB of output. Halo injects nothing into your shell prompt.
 
-::: danger Warning
-The AI can run any command in the terminal, and nothing asks you to confirm each one; see [Tool permissions](/en/advanced/security#tool-permissions). On an important server, keep an eye on what the AI does. Take over in the terminal or stop it from the active sessions when needed.
+::: danger Check which account you're using
+The AI uses the account you've signed in with. Halo doesn't ask you to confirm each command. See [Tool permissions](/en/advanced/security#tool-permissions). Use a read-only account to check logs when possible. Sign out when you're done instead of leaving an authenticated shell open for later tasks.
 :::
 
 ## Log in to a server, then hand over {#ssh}
 
-1. Turn on **AI Terminal**, then ask the AI to open a terminal, or open one yourself with **⋯ More › Open terminal**.
-2. Log in yourself in the terminal with `ssh`, for example `ssh deploy@example.com`. You type the password or key passphrase into the terminal, so it never appears in the conversation.
-3. When the server's prompt appears, tell the AI in the conversation what to do next, for example "Check the latest error logs in the terminal I just logged in to". The AI carries on in the same terminal.
-
-- For several machines, open one terminal per machine.
-- Don't paste passwords into the conversation for the AI to type.
-- On Windows the terminal opens PowerShell by default, so `ssh` is Windows' built-in OpenSSH. Nothing else is needed.
+1. Ask Halo to open a terminal or choose **⋯ More › Open terminal**. For several machines, open one terminal per machine.
+2. Run `ssh` yourself, for example `ssh deploy@example.com`. Verify the host, then type the password or key passphrase at the terminal prompt. On Windows, the default shell is PowerShell and you can use the system OpenSSH client.
+3. Once the server prompt appears, return to chat: “In the test server terminal I just signed in to, list the last half hour's errors in order, grouping duplicates. Don't restart any services.” Halo continues in that session.
+4. When you've checked the results and no foreground job needs to keep running, type `exit` in the remote shell to sign out.
 
 ## Run long tasks {#long-tasks}
 
-Builds, deployments, downloads and other slow jobs can run in the AI Terminal:
-
-1. Ask the AI to start the job in a terminal, for example "Run a full build in the terminal and tell me the result when it's done".
-2. The AI waits for some output to appear, or comes back to read the output later. Meanwhile you can keep adding to the conversation.
-3. When the job ends, the AI reads the result and tells you.
-
-Running terminals the AI has used appear in the active-sessions strip above the composer, showing the terminal's title or a count such as "2 sessions running". Click it for the **Active sessions** list, where each row has **Open** and **Stop**. Before stopping, Halo asks "Stop this session?" with "The running process will be terminated."
-
-How long terminals run:
+1. Try “Run a full build in AI Terminal and tell me the result. If it fails, find the first error.”
+2. Halo can wait for output or come back to read it later. You can keep adding instructions or switch conversations.
+3. When you return, click **Expand canvas** and look for a terminal tab with a dot. Check the command's result rather than relying on the dot. Ask Halo to search the same terminal for errors if needed.
 
 | When you… | The terminal |
 |---|---|
-| Switch models, collapse the canvas or move to another conversation | Keeps running |
-| Switch to another workspace | Keeps running; its tab stays parked and is there when you return |
-| Quit or restart Halo | All terminals end and aren't restored |
+| Switch models, collapse the canvas or change conversations | Keeps running |
+| Switch workspaces | Keeps running, with its tab in the original workspace |
+| Quit or restart Halo | Ends and isn't restored |
 
 ## Close a terminal tab {#close-tab}
 
-Closing a tab and ending the process are separate. When you close a terminal tab with its ×, a middle-click, <Shortcut mac="⌘ W" other="Ctrl W" /> or the context menu:
+**To leave a process running, collapse the canvas instead of closing the tab.** Here's what happens when you close one tab with ×, a middle-click, <Shortcut mac="⌘ W" other="Ctrl W" /> or the context menu:
 
 | Terminal | On closing the tab |
 |---|---|
 | Already ended | The tab just closes |
-| Opened by you, never used by the AI, still running | The terminal ends with the tab |
-| Used by the AI (opened by the AI, or yours after the AI drove it), still running | Halo asks "This terminal has been used by AI" with "Keeping it in the background lets the AI keep using it; closing completely ends the process." |
+| Opened by you, never used by the AI, still running | The terminal ends with the tab without asking |
+| Opened or used by the AI, still running | Halo asks “End this terminal?”. **End and close** terminates the process. **Cancel** keeps the tab and process |
 
-In that prompt, choose:
-
-- **Keep running in background**: the tab closes and the process keeps running. The AI can still use it, and you can reopen it from the active sessions.
-- **Close completely**: ends the process.
-- **Cancel**: does nothing.
-
-Closing all tabs at once or removing a workspace doesn't ask: your own terminals end, and terminals the AI has used keep running in the active sessions.
+When closing several tabs at once, if the selection includes both ordinary tabs and tabs the AI is using, Halo keeps the AI tabs and closes the rest. **That ends terminals you opened that the AI never used.** If only AI tabs remain, Halo asks before you **End all**. Deleting a workspace ends its terminals without asking about each one.
 
 ## Terminals run in a separate process {#separate-process}
 
-All terminals run in their own background process, not in the process of Halo's main window.
+Terminals share a separate background process that starts the first time you use a terminal. A slow shell startup doesn't freeze the main window. Halo paces updates when a command floods the screen with output.
 
-- If a shell starts slowly or hangs (for example while antivirus software scans it), the Halo window doesn't freeze with it.
-- That background process starts the first time you use a terminal, so it doesn't slow down Halo's start.
-- When a command floods output, Halo paces the screen updates so the interface keeps up.
-- If that process crashes, every running terminal ends. Their tabs show "Session ended (output no longer available)" and are read-only. The next terminal you open starts a fresh process; the old terminals aren't revived.
+If that background process crashes, every running terminal ends. Opening a new terminal starts a fresh process without reviving the old terminals.
 
 ## Platforms and shells {#platforms}
 
-| Platform | AI Terminal | Default shell |
-|---|---|---|
-| macOS | Yes | Your default login shell (usually zsh), with your prompt and aliases loaded; `/bin/bash` if none is set |
-| Windows | Yes | PowerShell |
-| Linux | No | — |
+What matters is **the computer running Halo**, not the device you're connecting from.
 
-- **Windows doesn't need Git Bash**: the AI Terminal opens PowerShell by default and works without Git Bash. Git Bash is what the Claude Code engine uses for its own commands and has nothing to do with the AI Terminal. To install it, see [Install Halo › Set up the command environment](/en/getting-started/install#git-bash).
-- **Remote Access and phones**: when you use Halo through [Remote Access](/en/features/remote-access) or the Android app, you can open terminals and type into them too, as long as the computer running Halo is a Mac or Windows PC. On screens narrower than 640 px, a key bar appears under the terminal: Esc, Tab, Ctrl+C and the arrow keys.
-- **Digital Humans**: a Digital Human's **AI Terminal** switch also works only on macOS and Windows.
+| Platform | Default shell |
+|---|---|
+| macOS | Your login shell, usually zsh; `/bin/bash` if none is set |
+| Windows | PowerShell |
+| Linux x64 | The shell specified by `SHELL`, or `/bin/bash` if unset |
+| Other Linux architectures | AI Terminal unavailable |
+
+- **Windows doesn't need Git Bash**: AI Terminal opens PowerShell by default. For the Claude Code engine's separate command environment, see [Install Halo › Set up the command environment](/en/getting-started/install#git-bash).
+- **Remote Access and phones**: open terminals and type into them via [Remote Access](/en/features/remote-access) or the Android app. Narrow screens have a key bar with Esc, Tab, Ctrl+C and the arrow keys.
 
 ::: done Done
-A terminal shows in the canvas, its border lights up while the AI types, and a "Started a terminal session" card appears in the conversation. The AI Terminal is working.
+Click **Open terminal** on the conversation card. If you see the command and its output, you're in the same terminal as Halo.
 :::
 
 ## Troubleshooting {#troubleshooting}
 
 ### AI Terminal isn't in the composer's +
 
-- You're on the Linux version, which has no AI Terminal.
-- You're chatting with a Digital Human. Its switch is under its **Capabilities and settings › Model & Capabilities**.
+Check the host's [platform](#platforms). For a Digital Human, check **Capabilities and settings › Model & Capabilities**. To open a terminal yourself, use **More** in the conversation header.
 
-### The AI says it needs a terminal, but the switch is on
+### Halo ran a command but no terminal tab appeared
 
-The switch applies from the next message. After turning it on, send another message, such as "It's on, go ahead".
+One-off commands can run without a tab. To take over, ask Halo to use “an AI Terminal I can see”. If a previous command may already have taken effect, check the result before repeating anything.
 
 ### The AI says the terminal limit is reached
 
-At most 12 terminals can run at once; opening another fails with `Terminal session limit reached (12). Close a session first.` **Stop** terminals you don't need in the **Active sessions** above the composer, or close tabs of terminals you opened yourself, then open a new one.
+Up to 12 terminals can run at once. If you see `Terminal session limit reached (12). Close a session first.`, check the canvas in each workspace and close terminal tabs whose processes can safely end.
 
-### The terminal shows "Session ended (output no longer available)"
+### The terminal shows “Session ended (output no longer available)”
 
-Halo was restarted, or the terminals' background process crashed, so the old terminal has ended. Open a new one with **⋯ More › Open terminal**, or ask the AI to open one.
+Halo restarted or the terminals' background process crashed. Choose **⋯ More › Open terminal** or ask Halo to open a fresh one.
 
-### The terminal keeps running after I closed its tab
+### A terminal kept running after I closed several tabs
 
-The AI has used that terminal, and you chose **Keep running in background**. Click **Stop** for it in **Active sessions** to end it.
+The bulk action may have kept tabs the AI uses. Close that specific terminal tab and confirm **End and close** to stop it.
 
-### Does the AI Terminal work on Windows without Git Bash?
+### Does AI Terminal work on Windows without Git Bash?
 
-Yes. The AI Terminal uses PowerShell by default. Without Git Bash, only the Claude Code engine's own commands are affected; see [Install Halo › Set up the command environment](/en/getting-started/install#git-bash).
+Yes. It uses PowerShell by default. See [Platforms and shells](#platforms).
 
 ## Next steps {#next-steps}
 
-- [Capabilities](/en/features/capabilities): see the other per-conversation switches, their defaults and when changes apply
-- [AI Browser](/en/features/ai-browser): hand web work to the AI; you share the same page in the same way
-- [Remote Access](/en/features/remote-access): watch and use terminals from a browser or your phone when you're away from the computer
+- [Capabilities](/en/features/capabilities): see what Halo uses automatically
+- [AI Browser](/en/features/ai-browser): work on the same page as the AI
+- [Remote Access](/en/features/remote-access): use terminals from a browser or phone

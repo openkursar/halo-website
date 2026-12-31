@@ -16,7 +16,7 @@ Halo checks the Digital Human's status, its last and next run times, and whether
 
 ## It didn't run on schedule {#schedule-missed}
 
-Check, in order:
+Open **Work activity › Recent activity** for the Digital Human. Set the activity filter to **Independent executions** and check the scheduled time. If you see [Not started](#not-started) or a [failed run](#run-failed), start with the reason shown there. If there’s no entry, check the following:
 
 1. Halo is running and the computer is awake. A run that came due while the computer slept runs once when it wakes (even if several were missed); runs that came due while Halo was quit are not made up, so click **Run now** if you need one. On Linux, closing the window quits Halo. See [Keep Digital Humans running](/en/digital-humans/keep-running).
 2. It isn't paused. If the status is **Paused**, click **Enable automatic tasks**.
@@ -46,7 +46,7 @@ A website it uses was never signed in, or the sign-in expired. Work activity sho
 
 ## A run failed {#run-failed}
 
-- If the entry has **Continue**, click it to have the Digital Human carry on.
+- Check **View process** before retrying. If the task involved sending a message or submitting a form, verify the result at the destination first to avoid doing it twice. Click **Continue** if available to resume the run.
 - A run that was going when Halo quit or crashed is marked failed the next time Halo opens; you can click **Continue** on it too.
 - To see exactly what it did, click **View process**. Each Digital Human keeps the full process of its latest 200 runs; older ones say "The detailed process of this run was cleared under the retention rule. Its result stays on the timeline."
 

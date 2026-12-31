@@ -23,7 +23,7 @@ Halo checks that Digital Human's status and tells you, or pauses or runs it for 
 
 Click **Digital Humans** on the left rail. **My Digital Humans** shows every Digital Human, grouped by status: **Needs you**, **Running**, **Standing by** and **Paused**.
 
-- Search with "Search names, roles, or teams", or filter with **All teams** and **All workspaces**.
+- Search by name, role or team, or filter with **All teams** and **All workspaces**. Use **More › Tags…** on a card to add labels like “Finance” or “Daily briefs”, then filter by tag.
 - When any Digital Human is waiting for you, **Handle all (N)** appears. Click it to open "Needs my attention" and see everything waiting for your decision in one list.
 - Uninstalled Digital Humans are under **Removed** at the bottom of the page.
 
@@ -37,19 +37,19 @@ Open a Digital Human. The top shows its name, status, schedule, and last and nex
 - **Run now**: start a run right away.
 - **Pause automatic tasks** / **Enable automatic tasks**.
 - **Browser**: open the websites it uses, to sign in ahead of time.
-- **⋮**: **Restart agent**, **Share**, **Export configuration**, **Move to another workspace**, **Clear Memory**, **Uninstall**.
+- **⋮**: **Restart agent**, **Share**, **Export configuration**, **Change workspace**, **Clear Memory**, **Uninstall**.
 
-Below are four tabs: **Work activity**, **IM sessions** (only with a bound bot), **Participating teams** and **Capabilities and settings**.
+Below are **Work activity**, **Participating teams** and **Capabilities and settings**. If the Digital Human has a bound bot or remote conversations, **IM / Remote** also appears so you can review external chats.
 
 ## See what it did {#work-activity}
 
 **Work activity** is the Digital Human's record. Things waiting for you are at the top, and **Recent activity** is below. Use **Activity source** to show only teams, independent executions, conversations or version updates.
 
-![A Digital Human's page: the chat, run-now and pause buttons at the top; Work activity then shows how recent runs went, what needs you, current team work and the latest run's result](/images/digital-humans/manage/work-activity.en.webp)
+![Work activity showing a Digital Human's recent runs](/images/digital-humans/manage/work-activity.en.webp)
 
 Each run entry shows the result, the duration and the tokens used, and you can **Download** the files it produced:
 
-- Click **View process** to see the whole run. While it's still running, you can add guidance in "Add a message to guide this run...".
+- Click **View process** to see the whole run and add instructions while it's in progress. After it finishes, look for “Reply to continue this run...” and ask, for example, “Add source links to this brief.” This continues the same work instead of starting over. If the message wasn't sent, check whether the task is closed or the Digital Human is busy elsewhere.
 - A failed run has **Continue**; click it to have the Digital Human carry on.
 - **Not started** means a connection it needs isn't ready (not installed, turned off, waiting for sign-in, or failing). Follow the prompt to **Tools & Resources** to fix it.
 - While a run is going, the top shows "Independent execution in progress", with **Stop this execution**.
@@ -67,11 +67,11 @@ To skip it, click **Dismiss this request** (the work keeps going with no answer)
 
 Question cards appear in several places, and answering in any of them is the same: the top of **Work activity**, "Needs my attention", the **Tasks** panel, and system notifications. If the Digital Human has a bot, the question is also sent to you (the bot's owner) in a direct chat; just reply there in plain words, no commands needed.
 
-While a Digital Human has a question waiting for you, its scheduled runs are skipped until you answer.
+**A pending question doesn't pause the schedule.** If the morning check needs your decision on an expense, the afternoon check can still review new claims. Check which run the card belongs to and answer every question on it before submitting. If the Digital Human is busy, your answer is saved. The card shows whether the original work is waiting to resume, has continued or couldn't continue.
 
 ## Run now and pause {#run-pause}
 
-- **Run now** works even when the Digital Human is paused, but not while a run is going or queued.
+- **Run now** works even when the Digital Human is paused, but not while a run is going or queued. **Manual tests can post to a group too.** For a private test, [clear automatic recipients](/en/digital-humans/notifications#auto-sync) and check the job description for instructions to send messages.
 - **Pause automatic tasks** stops scheduled and event-triggered runs and drops queued automatic work. A run in progress, chats and reminders are not affected. Click **Enable automatic tasks** to resume.
 
 ## Stopped after repeated failures {#auto-paused}
@@ -80,7 +80,7 @@ After 5 failed runs in a row, Halo stops the Digital Human's automatic tasks. It
 
 ## Chat with it {#chat}
 
-**Chat** opens a new chat with it in its workspace; earlier chats are in the **Digital Humans** group of the **Conversation** list. Once a bot is bound, the **IM sessions** tab shows what people said to it in WeCom, Feishu or WeChat (read-only). Click **Continue in client** to carry a conversation on in Halo.
+**Chat** resumes a conversation in the Digital Human's workspace, starting a new one if there's nothing to resume. To review a different conversation, look for the Digital Human in the conversation list. Once a bot is bound, the **IM / Remote** tab shows what people said to it in WeCom, Feishu or WeChat (read-only). Click **Continue in client** to carry a conversation on in Halo.
 
 ## Export and import {#export-import}
 
@@ -94,8 +94,8 @@ Click **⋮ › Uninstall**. Its work history is kept and the skills it brought 
 
 Clicking **Delete Permanently** under **Removed** deletes its record, its conversations and its whole data folder, memory included. This can't be undone.
 
-::: danger Halo doesn't ask again when you ask it to delete
-If you tell Halo "delete the news assistant", it deletes it permanently right away, without the uninstall-then-confirm steps of the interface.
+::: danger Choose Uninstall to keep the records
+Asking Halo to “delete the news assistant” can permanently delete it without the two steps in the interface. To take it off duty temporarily, use **Pause automatic tasks** or **Uninstall**.
 :::
 
 ## Limits {#limits}

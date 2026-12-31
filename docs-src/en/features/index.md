@@ -8,19 +8,22 @@ related: [getting-started/first-chat, features/capabilities, digital-humans/over
 
 # Guides
 
-These guides explain every Halo 3.0.4 feature by what you want to do: everyday conversations and workspaces, the things the AI can do for you, developer tools, using Halo from your phone, the Settings reference, and pages for admins. Not sure where to start? Read [Just tell Halo](#just-tell-halo) first.
+For a one-off task, [just tell Halo](#just-tell-halo) what you need. If you want it done every day, [create a Digital Human](/en/digital-humans/create).
 
 ## Just tell Halo {#just-tell-halo}
 
 You don't have to read the docs first for most things. Describe what you want in a conversation, and Halo does the work. Halo reads these docs itself, so you can also ask it questions like "How do I connect a WeCom bot?" and it walks you through the steps.
 
-Some actions need a switch turned on first in the composer's **＋ › Capabilities**. For example, asking the AI to create a workspace or switch models needs **Operate Halo**, which is off by default. The AI can ask you to turn a switch on and highlight it for you, but it can't turn it on itself. What each switch does is in [Capabilities](/en/features/capabilities).
+> Rename this conversation “Spring launch”. Compare the two attached proposals on budget, timing and risk. Put decisions I need to make at the top. Leave the originals untouched.
 
 ## Everyday use {#everyday-use}
 
 - [Workspaces](/en/features/spaces): keep each project's conversations, files and memory apart, and how the Halo Workspace differs from your own workspaces.
 - [Conversations](/en/features/conversations): send messages, stop and continue, answer the AI's questions, and manage the conversation list.
-- [Files and images](/en/features/image-input): hand files, folders and images to the AI to work on.
+- [Files, images, audio and video](/en/features/image-input): share files or find key moments in a recording.
+- [Generate and edit images](/en/features/image-generation): describe a new illustration or request changes to an existing image.
+- [Load balancing](/en/features/load-balancing): set up a fallback account or distribute new conversations across models.
+- [Multi-model collaboration](/en/features/multi-model): split one task across several models.
 - [Models and accounts](/en/features/models): sign in to an AI account or use an API key, keep several accounts, and pick the model and Deep Thinking per conversation.
 - [Memory](/en/features/memory): what Halo remembers, where it keeps it, and how to tidy it or turn it off.
 - [The task panel](/en/features/tasks): see running tasks and questions waiting for you in one place.
@@ -28,7 +31,7 @@ Some actions need a switch turned on first in the composer's **＋ › Capabilit
 
 ## What the AI can do {#what-the-ai-can-do}
 
-- [Capabilities](/en/features/capabilities): what the AI can do once you turn on each switch in **＋ › Capabilities**.
+- [Capabilities](/en/features/capabilities): which tools are available right away and which depend on setup or permissions.
 - [AI Browser](/en/features/ai-browser): let the AI open web pages, fill in forms and download files; you sign in to sites once yourself.
 - [AI Terminal](/en/features/ai-terminal): share a terminal with the AI, for SSH and long-running commands.
 - [Knowledge Base](/en/features/knowledge-base): add your documents so the AI answers from them.
@@ -36,12 +39,13 @@ Some actions need a switch turned on first in the composer's **＋ › Capabilit
 - [Files and the canvas](/en/features/files-and-canvas): find the files the AI made or changed, and preview them in the canvas.
 - [Email and calendar](/en/features/email): once your mailbox is connected, Digital Humans can send and read email and manage your calendar.
 - [Conversations that work together](/en/features/cross-conversation): reference another conversation, or let conversations pass messages, hand over work and ask for progress.
-- [Let the AI operate Halo](/en/features/operate-halo): what the AI can change for you with **Operate Halo** on, and what stays manual.
+- [Let the AI operate Halo](/en/features/operate-halo): what the AI can change for you, and what stays manual.
 
 ## For developers {#for-developers}
 
 - [Changes, code review and Git](/en/features/code-review): see what code the AI changed, stage, commit and push, then have the AI review it.
-- [Agent engines](/en/features/agent-engines): how the default engine and the experimental ones differ, and how to switch.
+- [Agent engines](/en/features/agent-engines): compare the default Halo SDK with other engines and learn how to switch.
+- [CLI tools](/en/features/cli-tools): install and manage command-line tools from the store.
 - [Skills](/en/features/skills): install skills from the Store and use them with `/` in a conversation.
 - [MCP servers](/en/features/mcp): connect external tools to Halo and test that they work.
 - [Commands and shortcuts](/en/features/commands): slash commands, the stop and clear commands in chat apps, and keyboard shortcuts.

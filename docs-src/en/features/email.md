@@ -17,25 +17,27 @@ The Digital Human reads today's unread messages in your inbox, goes through each
 
 The Digital Human writes the email, attaches the report, sends it right away, and tells you who it went to. It does not ask you to confirm before sending.
 
-**Prerequisite**: **Settings › Message Channels › Email** is set up as described below, and you are chatting with a [Digital Human](/en/digital-humans/overview) (any one will do; a fresh install comes with the starter Digital Human 「Halo AI 数字人模板」). An ordinary workspace conversation has no email tools.
+For a first test, ask “Just list the folders. Don’t send anything.” Check that it’s the right mailbox before going further.
 :::
 
 ## Before you start {#before-you-start}
 
-Only Digital Humans can use email and calendar. A Digital Human's **Email** capability is on by default, but it only works once you have set up the mailbox in Settings.
+Check **Settings › Message Channels › Email**. If a work mailbox is already listed, try it before adding anything. Otherwise, set one up below. [Digital Humans](/en/digital-humans/overview) have **Email** on by default.
 
 | Where | Can it use email? |
 |---|---|
 | Chatting with a Digital Human in Halo | Yes |
 | A Digital Human running on its own, e.g. on a schedule | Yes |
 | Chatting with a Digital Human through a WeCom, Feishu or WeChat bot | Yes. Guests have extra limits, see [Email permission in bots](#im-permission) |
-| An ordinary workspace conversation | No, there are no email tools there |
+| Ordinary workspace conversation | Only in builds that offer a mailbox through organization sign-in. Look under **+ › Capabilities** for **Email**. If it’s listed, ask directly. Otherwise use a Digital Human. Adding a mailbox manually won’t add the entry. |
 
-Three more things to know:
+### Choose the right mailbox {#choose-mailbox}
 
-- One Halo has one mailbox, shared by all its Digital Humans. You can't give each Digital Human its own mailbox.
-- Halo signs in with your email address and an app password. It does not support web sign-in such as "Sign in with Google".
-- You set up the mailbox yourself in Settings. Halo can't fill it in for you.
+You can configure one mailbox manually, shared by Digital Humans with Email enabled. An organization sign-in may also provide a work mailbox. If the addresses match, Halo lists it once and uses your manual settings. If they differ, name the address for searches, new messages or calendar requests: “Check only today’s unread mail in work@example.com. List messages that need a reply, but don’t reply yet.” When you reply to an existing message, the message identifies its mailbox.
+
+If your work sign-in expires, sign in to your organization again. If the mail server rejects that sign-in, find the address under **Settings › Message Channels › Email** on desktop. Enter the password your mail client uses for that mailbox, or click **Try again** once the server issue is resolved. If a saved client password stops working, click **Remove** before entering the new one. Keep passwords out of chat.
+
+The app password, SMTP and test steps below apply to **manual setup**. This form doesn’t support web authorization such as “Sign in with Google”.
 
 ## Get an app password {#app-password}
 
@@ -110,7 +112,7 @@ Every Digital Human's **Email** capability is on by default, so you usually don'
 2. Go to **Capabilities and settings** and find the **Model & Capabilities** group.
 3. Look at the **Email** row ("Allow this app to read, send, and manage emails and calendar"). When the switch is on, the Digital Human can use email.
 
-If the row is dimmed and shows the yellow hint "Enabled, but the email channel is not configured yet. Set it up in Settings > Message Channels.", **Enabled** on the **Email** card is still off. Click the hint to go straight to Settings.
+If the row is dimmed and shows the yellow hint "Enabled, but the email channel is not configured yet. Set it up in Settings > Message Channels.", **Enabled** on the **Email** card is still off. Click the hint to go straight to Settings. It only checks the manual channel. If organization sign-in provides a work mailbox, ask the Digital Human to list its folders before adding it again.
 
 To keep a Digital Human away from your mailbox, turn its **Email** off. If **Quick restart** appears after the change, click it so ongoing chats pick up the new setting.
 
@@ -166,7 +168,7 @@ The calendar signs in with the same username and password. Once the URL is fille
 | Create an event | `calendar_create` | Title, start and end time; optional description, location and attendees; a reminder 15 minutes before by default |
 | Delete an event | `calendar_delete` | Deletes the given event |
 
-While **CalDAV URL** is empty, these three tools don't appear. **Test** doesn't check the calendar; to confirm it works, ask the Digital Human "What's on my calendar this week?"
+Calendar tools appear only when at least one available mailbox has a calendar. If you have several mailboxes, name the calendar you want. **Test** doesn't check the calendar; to confirm it works, ask the Digital Human "What's on my calendar this week?"
 
 ## Get notifications by email {#notifications}
 
@@ -187,7 +189,7 @@ Once a Digital Human has a bot, you can also ask it to handle mail from WeCom, F
 - **WeChat bot**: has no Permission Control. Everyone who messages it counts as owner and can use email.
 
 ::: danger Guests with email can touch your mailbox
-With **Email** on for guests, any guest in the chat can have the Digital Human read your mail and send mail in your name. Turn it on only in chats you trust.
+Guests with **Email** access can have the Digital Human read your manually configured mailbox and send mail in your name. Only allow this in trusted chats. A mailbox supplied by organization sign-in is withheld from guests and requests from other computers. If you enter the same address manually, that separate configuration can still be shared.
 :::
 
 For how owners and guests are told apart and how to allow other tools, see [Owner and guest permissions](/en/digital-humans/permissions).
@@ -211,8 +213,8 @@ For more schedule options, see [Schedules and triggers](/en/digital-humans/trigg
 
 ### The Digital Human says it has no email tools
 
-- You may be asking in an ordinary workspace conversation. Email works only in a Digital Human's chat; open one under **Digital Humans** and ask there.
-- **Enabled** is off on **Settings › Message Channels › Email**.
+- If **+ › Capabilities** in your workspace conversation doesn’t list **Email**, try a Digital Human instead.
+- For manual setup, turn on **Enabled** under **Settings › Message Channels › Email** and complete the server, username and password fields. For a work mailbox, check [organization sign-in](#choose-mailbox).
 - This Digital Human's **Email** is turned off, see [Turn on Email for a Digital Human](#enable-for-digital-human).
 - The person asking through a bot is a guest, see [Email permission in bots](#im-permission).
 
@@ -233,7 +235,7 @@ Halo can't reach the server. Check that **SMTP Host** and **SMTP Port** match wh
 
 ### The error says self signed certificate or unable to verify the first certificate
 
-Halo doesn't check the certificate chain on mail connections, so this error usually means the encryption setting and the port don't match. Port 465 usually needs **Use SSL/TLS** on; port 587 usually has it off.
+Organization sign-in mailboxes verify the server certificate. Ask your administrator to check the certificate chain. For manual setup, check the encryption setting and port. Port 465 usually needs **Use SSL/TLS** on; port 587 usually has it off.
 
 ### The Test button is grayed out
 
@@ -241,11 +243,11 @@ Halo doesn't check the certificate chain on mail connections, so this error usua
 
 ### No calendar tools, or the calendar error CalDAV … failed: HTTP …
 
-No calendar tools means **Advanced › CalDAV URL** is empty. An HTTP error usually means the address is wrong. Ask your provider or IT for the exact CalDAV address, and check what it looks like after the placeholders are filled in.
+Check that the selected mailbox has a calendar. For manual setup, check **Advanced › CalDAV URL**. An HTTP error usually means the address is wrong. Ask your provider or IT for the exact CalDAV address, and check what it looks like after the placeholders are filled in.
 
 ### I changed the mailbox settings, but the Digital Human still uses the old ones
 
-On the Digital Human's page, click **More › Restart agent**, then send another message.
+Mail tools check available accounts on each call. Send a new message naming the address and ask for the folder list to check which account is in use.
 
 ## Next steps {#next-steps}
 

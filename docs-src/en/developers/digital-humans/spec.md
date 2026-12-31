@@ -61,7 +61,7 @@ When Halo reads a `spec.yaml` file (**Import**, or [`POST /api/apps/import-spec`
 Field paths use `[]` for list items and `<…>` for the keys of a map. A value in parentheses after a path, such as (`schedule`), means the field applies to that trigger type only.
 
 <!-- generated:spec-fields automation -->
-_Generated from the schema of Halo 3.0.4._
+_Generated from the Halo schema._
 
 ### Top-level fields {#fields-top}
 
@@ -74,7 +74,7 @@ _Generated from the schema of Halo 3.0.4._
 | `author` | `string` (non-empty) | Yes | — | Who made it. When published, it becomes the namespace of the Store address, `<author>/<name>`. Optional for skills. |
 | `description` | `string` (non-empty) | Yes | — | One or two sentences on what it does, shown in lists and the Store. |
 | `icon` | `string` | No | — | An emoji or an image URL. Anything else falls back to the type icon; a Digital Human without an icon gets a generated avatar. |
-| `permissions` | `string[]` | No | — | Capabilities to turn on at install: `ai-browser`, `ai-terminal`, `email`, `im-push` (on by default anyway), `halo-api-ref` (Operate Halo) and `conversation-collab` (Conversation Collaboration), both off by default. A spec can only add a capability; the user can still turn any of them off. |
+| `permissions` | `string[]` | No | — | Capabilities to turn on at install: `ai-browser`, `ai-terminal`, `email`, `im-push`, `web-search` (on by default), and `conversation-collab` (off by default). `halo-api-ref` is not a permission switch: the owner's digital human receives Operate Halo by default, but outside senders and disposable team members do not. A spec can only add a switchable capability; the user can turn it off. |
 | `requires` ([see below](#field-requires)) | `object` | No | — | MCP servers and skills it depends on. |
 | `config_schema` ([see below](#field-config-schema)) | `object[]` | No | — | The settings form the user fills in at install and can change later. Every run and chat hands the Digital Human the current values by `key`, with defaults filled in. |
 | `store` ([see below](#field-store)) | `object` | No | — | Store listing details, used when the package is published or installed from a store. |
@@ -87,7 +87,7 @@ _Generated from the schema of Halo 3.0.4._
 | `output` ([see below](#field-output)) | `object` | No | — | **No effect:** accepted, but nothing reads it. Meant to configure notifications and output format. Ask for notifications in the system prompt instead: the Digital Human sends them through the notification channels set up in Settings. |
 | `escalation` ([see below](#field-escalation)) | `object` | No | — | How long its questions wait for an answer. The Digital Human can always stop and ask. |
 | `recommended_model` | `string` | No | — | Model to suggest. Shown as a hint where the user picks the model; it does not switch the model. |
-| `browser_login` ([see below](#field-browser-login)) | `object[]` | No | — | Websites the user must be signed in to in the AI Browser before it can work. Halo asks the user to sign in; the Digital Human never sees the password. |
+| `browser_login` ([see below](#field-browser-login)) | `object[]` | No | — | Sites where Halo prompts the user to sign in through AI Browser. This does not block a run. Tell the Digital Human to check the session before acting and to stop if sign-in is required. |
 
 ### `requires` {#field-requires}
 
@@ -98,11 +98,11 @@ _Generated from the schema of Halo 3.0.4._
 | `mcps[].reason` | `string` | No | — | Why it needs the server, shown next to the dependency. |
 | `mcps[].bundled` | `boolean` | No | — | **No effect:** accepted, but nothing reads it. Meant to mark an MCP server shipped inside the package. |
 | `mcps[].enabled` | `boolean` | No | — | `false` keeps the declaration but stops this Digital Human from using the server, in runs and in chat. The server itself stays on for everyone else. |
-| `skills` | `(string \| object)[]` | No | — | Skills to install together with it, as ids or objects. Every skill in its workspace or global scope is available to it anyway; this list only decides what gets installed. |
-| `skills[].id` | `string` (non-empty) | Yes | — | Skill id. |
+| `skills` | `(string \| object)[]` | No | — | Skills to carry with the Digital Human, as ids or objects. Declare every non-built-in skill its prompt relies on, including personal folders. Sharing includes only declared dependencies, by Store reference or packaged files. This is not a runtime allowlist; library availability and sender policies still apply. |
+| `skills[].id` | `string` (non-empty) | Yes | — | Local skill folder name or a Store skill slug. Unless bundled is true, creation and update normalize a locally installed Store skill to its Store slug; do not use a display title or absolute path. |
 | `skills[].reason` | `string` | No | — | Why it needs the skill. |
-| `skills[].bundled` | `boolean` | No | — | `true` when the skill ships inside the package under `skills/<id>/` rather than coming from the Store. |
-| `skills[].files` | `string[]` | No | — | For a bundled skill, its files relative to `skills/<id>/`, such as `SKILL.md` and `index.js`. |
+| `skills[].bundled` | `boolean` | No | — | `true` requests files inside the package rather than a Store reference. Publishing also bundles available local dependencies that no matching Store listing resolves. The package uses `skills/<folder>/`; a namespaced Store slug is not a nested folder path. |
+| `skills[].files` | `string[]` | No | — | For a bundled skill, its files relative to the package directory `skills/<folder>/`, such as `SKILL.md` and `index.js`. Publishing aligns the bundled id to that folder. |
 
 ### `config_schema` {#field-config-schema}
 
@@ -126,6 +126,7 @@ _Generated from the schema of Halo 3.0.4._
 | `slug` | `string` | No | — | Store address of the package. Publishing sets it to `<author>/<name>` for you. |
 | `category` | `string` | No | — | Store category it is listed under. |
 | `tags` | `string[]` | No | = `[]` | Tags that help people find it in the Store. |
+| `changelog` | `string` | No | — | Release notes for an update published to the Store. |
 | `locale` | `string` | No | — | Main language of the package, as a language tag such as `zh-CN`. |
 | `min_app_version` | `string` | No | — | Oldest Halo version it is meant for. The Store shows it; Halo does not block older versions. |
 | `license` | `string` | No | — | License, as an SPDX identifier such as `MIT`. Kept with the package. |
@@ -150,7 +151,7 @@ _Generated from the schema of Halo 3.0.4._
 
 | Field | Type | Required | Default / values | Description |
 |---|---|---|---|---|
-| `id` | `string` | No | — | Id of this trigger, unique in the spec. Without one, triggers are numbered `0`, `1`, … in order. |
+| `id` | `string` | No | — | Trigger id, unique within this spec. Without one, the model sees `#1`, `#2`, … in order. Give each trigger an explicit id if your instructions refer to it. |
 | `source` | `object` | Yes | — | What starts a run. |
 | `source.type` | `enum` | Yes | `schedule`, `file`, `webhook`, `webpage`, `rss`, `custom`, `wecom` | `schedule`, `file` and `webhook` start runs. `webpage`, `rss`, `custom` and `wecom` are accepted but nothing produces their events. Messages to a bot reach a Digital Human through its bot binding, not through a trigger. |
 | `source.config` (`schedule`) | `object` | Yes | — | When to run: `every` or `cron`. |

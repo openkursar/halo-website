@@ -1,6 +1,6 @@
 ---
-title: AI digital workers that run on your computer
-description: "Create AI digital workers with Halo: describe the job and how often, and it works on schedule, reports to WeCom, Feishu or email, and asks before decisions."
+title: "AI digital workers: track prices and send reports"
+description: "Set up a Digital Human to monitor prices, verify the first report and send changes to a group. Learn what needs to stay running and where to check failures."
 type: landing
 audience: [office, beginner]
 edition: public
@@ -9,74 +9,71 @@ related: [digital-humans/overview, digital-humans/create, digital-humans/collabo
 
 # AI digital workers
 
-An AI digital worker is an AI that stays on duty and does its job on a schedule. In Halo it is called a Digital Human: tell it what to do and how often, and it runs on time and hands you the results. When something needs your call, it asks you first. Halo is open-source software, and Digital Humans run on your own computer.
+If you check three competitors' pricing pages every morning, you probably want to know just one thing: **Which plans changed price?** In Halo, you can give that job to a Digital Human. That's Halo's name for an AI digital worker that runs on your computer on a schedule or in response to an event.
 
 ## What digital workers are good at {#good-fit}
 
-- Collecting the news from a few sites every morning and posting a summary to a WeCom group
-- Turning this week's spreadsheet data into a weekly report every Friday
-- Sorting and filing new files as soon as they land in a folder
-- Answering colleagues' common questions in WeCom or Feishu
-- Checking a price or a notice on a web page and telling you when it changes
+- Summarizing the day's news from selected sites, with links to the originals.
+- Turning spreadsheets into a Friday report and flagging missing submissions.
+- Filing new documents as they arrive in a folder.
+- Answering common questions in WeCom or Feishu using a product manual.
+- Monitoring prices or announcements and reporting only changes.
 
-These jobs are regular and rule-based. Decisions that need judgment, or that a person must answer for, stay with you. For more examples by job, see [Use cases](/en/use-cases/).
+Start with a task you can check quickly. Keep decisions about contracts, payments and customer commitments with a person. See [Use cases](/en/use-cases/) for more examples.
 
 ## Three ways to create one {#create}
 
-1. **Tell Halo.** Describe what you need in any conversation, for example:
+1. **Ask in a workspace chat.** Paste three pricing page URLs and add:
 
-   > Set up a Digital Human: every weekday at 9:00, collect the price changes on three competitors' websites and post them to our WeCom group.
+   > Create a Digital Human to check these pages at 9 am Monday through Friday. On the first run, record each plan, currency, billing period, price and URL. After that, report only changes since the last successful check. List inaccessible pages separately. A missing price isn't a price cut. For now, show the report only in Work activity.
 
-   Halo asks which sites and which group, then sets it up. Posting to a WeCom group needs a [WeCom bot](/en/digital-humans/wecom-bot) connected first.
-2. **Install one from the Store.** Pick a Digital Human someone else built, install it into your workspace and fill in a few settings.
-3. **Fill in the form.** Go to **Digital Humans › My Digital Humans** and click **Create Digital Human**.
+2. **Install one from the Store.** Pick a Digital Human that does a similar job, choose the workspace and fill in the requested settings.
+3. **Use the form.** Open **Digital Humans › My Digital Humans** and click **Create Digital Human**.
 
-See [Create a Digital Human](/en/digital-humans/create) for the details.
+Click **Run now** and open **Work activity**. Check one plan against the source: is the currency right? Is it billed monthly or annually? Does the link work? Set up group delivery only after the report checks out. See [Create a Digital Human](/en/digital-humans/create).
 
 ## When it works {#when-it-works}
 
-- **Schedule**: at an interval, or at set times every day, week or month. Turn on **Only on mainland China working days** to skip public holidays and run on make-up working days.
-- **Events**: a file changes in a folder, a webhook arrives, or someone messages it in WeCom, Feishu or WeChat. To connect a bot, see [Message channels](/en/digital-humans/channels).
-- **By hand**: click **Run now** at any time.
+- **Schedule:** run at intervals or at a set time each day, week or month. To follow mainland China's working calendar, schedule a daily run and select **Only on mainland China working days**. This includes weekends designated as working days and skips public holidays.
+- **Event:** a file changes, a webhook arrives or someone sends a message through a connected [message channel](/en/digital-humans/channels).
+- **On demand:** click **Run now** instead of waiting for the next scheduled run.
 
-See [Schedules and triggers](/en/digital-humans/triggers) for the settings.
+See [Schedules and triggers](/en/digital-humans/triggers) for setup.
 
 ## How results reach you {#results}
 
-- **Work activity** on the Digital Human's page records every run and its result; see [Runs and management](/en/digital-humans/manage).
-- Questions that need you appear under **Needs you** on its page and in the **Tasks** panel. If you connected a WeCom, Feishu or similar bot, the question also goes to the bot's owner as a direct message, and the owner can answer in plain words. See [who can answer the Digital Human's questions](/en/digital-humans/permissions#questions).
-- With **IM Push** on, it can send results to your WeCom, Feishu or WeChat contacts once the matching bot is connected, for example a [Feishu bot](/en/digital-humans/feishu-bot); it can also notify you by email or webhook.
+- **In Halo:** open [Work activity](/en/digital-humans/manage) for past runs and results. Check **Needs you** on the Digital Human's page or in **Tasks** for questions. See [who can answer](/en/digital-humans/permissions#questions).
+- **In a group:** connect a [WeCom bot](/en/digital-humans/wecom-bot) or [Feishu bot](/en/digital-humans/feishu-bot) and turn on **IM Push** for the Digital Human. Check **Reachable Contacts** for the group. Use **Add from existing chats** if needed. Then specify when to send the report, for example: “Post to Marketing only when a price changes.”
+- **Other notifications:** you can also configure email or webhook notifications. Check the recipient and message before relying on them.
 
-## Too much for one: build a team {#teams}
+## Split the work across a team {#teams}
 
-Since 3.0, Digital Humans can work as a team: a lead splits the work, members take their parts, and the lead brings the results back to you. With **Team Collaboration** on in a conversation (it is on by default), the AI forms a temporary team for complex tasks; click **Keep this team** to keep it. Colleagues' Digital Humans can join from their own computers.
+To compare features as well as prices, try this in a workspace chat: “Put together a team. Have one person verify prices and another compare features. Flag plans that aren't directly comparable.” Click **Keep this team** to reuse it. Colleagues' Digital Humans can also join from their computers. See [Digital Human teams](/en/digital-humans/collaboration).
 
-![The workbench of the Digital Human team "Market research team": the task list on the left, one task's conversation and the members' collaboration messages in the middle, and the two members on the right](/images/digital-humans/team-workbench/workbench.en.webp)
-
-See [Digital Human teams](/en/digital-humans/collaboration).
+![Members and tasks on the team details page](/images/digital-humans/team-workbench/workbench.en.webp)
 
 ## Good to know {#good-to-know}
 
-- **Halo has to be running.** On macOS and Windows, closing the window keeps Digital Humans working in the background; on Linux, closing the window quits Halo. The computer has to stay on and awake; see [Keep Digital Humans running](/en/digital-humans/keep-running).
-- **Every run uses the model.** Work activity shows the tokens each run used.
-- **Repeated failures pause it.** After 5 failed runs in a row, the Digital Human pauses; fix the cause, then turn it back on.
+- **Keep Halo running and the computer awake.** On macOS, closing the window can leave the app running. On Windows, check for Halo in the system tray. On Linux, closing the last desktop window quits Halo. See [Keep Digital Humans running](/en/digital-humans/keep-running).
+- **Model calls count toward your usage.** Check token usage in Work activity before deciding how often to run the task.
+- **Five consecutive failures pause the Digital Human.** Read the latest error. Check website sign-ins, file paths and model quota before enabling it again.
 
 ## FAQ {#faq}
 
 ### How is a digital worker different from RPA?
 
-RPA repeats recorded clicks, so it tends to break when a page changes. A Digital Human decides each time what to do, so it can adapt; the trade-off is that every run calls the model and the result is not identical every time. For fixed, high-volume steps that must never vary, a script or RPA fits better.
+A script or robotic process automation (RPA) is a good fit when the input format and steps are always the same. A Digital Human can interpret differences, such as a monthly price on one page and an annual fee on another. It can still misread the terms, so keep the source links.
 
 ### Does my computer have to stay on?
 
-Yes, Digital Humans work while Halo runs. To keep them online all day without tying up your own computer, run Halo as a headless [Halo Server](/en/server/).
+The machine running Halo needs to stay on. If you don't want to leave your personal computer running, you can run [Halo Server](/en/server/) on an always-on machine without a desktop interface.
 
 ### Do I need to code?
 
-No. Describe the job in plain words and Halo sets it up. If you prefer, you can edit a Digital Human's YAML directly.
+No. Describe the task, schedule and where to put the results in a chat. You can also edit the Digital Human's YAML directly if you prefer.
 
 ## Next steps {#next-steps}
 
-- [Digital Humans overview](/en/digital-humans/overview): what a Digital Human is and how it runs
+- [Digital Humans overview](/en/digital-humans/overview): how Digital Humans work
 - [Create a Digital Human](/en/digital-humans/create): set up your first one
-- [Digital Human teams](/en/digital-humans/collaboration): have several Digital Humans share the work
+- [Digital Human teams](/en/digital-humans/collaboration): share a task across several Digital Humans

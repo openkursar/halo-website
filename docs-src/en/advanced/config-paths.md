@@ -8,7 +8,7 @@ related: [advanced/migrate, advanced/security, features/settings]
 
 # Where Halo keeps your data
 
-This page lists every folder the Halo 3.0.4 desktop app uses on your computer: the Halo data folder, the app data folder, logs, diagnostic reports, workspaces and memory, skills, and the Claude config directory. Halo keeps things in two places. Your data (settings, conversations, workspaces, Digital Humans) is in the Halo data folder. The runtime environment, such as AI Browser sign-ins and Claude config, is in the app data folder. To move both to a new computer, see [Move Halo to a new computer](/en/advanced/migrate).
+This page lists every folder the Halo desktop app uses on your computer: the Halo data folder, the app data folder, logs, diagnostic reports, workspaces and memory, skills, and the Claude config directory. Most data lives in two folders, apart from personal skills and external project files. Your data (settings, conversations, workspaces, Digital Humans) is in the Halo data folder. The runtime environment, such as AI Browser sign-ins and Claude config, is in the app data folder. To move both to a new computer, see [Move Halo to a new computer](/en/advanced/migrate).
 
 ## At a glance {#overview}
 
@@ -19,7 +19,7 @@ This page lists every folder the Halo 3.0.4 desktop app uses on your computer: t
 | [Logs](#logs) | `~/Library/Logs/halo` | `%APPDATA%\halo\logs` | `~/.config/halo/logs` |
 | [Exported diagnostics](#diagnostics) | `~/Downloads/halo-diagnostics-<timestamp>.json` | Downloads folder | Downloads folder |
 | [Claude config directory](#claude-config) (default) | `~/Library/Application Support/halo/claude-config` | `%APPDATA%\halo\claude-config` | `~/.config/halo/claude-config` |
-| [Global skills](#skills) (default) | `skills/` inside the Claude config directory | Same | Same |
+| [Global skills](#skills) (default) | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` | `~/.agents/skills/` |
 
 - `%USERPROFILE%` is `C:\Users\<username>` and `%APPDATA%` is `C:\Users\<username>\AppData\Roaming`. You can paste either form into the File Explorer address bar.
 - The app data and log folders are named `halo` in lowercase.
@@ -67,7 +67,7 @@ The app data folder holds the Halo desktop app's runtime environment. Its name i
 | Item | What it holds |
 |---|---|
 | `Partitions/browser/` | Sign-ins and site data of the [AI Browser](/en/features/ai-browser). **Settings › System › Browser data › Clear browser data** removes them. The top-level `Cookies`, `Local Storage` and so on belong to Halo's own window and are not cleared |
-| `claude-config/` | The default [Claude config directory](#claude-config), including global skills |
+| `claude-config/` | The default [Claude config directory](#claude-config); for personal skills see [Skills](#skills) |
 | `git-bash/` | Windows only: the Git Bash that Halo downloads and installs for you |
 | `Crashpad/` | Crash dumps, see [Diagnostic and crash reports](#diagnostics) |
 | `logs/auth-audit.log` | Here on macOS only, see [Logs](#logs) |
@@ -127,12 +127,12 @@ A skill is a folder that contains `SKILL.md`. Skills live in one of two places, 
 
 | Scope | Location | Who can use it |
 |---|---|---|
-| Global skill | `<CLAUDE_CONFIG_DIR>/skills/<skill-folder>/` | Every conversation and Digital Human in every workspace |
-| Workspace skill | `<project-folder>/.claude/skills/<skill-folder>/` | That workspace only |
+| Global skill | `~/.agents/skills/<skill-folder>/` | Available across workspaces |
+| Workspace skill | `<project-folder>/.agents/skills/<skill-folder>/` | That workspace only |
 
-- With the default setting, global skills are in `claude-config/skills/` inside the app data folder. If you change the [Claude config directory](#claude-config), global skills move with it.
-- When folder names match, the workspace skill takes precedence over the global one.
-- Skills you put into these folders by hand are discovered too. A disabled or uninstalled skill is removed from disk.
+- Halo also recognizes older `.claude/skills/` folders. Changing the [Claude config directory](#claude-config) doesn't move files under `.agents/skills/`.
+- A workspace copy takes precedence over a global copy with the same name. Check the path before editing.
+- Disabling a skill keeps the files. Deleting a personal skill moves the selected copy to the trash.
 
 To add, import and manage skills, see [Skills](/en/features/skills).
 
@@ -140,7 +140,7 @@ To add, import and manage skills, see [Skills](/en/features/skills).
 
 The Claude Code engine reads skills, settings and MCP configuration from the Claude config directory, and stores its session transcripts there. The default directory is `claude-config` in the app data folder. It is the equivalent of `~/.claude/` for a standalone Claude Code CLI install.
 
-Choose it in **Settings › Advanced › Claude CLI Integration › Config Directory**. <Badge type="info" text="Desktop only" />
+Choose it in **Settings › Advanced › Claude Code compatibility › Config Directory**. <Badge type="info" text="Desktop only" />
 
 | Option | Directory | Notes |
 |---|---|---|
@@ -163,7 +163,7 @@ These entry points work in the desktop app only. <Badge type="info" text="Deskto
 | Diagnostic report | **Settings › System › System Diagnostics › Run Diagnostics › Export Report**, then read the path shown |
 | A workspace's working directory | On the **Manage workspaces** page, the workspace card's **More › Show in Folder**. For the **Halo Workspace** it opens `~/.halo/temp/artifacts` |
 | A Digital Human's memory folder | The Digital Human's **Capabilities and settings › Advanced › App Spec › Memory Files › Reveal in Finder**. The link has this name on Windows and Linux too |
-| Claude config directory | **Settings › Advanced › Claude CLI Integration › Config Directory** shows the current path; open that path in your file manager |
+| Claude config directory | **Settings › Advanced › Claude Code compatibility › Config Directory** shows the current path; open that path in your file manager |
 
 Workspace memory has no open button of its own. **Show in Folder** on a workspace card opens the working directory, not the place where the memory is kept.
 

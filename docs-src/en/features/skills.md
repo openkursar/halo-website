@@ -62,7 +62,7 @@ The more specific `SKILL.md` is, the more accurately the AI works. Include examp
 - **Call it with `/`**: type `/` in the composer. The menu lists the available skills and the engine's own commands. Use <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to select and <kbd>Esc</kbd> to close.
 - **Start from the skill card**: in the skill detail, click **Use**. The composer is filled with `/command-name `; add your request and send.
 
-Whether the `/` menu appears, and what it lists, depends on the current [agent engine](/en/features/agent-engines). Under the Codex engine the menu is empty, but the AI may still pick skills by their description. In a brand-new conversation the menu fills in once the session is ready or the first reply arrives. The full command list is in [Commands and shortcuts](/en/features/commands).
+The menu depends on your [agent engine](/en/features/agent-engines). To start without the current chat’s context, choose **More › Use in a new conversation** in the skill details. See [Commands and shortcuts](/en/features/commands).
 
 ## Where you manage skills {#manage}
 
@@ -72,27 +72,24 @@ Every installed skill is in **Digital Humans › Capability library › Skills**
 |---|---|
 | **Search Skills** | Find skills by name and description |
 | Scope filter | **All workspaces**, **Global**, or one workspace |
-| Source filter | **All sources**, **Store**, **Custom**, **Built in** (includes the Office document skills) |
-| Card badges | **Manual**, **Built-in**, **Bundled**, **Store**: where the skill came from |
-| Card buttons | Power icon **Enable** / **Disable**; **Reinstall**; **Update to v…** when the Store has a newer version |
-| **More** menu | **Open skill folder** (desktop only), **Move to workspace**, **Uninstall** |
+| Source filter | **My skills**, **Digital human skills**, **Built-in skills** (includes Office document skills) |
+| Card buttons | Power icon **Enable** / **Disable**; **Update to v…** when the Store has a newer version |
+| **More** menu | **Open skill folder** (desktop only), **Move to workspace**, **Delete** |
 | Top buttons | **Manual Add Skill**, **Install from Marketplace** |
 
 Click a card to open the skill detail, which shows the **Skill Instructions** (the rendered `SKILL.md`). Click **Edit** to change them and save. **Save custom copy** saves a copy under a new **Command name**; the original stays unchanged, and the copy no longer receives Store updates. A command name may contain only lowercase letters, numbers and hyphens.
 
-Skills are shared: editing, disabling or uninstalling one affects every conversation and Digital Human in its scope. In the skill detail, Halo asks you to confirm before it saves edits, enables or disables the skill, changes its scope or removes it (for example "Save shared resource changes?"). Uninstalling from the card's **More** menu also asks ("Uninstall this Skill?"). **The power icon on the card doesn't ask**: one click enables or disables the skill right away.
+Under **All workspaces**, click **Load skills** for each workspace you want to search. Only loaded workspaces are searched. Global skills appear once. To see why a project used an old template, select that workspace, search for `weekly-report` and expand **Other versions** in the details. Check the scope before editing: changes affect other chats and Digital Humans using that copy.
 
-### Disabling or uninstalling deletes the folder {#disable-uninstall}
+### Disable, delete or restore a skill {#disable-uninstall}
 
-When you disable or uninstall a skill, Halo deletes its folder from disk, so the AI can no longer load it. Halo keeps its own copy of the skill's content: **Enable** it again, or **Reinstall** it from the **Uninstalled** group, and the folder is written back from that copy.
+**Disable** keeps the files in place. Click **Enable** to bring the skill back. If you disable a workspace copy, an enabled global copy with the same name can take over.
 
-::: warning
-Files you edited by hand inside a skill folder are deleted along with the folder when the skill is disabled or uninstalled. To change a skill that Halo manages, use **Edit** in the skill detail.
-:::
+To remove a skill, choose **More › Delete** on the card and review the confirmation. The skill and its supporting files move to the Trash or Recycle Bin. For a link, only the link is removed. If the folder is already missing, only its entry is removed. Look under **Previously removed skills** for records from older versions.
 
-### Unmanaged skills {#unmanaged}
+### Skills you put on disk yourself {#unmanaged}
 
-Halo also finds and uses skills you put into a skills folder yourself. They appear in the **Unmanaged** group with a single action, **Open folder**. You can't enable, disable or uninstall them here; change the files in the folder instead.
+Place an existing skill in a [skill directory](#scope). On desktop, **More › Open skill folder** shows the actual files. Halo preserves local edits to Store and built-in skills. To keep both the original and a customized version, save a copy with a different command name such as `weekly-report-short`.
 
 ## Install from the Store {#install-from-store}
 
@@ -132,7 +129,13 @@ The Add Skill dialog works in the desktop app and in the web client.
 You can also describe how you do a task and say "turn this into a skill and install it". Halo writes the `SKILL.md` and installs it.
 :::
 
-Coming from Claude Code with skills in `~/.claude/skills/`? Click **Migrate Skills from Claude CLI** under **Settings › Advanced › Claude CLI Integration** to import them in one go. See [Coming from Claude Code or Codex](/en/guide/from-claude-code).
+Import creates an independent copy. Later changes to the source don’t sync. The limits are 10 MB and 2,000 files. If a name is taken, change the command name to keep both versions or edit the original in the library.
+
+### Reuse Claude Code skills {#claude-code}
+
+Halo also looks in `.claude/skills/` under your home and workspace directories. Check the library before importing. For a one-time migration on desktop, use **Settings › Advanced › Claude Code compatibility › Migrate Skills from Claude CLI**.
+
+To use instructions and commands from enabled Claude Code plugins, turn on **Plugin skills** in the same section and start a new Halo SDK conversation. Plugin instructions are read-only. Claude Code hooks, shell substitutions and plugin files don’t carry over. See [Coming from Claude Code or Codex](/en/guide/from-claude-code).
 
 ## Global and workspace skills {#scope}
 
@@ -141,12 +144,11 @@ Every skill is either global or belongs to one [workspace](/en/features/spaces).
 | | Global skill | Workspace skill |
 |---|---|---|
 | Who can use it | Conversations and Digital Humans in every workspace | Only conversations and Digital Humans in that workspace |
-| The card says | "Available in every workspace" | "Available in this workspace only:" plus the workspace name |
-| Where it lives | The `skills` folder in Halo's config directory | `.claude/skills/` in the workspace's working directory |
+| New skill location | `~/.agents/skills/weekly-report/SKILL.md` | `.agents/skills/weekly-report/SKILL.md` under the workspace root |
 
 - **The workspace wins on a name clash**: when a workspace skill and a global skill have the same folder name (which is the command name), that workspace uses its own version. The command name counts, not the display name.
 - **Change the scope later**: on the card, open **More › Move to workspace** and pick **Global (all workspaces)** or a workspace.
-- The global skills folder follows **Settings › Advanced › Claude CLI Integration › Config Directory**, which defaults to **Halo Default**. Exact paths per operating system are in [Where Halo keeps your data](/en/advanced/config-paths).
+- Moving a skill takes its supporting files with it. To keep it in both places, [copy it](#copy). See [Where Halo keeps your data](/en/advanced/config-paths).
 
 ## Export a skill {#export}
 
@@ -164,19 +166,16 @@ Your colleague installs it with **Import** in the [Add Skill dialog](#add-skill)
 
 If another workspace has a skill you want here, copy it into the current workspace:
 
-1. Open a Digital Human in the current workspace and go to **Capabilities and settings › Tools & Resources › Available Skills**.
-2. Click **Choose existing** to open "Choose an existing skill".
-3. Find the skill and click **Copy to this workspace**. The original stays unchanged, and everyone in this workspace can use the copy.
-
-Each row shows its state: **Already available** (this workspace can already use it), **Overridden in this workspace**, **Disabled in shared settings** or **Name already exists**.
+1. Open a Digital Human in the destination workspace and go to **Capabilities and settings › Tools & Resources › Skills**.
+2. Click **Choose existing**, select the **Source workspace** and search for the skill.
+3. Click **Copy to this workspace**. The original stays unchanged and the copy is shared in this workspace. If it’s already in scope, check whether it’s disabled or overridden.
 
 ## Built-in Office document skills {#office-skills}
 
 Halo ships four global skills, `docx` (Word), `xlsx` (Excel), `pptx` (PowerPoint) and `pdf`, plus the diagnostic `office-runtime-check`. They run in a runtime that comes with Halo, so you don't install Office, Node.js or npm.
 
 - Say "Make me a slide deck" and the AI picks `pptx` by itself. You can also call `/docx`, `/xlsx`, `/pptx` or `/pdf`.
-- In the Capability library they carry the **Bundled** badge; set the source filter to **Built in** to see them.
-- An uninstalled Office skill stays uninstalled after a restart. Reinstall it from the **Uninstalled** group when you need it.
+- In the Capability library, choose **Global** and filter by **Built-in skills**. Disable a skill temporarily and enable it when you need it again.
 
 What they can do and their limits are in [Office documents](/en/features/office-documents).
 
@@ -184,13 +183,7 @@ What they can do and their limits are in [Office documents](/en/features/office-
 
 [Digital Humans](/en/digital-humans/overview) can use all skills installed in their workspace and globally. A skill is not private to one Digital Human: the Digital Humans and conversations in a workspace share one set of skills.
 
-A Digital Human's **Capabilities and settings › Tools & Resources › Available Skills** lists the skills it can use. Each row is marked **Global** or **This workspace**, with a note when a workspace version overrides a global one. From here you can also **Choose existing**, add a **New skill**, **Import** one, or open the skill store.
-
-::: warning
-Changes made here affect the other Digital Humans and conversations in the same scope. The page says so too: "Skills are inherited from this workspace and global settings. Changes can affect other digital humans in the same scope."
-:::
-
-When you install a Digital Human from the Store, the skills it brings are installed first. When you uninstall that Digital Human, the skills it brought are removed with it. All its settings are described in [Capabilities and settings](/en/digital-humans/capabilities).
+Search or refresh the list under **Capabilities and settings › Tools & Resources › Skills**. You can **Choose existing**, create a **New skill** or **Import** one. To get the same format on each run, specify the skill and its inputs in the Digital Human’s instructions. See [Capabilities and settings](/en/digital-humans/capabilities).
 
 ## Which skills guests can use {#guests}
 
@@ -205,10 +198,10 @@ Full guest permissions are in [Owner and guest permissions](/en/digital-humans/p
 
 ## See the skills a conversation can use {#workspace-resources}
 
-In a conversation, click **Open workspace resources** in the header and switch to the **Skill** tab. It lists every skill this workspace can use: its workspace skills plus the global skills that are not overridden. The list is read-only:
+In a conversation, click **Open workspace resources** in the header and switch to the **Skill** tab. It lists every skill this workspace can use: its workspace skills plus the global skills that are not overridden.
 
 - Each row is marked **Global** or **This workspace**.
-- Click a row to open its `SKILL.md` in the canvas.
+- Click a row to view the skill details or open its `SKILL.md` in the canvas.
 - Hover and click **Use** to put `/command-name ` in the composer, with the skill's description shown.
 
 With no skills, the tab says "No skills available yet." The rail's other tabs are covered in [Files and the canvas](/en/features/files-and-canvas).
@@ -218,7 +211,7 @@ With no skills, the tab says "No skills available yet." The rail's other tabs ar
 A skill can declare the [MCP connections](/en/features/mcp) and other skills it needs:
 
 - When you install a Digital Human from the Store, the skills it declares are installed with it; if one of them fails, the whole install is rolled back. Installing a skill on its own doesn't install the other skills it declares; add them yourself. Dependencies of dependencies are not followed.
-- MCP connections are not installed for you. In a Digital Human's **Available Skills**, a skill that declares MCP connections shows "Required connections:" with their names; add missing ones in the Capability library.
+- Add and test missing MCP connections in the Capability library. For scheduled runs, check the Digital Human’s MCP dependencies too.
 - When you publish to the Store, Halo checks that the dependencies can be found.
 
 How to declare dependencies is in [Writing skills](/en/developers/skills#dependencies).
@@ -228,12 +221,11 @@ How to declare dependencies is in [Writing skills](/en/developers/skills#depende
 ### My skill is not in the / menu
 
 - Check that the skill is enabled and that its scope includes this workspace: look for it under **Open workspace resources › Skill**.
-- In a new conversation the menu is complete only after the first reply. Click **Use** in the skill detail to put the command straight into the composer.
-- Under the Codex engine the `/` menu is always empty. Describe the task instead, or say "use the weekly-report skill".
+- Click **Use** in the skill details to put the command straight into the composer, or say “Use the weekly-report skill.”
 
-### "A skill with this name already exists in this scope. Choose another command name, or edit the existing skill from the library."
+### A skill with this name already exists
 
-That scope already has a skill with this command name. Click the pencil icon to pick another command name, or edit the existing skill in the Capability library.
+Nothing has been overwritten. Enter a new command name and click **Save as new skill** to keep both. **Replace existing** is offered only for a single editable personal skill that isn’t a link.
 
 ### "Unsupported file type. Drop a .md file, a .zip archive, or a skill folder."
 
@@ -247,9 +239,9 @@ Exporting a `.zip` and **Open skill folder** work only in the desktop app. The w
 
 Halo looks the skill up in the Store by name, so the name has to match. Search **Store › Skill** to make sure the skill exists; when you find it, clicking **Add** in its detail is the most direct way to install it.
 
-### A skill is in the Unmanaged group and can't be disabled
+### Two skills have the same name
 
-You placed that skill in a skills folder by hand, so Halo has no install record for it. Click **Open folder** and delete or change it there.
+Select the workspace and check the sources under **Other versions**. A workspace copy normally overrides a global copy. For two conflicting copies in the same scope, rename or disable one. For invalid instructions, check the header of `SKILL.md`, save it and refresh.
 
 ## Next steps {#next-steps}
 

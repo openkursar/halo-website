@@ -10,6 +10,10 @@ related: [digital-humans/create, digital-humans/collaboration, digital-humans/ch
 
 A Halo Digital Human is an AI member that stays on duty. Give it a job description and it starts work on its own, on a schedule or when something happens. It has its own memory, reports back when it's done, and asks you when it needs a decision. A Digital Human here is an AI that does work, not a video avatar.
 
+![Digital Humans grouped by status, with those needing your attention first](/images/digital-humans/overview/directory.en.webp)
+
+To recognize your bot in a messaging app, [generate its avatar](/en/digital-humans/avatar) using the same name, then download it and use it as the bot’s profile picture.
+
 ## How is a Digital Human different from a conversation? {#vs-conversation}
 
 | | A conversation | A Digital Human |
@@ -20,7 +24,7 @@ A Halo Digital Human is an AI member that stays on duty. Give it a job descripti
 | Outside contact | Inside Halo only | Can take requests in WeCom, Feishu or WeChat and post results to a group |
 | Best for | One-off tasks: writing, coding, research | Recurring work: daily briefs, scheduled checks, answering colleagues, reminders |
 
-Both use the same AI with the same abilities. The difference is that a Digital Human doesn't need you watching: it has a standing job description and works at its own pace.
+For example, ask a Digital Human to check prices every hour but alert you only when they drop. It can have its own [model, engine and tool permissions](/en/digital-humans/capabilities). You can review each check in **Work activity**.
 
 ## What it can do for you {#examples}
 
@@ -51,7 +55,7 @@ Click **Digital Humans** on the left rail (hover shows "Digital Humans · Extens
 
 - **My Digital Humans**: every Digital Human, grouped as **Needs you**, **Running**, **Standing by** and **Paused**.
 - **Teams**: teams of several Digital Humans. See [Digital Human teams](/en/digital-humans/collaboration).
-- **Capability library**: the skills and MCP connections Digital Humans can use.
+- **Capability library**: manage skills, MCP connections and [command-line tools](/en/features/cli-tools).
 
 The first time you open Halo, the **Halo Workspace** already has one Digital Human named "Halo AI 数字人模板" (the name is in Chinese in every language). It has no schedule: you can chat with it right away, ask it for reminders, bind a bot to it, or change it into what you need.
 

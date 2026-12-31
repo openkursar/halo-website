@@ -38,9 +38,13 @@ When you see **Local Address** and **Access Password**, Remote Access is on.
 
 Halo remembers this switch. After Halo restarts, Remote Access turns itself back on, and so does internet access if it was running.
 
-When devices are connected, the page shows **Connected Devices** with a count. The count includes every open connection, including other team computers and login pages where no one has entered the password yet, so it is not a list of phones. There is no button to disconnect one device; to sign every device out, [change the access password](#password).
+### Who is using my Halo? {#active-connections}
 
-Some features also need Remote Access on: a Digital Human's HTTP trigger (see [Schedules and triggers](/en/digital-humans/triggers)) and inviting other computers to a team (see [Teams across computers](/en/digital-humans/cross-computer-teams)). When it is off you'll see "Turn on Remote Access in Settings so others can join this team."
+After a remote device signs in, **Active connections** shows the source and connection time, plus device, address or account details where available. Click **Refresh** to check again. The count is for connections, so several tabs on one phone may appear separately. It excludes unsigned-in pages and team connections. The section disappears when there are no active remote control connections.
+
+There is no history or button to disconnect just one device. If you see an unfamiliar connection, [change the access password](#custom-password) immediately to disconnect all remote control clients. Sign back in on your own devices with the new password.
+
+Some features also need Remote Access on: a Digital Human's HTTP trigger (see [Schedules and triggers](/en/digital-humans/triggers)) and inviting other computers on the LAN to a team without a Federation Gateway (see [Teams across computers](/en/digital-humans/cross-computer-teams)). When it is off you'll see "Turn on Remote Access in Settings so others can join this team."
 
 ## LAN access {#lan}
 
@@ -64,15 +68,15 @@ If your phone is on mobile data rather than the same Wi-Fi, the LAN address won'
 
 ## Internet access {#internet-access}
 
-When you are away from the computer, internet access gives it a public HTTPS address that opens from any network.
+When your phone is on another network, you can connect from its browser without opening a port on your router.
 
-1. In **Settings › Remote Access › Internet Access**, click **Start Tunnel**. The button shows **Connecting...** and the page says "Your address is ready — establishing the connection, usually a few seconds."
-2. Once connected, you see **Permanent Address** and "This address is permanently bound to this device and restores automatically after restarts." Click **Copy** and send the address to your phone.
-3. A **Scan to Access** QR code appears below ("Scan with your phone to open your address — works on any network"). Scan it with your phone, or open the permanent address in a browser.
-4. On the English login page, enter the [access password](#password) and click **Connect**.
+1. Go to **Settings › Remote Access › Internet Access** and click **Turn On**. Follow the instructions for the address label you see.
+2. **Permanent Address** or **Public Address**: wait for **Connecting...** to disappear, then scan **Scan to Access** with your phone camera or open the full HTTPS address in a browser.
+3. **Relay Address**: open the relay page in your phone browser. If the computer shows a **Relay pairing code**, enter it on the mobile site's **My Devices** page before it expires, then select the computer. This code pairs the computer; it isn't your access password. The relay address survives restarts and has no **Change address** button.
+4. When prompted, enter the computer's [access password](#password) and click **Connect**. Keep the pairing code and password private.
 
 ::: done
-If you open the permanent address from another network (for example, your phone on mobile data), sign in and see the computer's conversations, internet access works.
+If you open the address shown from another network (for example, your phone on mobile data), sign in and see the computer's conversations, internet access works.
 :::
 
 ### Permanent and temporary addresses {#permanent-address}
@@ -96,11 +100,11 @@ If the address has leaked, or you want to retire the old one:
 1. Under **Internet Access**, click **Change address**.
 2. Read the notice ("The current address stops working immediately and cannot be reclaimed") and click **Confirm and change address**.
 
-The old address stops working at once and the new permanent address is shown; if the tunnel is off, the new address is issued at the next **Start Tunnel**. Each network can change addresses only a limited number of times per day. After that you'll see "Your network reached today's limit for address changes. Try again after the limit resets (within 24 hours)." Remember to update bookmarks and any integration that used the old address.
+The old address stops working at once and the new permanent address is shown; if the tunnel is off, the new address is issued at the next **Turn On**. Each network can change addresses only a limited number of times per day. After that you'll see "Your network reached today's limit for address changes. Try again after the limit resets (within 24 hours)." Remember to update bookmarks and any integration that used the old address.
 
 ### How internet access traffic flows {#how-it-works}
 
-Internet access is not peer-to-peer. Traffic goes through the Cloudflare tunnel service to your computer, and Halo's address service assigns the permanent address. The public address uses HTTPS. The QR code holds only the address, not the password, so you still enter the access password after scanning.
+Internet access isn't peer-to-peer. **Permanent Address** and temporary **Public Address** use Cloudflare Tunnel. Halo's address service assigns permanent addresses. A **Relay Address** uses a relay gateway, and the browser uses a relay session after sign-in. Neither QR code in Settings contains the password. Check that your organization allows remote access through the service you're using.
 
 ::: info
 A Halo provided by your company may not have an **Internet Access** block: some company builds turn this feature off, and then **Scan to Access** doesn't appear either. LAN access still works.
@@ -156,7 +160,7 @@ Some things only work in the desktop app on the computer:
 
 If the connection drops, a "Reconnecting..." banner appears at the top, and Halo catches up on what you missed once it is back. For details on phones, see [Halo on your phone](/en/features/mobile).
 
-Developers can call Halo's HTTP API with the same address and access password; see [HTTP API overview](/en/developers/api/).
+Developers can use the local or LAN address and access password for Halo's HTTP API. A relay browser entry uses its own session and is not a direct API base URL. See [HTTP API overview](/en/developers/api/).
 
 ## Android app {#android}
 
@@ -168,7 +172,7 @@ Besides a phone browser, you can install the Halo Android app. On first launch, 
 
 ## Turn off Remote Access {#stop}
 
-- **Internet access only**: under **Internet Access**, click **Stop Tunnel**. The public address stops opening right away, while LAN access keeps working. The permanent address is kept, so the next **Start Tunnel** brings back the same address.
+- **Internet access only**: under **Internet Access**, click **Turn Off**. The public address stops opening right away, while LAN access keeps working. The permanent address is kept, so the next **Turn On** brings back the same address.
 - **Everything**: turn off **Enable Remote Access**. Halo stops serving other devices, the tunnel stops too, every remote device disconnects, and nothing turns back on after a restart. The access password is kept and reused when you turn it on again.
 - **Quit Halo**: Remote Access stops with it. If the switch is on, it comes back the next time Halo starts.
 
@@ -179,7 +183,7 @@ Anyone with the address and the access password has full control of the Halo on 
 :::
 
 - **Use a strong password**: keep the generated 12-character password, or set a long one you don't use anywhere else.
-- **Turn internet access off when you don't need it**: click **Stop Tunnel**, and start it again when needed; the permanent address stays the same.
+- **Turn internet access off when you don't need it**: click **Turn Off**, and start it again when needed; the permanent address stays the same.
 - **If you suspect a leak**: first [change the access password](#custom-password) to sign every device out; if needed, [change the address](#change-address) too.
 - **The LAN is not encrypted**: the LAN address uses `http://`. On public Wi-Fi, use the HTTPS address from internet access instead.
 - **The password is stored on this computer**: the open-source build saves the access password in plain text in Halo's configuration file, readable by anyone who can sign in to this computer. See [Security, privacy and data flow](/en/advanced/security).
@@ -210,7 +214,7 @@ Read the reason in the amber notice and compare it with [Permanent and temporary
 ### "Tunnel connection failed" appears
 
 1. Check that the computer can reach the internet.
-2. Click **Stop Tunnel**, wait a few seconds, then click **Start Tunnel**.
+2. Click **Turn Off**, wait a few seconds, then click **Turn On**.
 3. If it keeps failing, your company network may block the tunnel connection; ask your IT team. LAN access is not affected.
 
 ### There is no "Internet Access" in Settings

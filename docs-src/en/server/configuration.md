@@ -17,13 +17,18 @@ Halo Server is configured entirely through environment variables. A variable tha
 | `PORT` | HTTP listen port | `8080` |
 | `HALO_SERVER_PORT` | Listen port used when `PORT` is not set | — |
 | `HALO_DATA_DIR` | Data directory. Mount a persistent volume here in production | `/tmp/.halo` (temporary, wiped) |
-| `HALO_REMOTE_PASSWORD` | Access password, sent as `Authorization: Bearer` when calling the API | `halo123`, only if no password was ever saved; change it |
+| `HALO_REMOTE_PASSWORD` | Access password, sent as `Authorization: Bearer` when calling the API | No default. Required unless a valid password is already stored |
 | `HALO_AI_PROVIDER` | Model protocol family: `anthropic`, `openai`, `custom` and others | `anthropic` |
 | `HALO_AI_API_URL` | Model endpoint: your own model gateway | `https://api.anthropic.com` |
 | `HALO_AI_API_KEY` | Key for the model gateway | — |
-| `HALO_AI_MODEL` | Model name | A built-in Claude model |
+| `HALO_AI_MODEL` | Model ID | `claude-opus-4-5-20251101` |
+| `HALO_PROXY` | Outbound proxy URL. Falls back to `HTTPS_PROXY`, then `HTTP_PROXY` (lowercase also supported) | — |
+| `HALO_PROXY_ONLY` | Proxy only these comma-separated hosts. Use `*` to remove this restriction | Existing configuration |
+| `HALO_NO_PROXY` | Comma-separated hosts to reach directly | Inherited `NO_PROXY` also applies |
+| `HALO_MCP_PROXY_CONFIG` | Path inside the container to an MCP proxy configuration file. See `deploy/server/mcp-proxy.example.json` | Disabled |
+| `HALO_SERVER_SOFTWARE_WEBGL` | Set to `1` to allow software WebGL. Ordinary screenshots don't need it | `0` |
 
-The four `HALO_AI_*` variables take effect only when `HALO_AI_API_KEY` or `HALO_AI_API_URL` is set, and then they replace the model sources Halo already has. With neither set, Halo keeps the model sources configured in the app.
+Setting either `HALO_AI_API_KEY` or `HALO_AI_API_URL` creates or updates the environment-managed source at startup and selects it. Other sources you added remain available. With neither set, Halo keeps the saved selection; setting only `HALO_AI_MODEL` won't change it. For a company gateway, set the URL and key together so the key doesn't go to the default endpoint.
 
 ## Data persistence {#data-dir}
 
@@ -56,7 +61,7 @@ Authorization: Bearer <YOUR_ACCESS_PASSWORD>
 Replace `<YOUR_ACCESS_PASSWORD>` with the password you set.
 
 ::: danger The access password is an admin password
-The access password grants full control of this Halo Server, including its files, terminal and AI. Set a random password of 8–64 characters: the sign-in page does not accept fewer than 8, so the default `halo123` cannot even sign in to the web app. Do not rely on the default, and never put the password in web pages, repositories or logs.
+Anyone with this password can read and write files and have the AI run commands. Use a random password of 8–64 characters without spaces. The browser and Android app reject shorter passwords. Keep it out of web pages, repositories and logs. Restrict access to the data volume and backups: Halo saves the password and model key in its configuration.
 :::
 
 Generate a random 48-character password:
@@ -65,7 +70,7 @@ Generate a random 48-character password:
 openssl rand -hex 24
 ```
 
-`HALO_REMOTE_PASSWORD` applies on every start. When it is not set, Halo keeps the password it saved last time, and uses `halo123` only if none was ever saved.
+At startup, `HALO_REMOTE_PASSWORD` takes precedence over the saved password. Startup fails if the resulting password is missing, shorter than four characters, or equal to the old default `halo123` or the example `change-me-to-a-long-random-token`. If you see `Set HALO_REMOTE_PASSWORD`, set a new password and recreate the container with the same data volume. The repository's Compose file always requires the variable.
 
 ## LLM configuration {#llm-gateway}
 

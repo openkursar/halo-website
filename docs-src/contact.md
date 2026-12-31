@@ -27,7 +27,9 @@ related: [troubleshooting/index, guide/what-is-halo]
 
 ## 问题反馈 {#issues}
 
-在 [GitHub Issues](https://github.com/openkursar/hello-halo/issues) 提交问题或建议。写清你做了什么、想要什么结果、实际看到了什么；有截图的话一并附上。再准备好报错原文、Halo 的版本和诊断报告，能少来回问几次，详见 [还是解决不了](/troubleshooting/#get-help)。
+在 [GitHub Issues](https://github.com/openkursar/hello-halo/issues) 提交问题或建议。写清复现步骤、预期结果、实际结果、Halo 版本和系统版本。只有某个对话出错时，也写上模型和引擎名称。见[反馈前要准备什么](/troubleshooting/#get-help)。
+
+**Issue 是公开的。** 截图、报错和诊断报告里先删去密钥、个人信息和内部地址。不要上传配置文件或完整日志。发现安全漏洞请[私下报告](https://github.com/openkursar/hello-halo/security/advisories/new)。
 
 ## 邮件 {#email}
 

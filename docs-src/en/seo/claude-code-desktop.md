@@ -1,6 +1,6 @@
 ---
-title: Claude Code GUI and Codex GUI in one app
-description: "Halo is an open-source GUI for Claude Code and Codex: no terminal, sign in with your account or any compatible API, and follow up from your phone."
+title: A desktop GUI for Claude Code and Codex
+description: "Connect Claude Code or Codex to Halo, open an existing repository, inspect Git diffs and request a review. Learn how the engine and model account work together."
 type: landing
 audience: [developer, beginner]
 edition: public
@@ -9,57 +9,53 @@ related: [guide/from-claude-code, getting-started/install, features/remote-acces
 
 # Claude Code GUI
 
-Halo is an open-source desktop AI workstation. By default it runs on Anthropic's official Claude Code engine (Claude Code SDK), and you can switch it to OpenAI's Codex and other engines. You chat, see which files the AI changed and review code in a graphical app, with no terminal. Halo itself is free (MIT license); model usage is billed by the account or API provider you connect.
+To use Claude Code in a graphical interface, open **Settings › Advanced › AI Agent Engine** in the Halo desktop app. Expand **Claude Code**, select your local installation or click **Install recommended version**. Check that Claude Code is selected, then start a new conversation. No restart is required.
 
-Halo is not an official Anthropic or OpenAI product. It puts these engines in a graphical app and adds workspaces, Digital Humans and Remote Access.
+Halo is an independent, open-source app. Its default engine is **Halo SDK**. If you just want help understanding a codebase, fixing a bug or reviewing a diff, [connect a model](/en/getting-started/setup-ai) and start there. You don't need Claude Code for those tasks.
 
 ## In a terminal vs in Halo {#cli-vs-halo}
 
-| | Claude Code / Codex in a terminal | In Halo |
+| Task | Typical terminal workflow | In Halo |
 |---|---|---|
-| Engine | the Claude Code or Codex CLI | Claude Code SDK by default; switch to Codex SDK and others in **Settings › Advanced › AI Agent Engine** (experimental); see [Agent engines](/en/features/agent-engines) |
-| How you work | typed commands | a chat, with files, web pages and terminals opening in the canvas next to it |
-| Seeing what the AI changed | `git diff` | the **Changes** view: compare, stage and commit, or start a **Quick review** / **Team review**; see [Changes, code review and Git](/en/features/code-review) |
-| Sign-in | each tool's own account or API key | Claude, ChatGPT or GitHub Copilot sign-in, or **Custom API** (any Anthropic- or OpenAI-compatible endpoint) |
-| Several things at once | several terminals | several conversations and workspaces, with progress in the **Tasks** panel |
-| Away from your computer | — | Remote Access from a phone browser or the Android app |
-| Recurring work | — | Digital Humans that run on a schedule and work together in teams |
+| Start a session | Run `claude` or `codex` in the repo | Open the repo as a workspace and choose an [agent engine](/en/features/agent-engines) if needed. |
+| Inspect the result | Switch between editor, browser and terminal | Open files, web pages and terminals alongside the chat. |
+| Review edits | Run `git diff` | In [Changes](/en/features/code-review), compare, stage and commit files or request a quick review or a team review. |
+| Run several tasks | Open more terminals | Use separate conversations or workspaces and track progress in **Tasks**. |
+| Repeat a task | Schedule a script | Schedule a Digital Human or a team. |
 
-![The + menu of the Halo message box: Files and folders, Reference a conversation, Chat with a digital human, and five capability switches: Web Control, Team Collaboration, AI Terminal, Text Recognition and Operate Halo](/images/features/capabilities/plus-panel.en.webp)
-
-The **+** button in the message box turns capabilities on per conversation. **Web Control** and **Team Collaboration** are on by default; turn on **AI Terminal**, **Text Recognition** or **Operate Halo** when you need them. The AI can't switch these on itself; it asks you. See [Capabilities](/en/features/capabilities) for what each one does.
+Try asking: “Open the local preview in the browser and check whether the submit button is visible on a narrow screen.” In a workspace chat, **+ › Capabilities** shows [what the AI can use](/en/features/capabilities) as needed. There's no switch to turn on first.
 
 ## Already using the Claude Code CLI {#already-using-claude-code}
 
-- **Bring your skills and MCP servers**: open **Settings › Advanced › Claude CLI Integration** and use **Migrate Skills from Claude CLI** and **Migrate MCP Servers from Claude CLI**.
-- **Keep your projects**: create a workspace from the project folder, and the AI works in that folder.
-- For the full steps, see [Coming from Claude Code](/en/guide/from-claude-code).
+- **Keep your working tree.** Create a workspace with **Custom Folder** and point it at the repo. Halo reads and edits those files directly.
+- **Bring over skills and MCP servers separately.** Open **Settings › Advanced › Claude Code compatibility**, scan and select what to import. If you only need your project's `CLAUDE.md`, the default engine already reads it.
+- See [Coming from Claude Code](/en/guide/from-claude-code) for project `.mcp.json` files, plugin skills and how to handle duplicate names.
 
 ## Use other model providers {#domestic-models}
 
-**Custom API** lists 26 built-in providers, including DeepSeek, Kimi, Zhipu GLM, Alibaba Cloud DashScope (Qwen) and MiniMax, and accepts any OpenAI- or Anthropic-compatible endpoint. See [Connect an AI model](/en/getting-started/setup-ai) for the steps, and [Models and accounts](/en/features/models) for several accounts and per-conversation models.
+Choose the model provider separately from the engine. For DeepSeek, Kimi, Zhipu GLM, Qwen or MiniMax, check the providers under **Settings › AI Model › Custom API** or enter an OpenAI- or Anthropic-compatible endpoint. See [Connect an AI model](/en/getting-started/setup-ai) for setup and [Models and accounts](/en/features/models) for switching accounts or models.
 
 ## FAQ {#faq}
 
 ### Is Halo Anthropic's official Claude Code desktop app?
 
-No. Halo is an independent open-source project (MIT license). It runs on Anthropic's official Claude Code engine by default; the app, workspaces, Digital Humans and Remote Access come from Halo.
+No. Halo is an independent open-source project under the MIT license, not a product of Anthropic or OpenAI. Halo is free. Model costs depend on your subscription or API provider.
 
 ### Do I need to install the Claude Code CLI first?
 
-No. The engine ships with Halo: install it, then sign in or add an API key. On Windows, the first launch sets up Git Bash (or uses Git if it is already installed), which the AI needs to run commands.
+Not for Halo SDK. To use the Claude Code engine or sign in through the Claude Code CLI, first connect or install Claude Code in **Advanced**. If Halo doesn't list your installation, choose **Use Claude Code on this computer** and select the executable or installation folder.
 
 ### Can I use Codex?
 
-Yes. In **Settings › Advanced › AI Agent Engine**, choose **Codex SDK** (experimental) and restart Halo. The engine applies to new conversations; existing ones keep theirs, and engines differ slightly in what they support. If the option says "Not included in this build", your build does not ship that engine.
+Yes. Expand **AI Agent Engine › Codex**, connect a local installation or install the recommended version. Check that Codex is selected and start a new conversation. Changing the default doesn't switch existing conversations or running tasks. Signing in with ChatGPT doesn't select Codex for you.
 
 ### Can I continue from my phone?
 
-Yes. Turn on **Settings › Remote Access**, then connect to your computer from a phone browser or the Android app. See [Remote Access](/en/features/remote-access).
+Yes. Leave Halo running and your computer awake. Enable **Settings › Remote Access**, then connect from a mobile browser or the Android app. See [Remote Access](/en/features/remote-access).
 
 ## Next steps {#next-steps}
 
 - [Install Halo](/en/getting-started/install): downloads and system requirements for macOS, Windows and Linux
-- [Coming from Claude Code](/en/guide/from-claude-code): how your skills, MCP servers and projects come along
-- [What is Halo](/en/guide/what-is-halo): workspaces, Digital Humans and teams at a glance
-- [Remote Access](/en/features/remote-access): use Halo from another device
+- [Coming from Claude Code](/en/guide/from-claude-code): reuse skills, MCP servers and project settings
+- [What is Halo?](/en/guide/what-is-halo): workspaces, Digital Humans and teams
+- [Remote Access](/en/features/remote-access): connect from another device

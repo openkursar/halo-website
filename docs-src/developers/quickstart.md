@@ -23,7 +23,9 @@ Halo 桌面版只有在开启远程访问后才提供 API：
 2. 复制 **本地地址**，例如 `http://localhost:3456`。要从另一台设备调用，就复制 **局域网地址**。
 3. 复制 **访问密码**。
 
-使用 Halo Server 时跳过这一步：地址默认是 `http://<HOST>:8080`，访问密码是环境变量 `HALO_REMOTE_PASSWORD` 的值。
+使用 Halo Server 时跳过这一步：地址默认是 `http://<HOST>:8080`。没有保存有效密码时，启动前必须设置 `HALO_REMOTE_PASSWORD`。
+
+以下示例按直连编写。使用中继时，请先[登录](/developers/api/#lockout)，用返回的 `session` 作为 `HALO_TOKEN`。
 
 ::: danger 访问密码就是管理员密码
 拿到访问密码的人可以完全控制这台 Halo。只在自己的终端和服务端使用它，不要发给别人，也不要写进代码仓库。

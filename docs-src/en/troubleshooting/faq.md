@@ -20,10 +20,10 @@ Halo looks up its own documentation to answer. You can ask it any of the questio
 
 ### Does Halo cost money? {#is-it-free}
 
-Halo doesn't charge for use, and you don't need a Halo account. What costs money is the AI model: with an API key, you pay the model provider for what you use; when you sign in with an account such as Claude, ChatGPT or GitHub Copilot, you use your subscription there. To choose, see [Connect an AI model](/en/getting-started/setup-ai).
+Halo doesn't charge for use, and you don't need a Halo account. What costs money is the AI model: with an API key, you pay the model provider for what you use; when you sign in with an account such as Claude or GitHub Copilot, you use your subscription there. To choose, see [Connect an AI model](/en/getting-started/setup-ai).
 
 <!-- public:start -->
-Halo is open-source software under the MIT license; the code is on [GitHub](https://github.com/openkursar/hello-halo). Among the sign-in options, the descriptions of **Tencent** and **Kiro** say they can be used for free; those two providers set the quota and terms.
+Halo is open-source software under the MIT license; the code is on [GitHub](https://github.com/openkursar/hello-halo). Sign-in options vary by edition. If you see **Tencent** or **Kiro**, check that provider’s terms for free allowances and eligibility.
 <!-- public:end -->
 
 ### Where can I see how many tokens I used and what it cost? {#token-usage}
@@ -38,7 +38,7 @@ Conversations, files, memory and Digital Humans are stored on your own computer;
 
 ### Where are API keys stored, and are they safe? {#are-keys-safe}
 
-The public build stores API keys, sign-in tokens and similar secrets in plain text in `~/.halo/config.json` on your computer; the interface shows them only as `***`. Don't send that file to anyone, and keep it out of cloud-synced folders. See [Keys and credentials](/en/advanced/security#credentials).
+The public build stores API keys, sign-in tokens and similar secrets in plain text in `~/.halo/config.json` on your computer. Masking a key on screen doesn’t protect the file. Don't send that file to anyone, and keep it out of cloud-synced folders. See [Keys and credentials](/en/advanced/security#credentials).
 
 ### Will the AI change or delete files without asking me? {#does-ai-ask-first}
 
@@ -48,7 +48,7 @@ It goes ahead without asking at every step. When you use Halo yourself, the AI r
 
 ### Which models can I use? {#which-models}
 
-Both kinds work: sign in with an account (Claude, ChatGPT, GitHub Copilot and others), or use **Custom API** with an API key for services compatible with the OpenAI or Anthropic API, such as DeepSeek, Kimi or Zhipu, including your company's own model gateway. Each conversation can use its own model. See [Models and accounts](/en/features/models) and [Get an API key](/en/getting-started/api-keys).
+Both kinds work: sign in with an account (such as Claude or GitHub Copilot), or use **Custom API** with an API key for services compatible with the OpenAI or Anthropic API, such as DeepSeek, Kimi or Zhipu, including your company's own model gateway. Each conversation can use its own model. See [Models and accounts](/en/features/models) and [Get an API key](/en/getting-started/api-keys).
 
 ### Does Halo work offline? {#offline}
 
@@ -86,11 +86,11 @@ You don't need to do anything: Halo checks for and downloads new versions in the
 
 ### My computer's system is old. Can I use Halo? {#older-systems}
 
-Halo 3.0 needs macOS 12 or later, 64-bit Windows 10 or later, or 64-bit Linux with glibc 2.34 or later. On older systems, keep using 2.x; see [Staying on 2.x on older systems](/en/advanced/updates#older-systems).
+Halo needs macOS 12 or later, 64-bit Windows 10 or later, or 64-bit Linux with glibc 2.34 or later. On older systems, keep using 2.x; see [Staying on 2.x on older systems](/en/advanced/updates#older-systems).
 
 ### I followed a tutorial but can't find the button {#ui-does-not-match}
 
-These docs are for Halo 3.0.4. Many menus and names from 2.x have changed: for example, "space" is now "workspace", and the **Tools** button in the composer was replaced by the **+** panel. Update to the latest version first; if you're still on 2.x, see [Staying on 2.x on older systems](/en/advanced/updates#older-systems).
+Check your version in **Settings › About**. Older guides call a workspace a “space” and refer to **Tools** instead of **＋**. In a regular conversation, Halo uses Web Control, Text Recognition and Operate Halo as needed. There’s no switch to turn on. See [Composer buttons](/en/getting-started/app-tour#composer) or [Staying on 2.x on older systems](/en/advanced/updates#older-systems).
 
 ### Does uninstalling Halo delete my data? {#uninstall}
 

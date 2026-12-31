@@ -14,7 +14,7 @@ related: [digital-humans/team-workbench, digital-humans/saved-teams, digital-hum
 
 Halo assembles a temporary team in the current workspace and gives each member a role. A team panel appears below the conversation showing what each member is doing; members' reports arrive in the conversation, and Halo hands you the result at the end.
 
-**Prerequisite**: **Team Collaboration** under **＋ › Capabilities** in the message box must be on. It's on by default in new conversations.
+Ask in a regular workspace conversation. You don't need to create Digital Humans first or turn on a team switch.
 :::
 
 One AI doing everything has limited attention. Splitting the work lets each member handle one stage, hand over to the next and check each other. Halo's teams work that way: several Digital Humans do the work, and you set the direction and make the decisions.
@@ -33,21 +33,19 @@ Simple tasks are faster in a plain conversation: each extra member uses more mod
 |---|---|---|
 | Where it comes from | You ask Halo for a team in a conversation | Created under **Digital Humans › Teams**, or a temporary collaboration you kept |
 | Who coordinates | The conversation itself | The team's own lead |
-| Members | New members Halo creates for this job, up to 5 | Your Digital Humans, and colleagues' Digital Humans from their computers |
+| Members | Temporary members Halo creates as needed for this job | Your Digital Humans, and colleagues' Digital Humans from their computers |
 | Where you follow it | The team panel below the conversation, or the team view in the canvas | The team workbench under **Digital Humans › Teams** |
 | Scheduled runs | No | Yes |
 
 ## Start a temporary collaboration in one sentence {#start}
 
-1. In a conversation, click **＋** in the message box and check that **Team Collaboration** under **Capabilities** is on.
-2. Say what you want. You can describe how to split the work, or leave it to Halo.
-3. Once the team is formed, a panel below the conversation reads "Team: name · N/M working", with one row per member showing their status and what they're doing.
-4. Members' reports appear in the conversation as collapsed messages labelled with the member's and the team's names. Expanded, they say "Sent by a team member, not by you".
-5. To see the team's full conversation, click **Open team view** on the panel. It opens in the canvas on the right.
+1. Describe the result you want. Suggest how to split the work or leave it to Halo.
+2. Click **Team progress** above the message box or **Open team view** on a member's report. The canvas shows the members, assignments and **Collaboration record**.
+3. Select a member to view its conversation for this task. You can't message temporary members directly. Choose **Back to main chat** to change the instructions, for example “Include offline support in the comparison.”
 
-You can keep talking to Halo about other things while the team works. When everything is done, the panel says "finished".
+You can keep talking to Halo about other things while the team works.
 
-![The team panel below a conversation: the team name and "0/2 working", one row for each of the two members with its current task, and "Open team view" on the right](/images/digital-humans/collaboration/team-panel.en.webp)
+![Temporary team above the message box with two avatars and Team progress 1/3](/images/digital-humans/collaboration/team-panel.en.webp)
 
 ### When a member needs your decision {#decisions}
 
@@ -60,12 +58,12 @@ If you like how it worked, keep the temporary collaboration as a standing team:
 - click **Keep this team** at the top of the team view, or
 - tell Halo: "Keep this team for later."
 
-![The team view of a temporary collaboration: the Temporary collaboration tag and the Keep this team button at the top right, team messages in the middle and three members on the right](/images/digital-humans/collaboration/team-view.en.webp)
+![Team progress in the canvas, showing the temporary team, Keep this team and task progress](/images/digital-humans/collaboration/team-view.en.webp)
 
-The team then appears under **Digital Humans › Teams**. Once this collaboration has finished, it can take tasks of its own and run on a schedule. See [Saved teams and schedules](/en/digital-humans/saved-teams).
+Click **Open saved team** or go to **Digital Humans › Teams**. Halo saves the team setup and roles. The original task and messages stay in the original conversation. Go back there to revise the comparison report. To produce another report with the same division of work, click **Start task** in the saved team. See [Saved teams and schedules](/en/digital-humans/saved-teams).
 
-::: warning One temporary collaboration per conversation at a time
-If you form a new team in the same conversation, the previous temporary collaboration (finished but not kept) is dissolved, and the members Halo created for it are deleted. To keep it, keep it first.
+::: tip Keep the team before deleting its conversation
+The temporary team belongs to its conversation. Before deleting the conversation, keep any team you want to reuse and save the results you need separately.
 :::
 
 ## Hand work to a saved team {#delegate}

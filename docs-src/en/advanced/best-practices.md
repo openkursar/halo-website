@@ -8,7 +8,7 @@ related: [features/spaces, features/memory, features/models, features/parallel-w
 
 # Tips and best practices
 
-Each tip says what to do and why; the details live on the linked pages. These tips apply to Halo 3.0.4.
+Each tip says what to do and why; the details live on the linked pages.
 
 | I want to… | Read this tip |
 |---|---|
@@ -107,7 +107,7 @@ Give work that repeats every day or week to a [Digital Human](/en/digital-humans
 When you use Halo yourself, the AI runs commands and changes or deletes files **without asking each time**. The **Permissions** card in **Settings › System** shows **Full Permission Mode**, and **Trust Mode** is always on and cannot be turned off. So:
 
 - **Back up, or commit with Git, before big edits.** If something breaks, you can go back. For code projects, review and commit changes in [Changes](/en/features/code-review).
-- **Keep Operate Halo off when you don't need it.** **Operate Halo** is off by default. When it's on, the AI can change every workspace, Digital Human and team in this Halo, and deletes have no confirmation dialog. New conversations keep the switches you last set, so turn it off again in **＋ › Capabilities** when you're done. See [Let the AI operate Halo](/en/features/operate-halo).
+- **Get a list before making changes.** The AI can [operate Halo](/en/features/operate-halo) beyond the current workspace in a regular conversation. Try “List Digital Humans that haven't run recently, without changing anything.” Check the names before asking it to pause a specific one.
 - **Use a strong Remote Access password.** Anyone with the access password has full control of this Halo. A custom password must be 8–64 characters with upper- and lowercase letters and a digit. Turn Remote Access off when you don't use it.
 
 More: [Security, privacy and data flow](/en/advanced/security).

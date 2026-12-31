@@ -1,6 +1,6 @@
 ---
 title: "AI Browser Automation: browse, fill forms, scrape"
-description: Turn on Web Control and Halo's AI Browser opens pages, clicks, fills forms, downloads files and collects page data, reusing sites you've signed in to.
+description: Ask Halo to browse, fill forms and export data using your signed-in sessions. Watch the page on your computer or phone and step in for verification.
 type: how-to
 audience: [office]
 related: [features/capabilities, digital-humans/capabilities, developers/digital-humans/production]
@@ -13,22 +13,14 @@ related: [features/capabilities, digital-humans/capabilities, developers/digital
 
 Halo opens your dashboard in its built-in browser, finds the export, downloads the file into the current workspace's `downloads` folder and tells you the file name.
 
-**Prerequisite**: **Web Control** is on under **＋ › Capabilities** in the composer (it's on by default for new conversations). If the dashboard needs a sign-in, sign in once yourself in Halo's browser first; see [Sites that need sign-in](#sign-in-sites).
+If the dashboard requires a sign-in, [sign in once in Halo's browser](#sign-in-sites).
 :::
 
-## Turn on Web Control {#turn-on}
+## Ask Halo to use the browser {#turn-on}
 
-In a conversation, the AI Browser switch is called **Web Control**. It's on by default for new conversations.
+In a workspace conversation, give Halo the address, the task and a stopping point. For example: “Filter the orders page to paid orders from last month. Tell me the count and total, then wait for my approval before exporting.” Under **+ › Capabilities**, **Web Control** is available automatically. There is no switch to turn on.
 
-1. In the conversation composer, click **＋** (tooltip "Add files, context and capabilities").
-2. In the **Capabilities** group, find **Web Control**, described as "AI works in your browser, with your signed-in sessions".
-3. Turn it on. It takes effect from your next message; the current reply isn't affected.
-
-- A new conversation inherits the switches you last changed. An older conversation keeps its own set when you reopen it.
-- When Web Control is off, the AI asks you for it: Halo opens the **＋** panel with the switch highlighted, and you decide. The AI can't turn it on by itself.
-- These switches don't appear in a chat with a Digital Human. A Digital Human uses its own switch: **Capabilities and settings › Model & Capabilities › AI Browser** ("Enable browser tools for web automation"), on by default. See [Digital Human capabilities and settings](/en/digital-humans/capabilities).
-
-For the other capability switches (AI Terminal, Operate Halo and more), see [Capabilities](/en/features/capabilities).
+A Digital Human has its own switch under **Capabilities and settings › Model & Capabilities › AI Browser**. See [Digital Human capabilities and settings](/en/digital-humans/capabilities).
 
 ## Open the browser yourself {#open-browser}
 
@@ -51,20 +43,23 @@ The other toolbar controls:
 
 - Pop-up windows from a page open in the same tab.
 - Up to 6 browser pages are kept in memory at once. Older ones are released and reload at their address when you switch back. Pages the AI is using are exempt.
-- The Remote Access web client and the Android app have no built-in browser, and **Open browser** isn't shown. The canvas shows "Browser features are only available in the desktop client"; click **Open in new window** to view the address in your own browser. When you message Halo from a remote client, the AI can still work in web pages on the host computer; you just can't watch.
+- The web and Android clients don't have **Open browser**. To use a page on the host computer from your phone, ask Halo to open the site, then [view the live page](#remote-view). **Open in new window** opens the address on your device without sharing the host's sign-in.
 
 ## Watch the AI and take over {#watch-and-take-over}
 
 When the AI works in a web page, a card appears in the conversation: "AI is operating the browser" while it runs, then "AI browser actions". The card lists each step (navigate, click, fill, analyze page, download and so on) and shows the last 3 when collapsed.
 
-1. Click **View live feed** on the card. The page the AI is using opens in the canvas in a tab named "🤖 AI Browser".
-2. A bar at the top of the page reads "AI is operating this browser", with **Live** or **Idle** next to it.
-3. To do something yourself, click and type in the same page. To avoid fighting the AI over it, first press <kbd>Esc</kbd> in the composer (or click **Stop generation (Esc)**) to stop the reply, then tell the AI to carry on when you're done.
+1. Click **Open browser view** on the card, or **Expand canvas** and choose the page tab marked with a dot. It's the same page Halo is using, down to the fields it has filled in. Each conversation remembers its selected page independently. Two conversations acting on the same page can still interfere with each other.
+2. Above the page you'll see **AI is operating** or **AI is idle**. Ask Halo to wait at the step you want to handle, or click **Stop generation (Esc)**. Work directly on the page, then send “Verification done, please continue.” Clicking the page doesn't pause the AI.
+3. To put the page away, **Collapse canvas**. Closing an AI-opened tab on the computer and confirming **Close page** ends the page and loses unsaved form data. If another conversation is using the page, Halo leaves it open.
 
-- The canvas doesn't pop the AI's page open by itself; you click **View live feed**. Closing that tab only stops you watching; the AI keeps the page.
-- A strip above the composer lists the pages and terminals the AI opened itself in the current workspace. Its popover is **Active sessions**: **Open** shows a page, and **Stop** closes it after you confirm "Stop this session?". Tabs you opened yourself are never listed there.
-- Anything you add while the AI is working reaches it right after its current step.
-- In a direct chat with a Digital Human, or when you click **Run now** on the desktop, you can watch the Digital Human's page the same way. When it runs through IM, a team or a schedule, its pages open in the background and can't be watched.
+### Take over from a phone or the web {#remote-view}
+
+1. In a [remote conversation](/en/features/remote-access), ask Halo to open the site and wait at verification. Choose **Open browser view › View this page**. While you watch, Halo sends low-resolution images of that page, not the whole desktop.
+2. Tap, scroll or drag a slider on the page. To type on a phone, tap the website's field first, then the keyboard button **Type on the page**. For a blurry QR code, choose **Show a full-resolution still**. To find a section on a long page, choose **Show the whole page** and, when prompted, tap a spot to jump there. A still doesn't update as the page changes.
+3. Return to the conversation and tell Halo to continue. You don't need to keep watching. To close an AI-opened page, use the computer running Halo, not the remote viewer.
+
+**On Halo Server**, if you see “The page is asking you to type something”, check the site under **Will be sent to** and the field labels. If they match, enter the code or other requested value in that dialog and choose **Send to page**, not in the chat. The website receives the value. Pick **Not now** if the address is wrong or you didn't start this action.
 
 ## Sites that need sign-in {#sign-in-sites}
 
@@ -91,7 +86,7 @@ The **Browser** button appears when the Digital Human has sign-in sites or the A
 
 ### Clear browser data {#clear-browser-data}
 
-<Badge type="tip" text="New in 3.0.4" /> <Badge type="info" text="Desktop only" />
+<Badge type="info" text="Desktop only" />
 
 To sign out of every site, or to sign in again with another account:
 
@@ -114,7 +109,7 @@ Downloads you start yourself in the browser still show the normal Save dialog.
 
 ## What the AI can do {#what-the-ai-can-do}
 
-With Web Control on (the AI Browser capability for a Digital Human), the AI can:
+With Web Control, Halo can:
 
 | Action | Details |
 |---|---|
@@ -175,14 +170,14 @@ A custom User-Agent also applies in H5 mode. Some sites tie a sign-in to the bro
 When a Digital Human repeats the same web steps every day, you can turn them into a script so it runs faster and more reliably. See [Production-grade Digital Humans › Browser scripts](/en/developers/digital-humans/production#browser-scripts).
 
 ::: done
-An "AI browser actions" card appears in the conversation, and **View live feed** shows the page the AI is using. The AI Browser is working.
+An "AI browser actions" card appears in the conversation, and **Open browser view** shows the page the AI is using. The AI Browser is working.
 :::
 
 ## Troubleshooting {#troubleshooting}
 
 ### The AI says it can't work in web pages
 
-Web Control is off. Follow the AI's prompt to turn on **Web Control** under **＋ › Capabilities**, then send another message. The switch takes effect from the next message.
+In a workspace conversation, look for **Web Control** under **+ › Capabilities**. There's no manual switch. For a Digital Human, check its own **AI Browser** permission. If the page opened but requires verification, complete it yourself.
 
 ### The AI stops at a sign-in page
 
@@ -198,7 +193,7 @@ By default the built-in browser uses the system proxy. To make it use the proxy 
 
 ### I can't see the browser in the web client or on my phone
 
-The built-in browser exists only in the desktop app. The AI still works on the computer running Halo; go back to that computer to watch.
+If you see “This tab has no live page to watch”, return to the conversation and open the [browser view](#remote-view) for the page Halo is using. Choose **Try again** after a slow connection. If the page closed, ask Halo to reopen it. If your connection doesn't offer live viewing, use the computer running Halo.
 
 ### I can't find a file the AI downloaded
 
@@ -210,6 +205,6 @@ The AI Browser can still make mistakes on complex pages. If you run into a probl
 
 ## Next steps {#next-steps}
 
-- [Capabilities](/en/features/capabilities): the other capability switches besides Web Control, such as AI Terminal and Operate Halo
+- [Capabilities](/en/features/capabilities): other capabilities Halo uses automatically, such as AI Terminal and Operate Halo
 - [Digital Human capabilities and settings](/en/digital-humans/capabilities): turn the AI Browser on or off for a Digital Human and set its required sign-ins
 - [Production-grade Digital Humans](/en/developers/digital-humans/production#browser-scripts): turn repeated web steps into scripts

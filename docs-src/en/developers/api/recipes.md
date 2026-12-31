@@ -148,7 +148,7 @@ Sometimes one Digital Human needs another's answer: a "weekly report" Digital Hu
 
 **In the same workspace**, turn on **Conversation Collaboration** for the asking Digital Human (**Digital Humans** › select it › **Capabilities and settings** › **Model & Capabilities**). It can then read and message the other conversations of its workspace, Digital Humans included, and wait up to 5 minutes for a reply. No API call is needed: in its instructions, say whom to ask and when.
 
-**Across workspaces, or when you want it to use the API**, turn on **Operate Halo** for the asking Digital Human in the same place, or declare `permissions: ["halo-api-ref"]` in its spec. Each of its sessions then gets `HALO_API_URL`, `HALO_API_TOKEN` and `HALO_SPACE_ID`, and the reference of the operations it may call. Add instructions like these to its system prompt:
+**Across workspaces, or for an API-based workflow**, the owner's Digital Human can operate Halo by default. You don't need to add `halo-api-ref` to `permissions`. Use the session's `HALO_API_URL`, `HALO_API_TOKEN` and `HALO_SPACE_ID` rather than putting credentials in the prompt. For example:
 
 ```text
 To get this week's sales figures, ask the "Sales data" Digital Human:
@@ -163,7 +163,7 @@ Ask one question at a time.
 ```
 
 - `HALO_API_TOKEN` is a token Halo issues per workspace, accepted only on this computer and only for the operations the assistant may use. It is not the access password.
-- Both permissions are off by default, because they let a Digital Human act well beyond its own task. Turn them on only for Digital Humans you trust.
+- Conversation Collaboration is off by default. Enable it only for Digital Humans you trust. Outside senders and temporary team members do not inherit the owner's API access.
 
 ::: danger Never put the access password in a Digital Human
 Do not store the access password in a Digital Human's configuration, instructions or files. Anyone who can read them gets full control of this Halo, and the password travels with every export of the Digital Human.
@@ -207,7 +207,7 @@ A Digital Human can run whenever another system posts an event, such as a new or
 
 | Response | Meaning |
 |---|---|
-| `200` `{"ok":true,"received":true}` | Accepted. The run starts in the background |
+| `200` `{"ok":true,"received":true}` | Received. This does not prove a trigger matched or a run finished. Check the Digital Human's Work activity for the outcome |
 | `401` `Invalid webhook signature` | Missing or wrong signature |
 | `413` | Body over 256 KB |
 | `415` | Not `application/json` |

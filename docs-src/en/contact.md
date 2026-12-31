@@ -27,7 +27,9 @@ Add WeChat ID **go2halo** with the note `Halo` to be invited to the user group. 
 
 ## Report a problem {#issues}
 
-Open an issue or suggestion on [GitHub Issues](https://github.com/openkursar/hello-halo/issues). Say what you did, what you expected and what actually happened, and attach screenshots if they help. Including the exact error, your Halo version and a diagnostics report saves a round of questions; see [Still stuck](/en/troubleshooting/#get-help).
+Use [GitHub Issues](https://github.com/openkursar/hello-halo/issues) for bugs and suggestions. Include steps to reproduce the problem, expected and actual results, and your Halo and OS versions. If it only happens in one conversation, include the model and engine names. See [What to include](/en/troubleshooting/#get-help).
+
+**Issues are public.** Remove keys, personal details and internal addresses from screenshots, error text and diagnostic reports. Don’t upload configuration files or full logs. [Report security vulnerabilities privately](https://github.com/openkursar/hello-halo/security/advisories/new).
 
 ## Email {#email}
 

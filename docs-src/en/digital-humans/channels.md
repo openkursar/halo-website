@@ -56,7 +56,7 @@ You connect bots yourself under **Settings › Message Channels**, and scanning 
 
 ## See bot conversations in Halo {#im-sessions}
 
-Open the Digital Human and switch to the **IM sessions** tab (it appears once a bot is bound). Contacts are on the left and the conversation on the right, view-only:
+Open the Digital Human, switch to **IM / Remote** and choose a bot contact. **Remote calls** are listed separately and aren't chats you can send results to. Bot conversations are read-only:
 
 - While it's replying, you can click **Stop generation**; when it's idle, you can click **Clear session**.
 - Click **Continue in client** to copy the conversation into a new chat with the Digital Human and carry on there.
@@ -64,9 +64,9 @@ Open the Digital Human and switch to the **IM sessions** tab (it appears once a 
 ## Let the Digital Human message people {#push}
 
 - People and groups who have messaged the bot become contacts automatically. The Digital Human's **IM Push** capability is on by default, so it decides for itself when to message a contact.
-- Under **Reachable Contacts** in **Capabilities and settings › Messages & Notifications**, you can **Rename** a contact (call it "Marketing group", and "post it to the marketing group" will find it), **Remove** it, or turn on **Auto-sync run result** to send the final reply to that contact after each successful run (off by default).
+- Under **Reachable Contacts** in **Capabilities and settings › Messages & Notifications**, you can **Rename** a contact (call it "Marketing group", and "post it to the marketing group" will find it), **Remove** it, or turn on **Send scheduled task results here** to send the final reply to that contact after each successful run (off by default).
 - **Add from existing chats** lets this Digital Human post into chats that another Digital Human's bot knows; replies there still go to the other Digital Human.
-- When the Digital Human needs a decision, it messages its owner privately, and the owner just replies in that direct chat. Without Permission Control (WeChat bots, for example), turn on **Auto-sync run result** for your own direct chat first, or the questions won't be sent; see [Who can answer the Digital Human's questions](/en/digital-humans/permissions#questions).
+- When the Digital Human needs a decision, it messages its owner privately, and the owner just replies in that direct chat. Without Permission Control (WeChat bots, for example), turn on **Send scheduled task results here** for your own direct chat first, or the questions won't be sent; see [Who can answer the Digital Human's questions](/en/digital-humans/permissions#questions).
 
 One-way notifications are also sent when the Digital Human decides to. See [Notifications and proactive push](/en/digital-humans/notifications).
 

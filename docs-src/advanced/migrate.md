@@ -8,7 +8,7 @@ related: [advanced/config-paths, advanced/security, digital-humans/manage]
 
 # 换电脑迁移
 
-Halo 没有“整机导出”按钮，但它的数据都在两个目录里。按下面的步骤拷过去，新电脑上的 Halo 就和原来一样：工作区、对话、数字人、团队、知识库、技能、MCP 和各项设置都在。
+要带走工作区、对话、数字人、团队、知识库和设置，先完整退出 Halo，再复制两个主要数据目录。个人技能、自定义工作区和另装的引擎需要单独核对。
 
 拷贝目录发生在 Halo 之外，这一步 Halo 帮不上，需要你自己操作。
 
@@ -17,11 +17,12 @@ Halo 没有“整机导出”按钮，但它的数据都在两个目录里。按
 | 目录 | 里面有什么 | macOS | Windows | Linux |
 |---|---|---|---|---|
 | **Halo 数据目录** | 设置和凭据（`config.json`）、工作区与对话、数字人、团队、知识库 | `~/.halo` | `%USERPROFILE%\.halo` | `~/.halo` |
-| **应用数据目录** | AI 浏览器的数据、AI 引擎的对话记录、全局技能、Windows 上的 Git Bash | `~/Library/Application Support/halo` | `%APPDATA%\halo` | `~/.config/halo` |
+| **应用数据目录** | AI 浏览器的数据、部分引擎的会话记录、Windows 上的 Git Bash | `~/Library/Application Support/halo` | `%APPDATA%\halo` | `~/.config/halo` |
 
-- **两个目录都要拷。** 只拷 Halo 数据目录的话，旧对话的记录还在，但接着聊时，AI 会从新的上下文开始。
+- **个人技能单独备份。** 全局技能在 `~/.agents/skills/`（Windows：`%USERPROFILE%\.agents\skills\`），工作区技能在项目的 `.agents/skills/`。也检查旧的 `.claude/skills/`。新电脑有同名技能时，先比对再合并。
+- **核对引擎。** 在新电脑的 **设置 › 高级 › AI Agent 引擎** 检查原先使用的引擎。需要 Claude Code 时重新接入或安装；选择继续使用 Halo SDK 可以保留对话历史，但不会迁移引擎内部的执行状态。
 - **项目文件夹也要拷。** 如果某些工作区指向你自己的项目文件夹（不在 `.halo` 里），把这些文件夹一起带走，放法见 [路径要保持一致](#same-paths)。
-- **用了 Claude CLI 默认配置目录的话**：在 **设置 › 高级 › Claude CLI 集成 › 配置目录** 里选了 Claude CLI 默认（`~/.claude`）时，AI 引擎的对话记录和全局技能在 `~/.claude` 里，这个目录也要拷。
+- **用了 Claude CLI 默认配置目录的话**：在 **设置 › 高级 › Claude Code 兼容性 › 配置目录** 里选了 Claude CLI 默认（`~/.claude`）时，Claude Code 的记录和设置在 `~/.claude` 里。按需迁移这些文件，不要覆盖新电脑已有的 CLI 数据。
 - **改过数据目录位置的话**：如果你用环境变量 `HALO_DATA_DIR` 把 Halo 数据目录放在了别处，拷那个目录，并在新电脑上设置同样的变量。
 - 公司定制版的 Halo 数据目录名可能不是 `.halo`，以你电脑上实际存在的目录为准。各目录的完整说明见 [数据与配置位置](/advanced/config-paths)。
 
@@ -103,7 +104,7 @@ Halo 记录的是每个工作区的完整路径，包括 Halo 数据目录里的
 数字人包里有数字人的定义和它自带的技能，不包含对话记录、记忆、知识库内容和 IM 机器人的绑定。导入后需要在新电脑上重新连接机器人、勾选要用的知识库。
 
 ::: tip 同一台电脑上换工作区不用导出
-只是想让数字人换到本机的另一个工作区里工作，打开它，点 **更多 › 移动到其他工作区**，在 **更改默认工作区** 里选新工作区即可，见 [运行记录与管理](/digital-humans/manage)。打开 [操作 Halo](/features/operate-halo) 后，也可以直接对 Halo 说「把新闻助手移动到另一个工作区」。
+只是想让数字人换到本机的另一个工作区里工作，打开它，点 **更多 › 移动到其他工作区**，在 **更改默认工作区** 里选新工作区即可，见 [运行记录与管理](/digital-humans/manage)。也可以在普通对话中让 AI [操作 Halo](/features/operate-halo)，例如「把新闻助手移动到另一个工作区」。
 :::
 
 ## 遇到问题 {#troubleshooting}

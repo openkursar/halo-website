@@ -33,7 +33,7 @@ The usual cause is a name that is not exactly the same: an extra space, differen
 
 ### Why does my downloaded avatar not move {#motion}
 
-The preview looks sideways and blinks like the avatar in Halo, but the downloaded image is still. If your system has "reduce motion" turned on, the preview stays still too.
+The preview on this page looks around and blinks. The downloaded image and avatars in Halo's Digital Humans list are still. If your system has "reduce motion" turned on, the preview stays still too.
 
 ### Can different names give the same avatar {#same-face}
 

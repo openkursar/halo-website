@@ -26,7 +26,7 @@ audience: [developer]
 
 把基础地址做成配置项，不要写死：
 
-- 直连：`http://<HOST>:8080`
+- 直连：`http://127.0.0.1:8080`
 - 经反向代理的路径前缀：`https://<HOST>/<PATH_PREFIX>`
 
 所有 HTTP 接口和 WebSocket 都在基础地址之下，例如发消息是 `<BASE_URL>/api/apps/<APP_ID>/chat/send`，WebSocket 是把 `<BASE_URL>` 的 `http` 换成 `ws` 后再加 `/ws`。
@@ -84,7 +84,9 @@ Authorization: Bearer <YOUR_ACCESS_PASSWORD>
 
 ## 2. 为每个最终用户分配聊天线程 {#threads}
 
-同一个数字人服务你的所有最终用户。每个用户用自己的聊天线程，线程之间的上下文互不干扰。线程由 `conversationId` 指定，接受以下形式：
+同一个数字人可以为每位用户保留单独的聊天记录。**线程不是权限边界**：数字人仍可能使用同一份记忆、工作区文件和工具。由你的后端验证身份，按已登录用户查找线程，不接受客户端任意指定的 `conversationId`。需要隔离客户数据时，不要共用同一个数字人和工作区。
+
+普通业务会话使用以下 `conversationId`：
 
 | `conversationId` | 用途 |
 |---|---|
@@ -94,7 +96,7 @@ Authorization: Bearer <YOUR_ACCESS_PASSWORD>
 
 推荐用第二种：例如用户 12345 的线程是 `app-chat:<APP_ID>:http:direct:user-12345`。同一个用户回来时继续用这个键，上下文就会延续；新用户用新的键。
 
-::: warning 其他形式会被拒绝
+::: warning 不要自行拼接团队或 IM 会话键
 直接传 `user-12345` 这类自定义字符串，会返回 `400`，错误信息里列出允许的格式。已绑定到即时通讯聊天的线程也不能通过 API 发消息：API 不会替真人在真实的聊天里说话。
 :::
 

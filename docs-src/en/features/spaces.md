@@ -13,11 +13,11 @@ related: [features/files-and-canvas, features/memory, digital-humans/overview]
 
 Halo creates the workspace, points its working directory at that folder, and tells you when it's ready. You can ask the same way to rename a workspace, change its folder, turn off its workspace memory or delete it.
 
-**Prerequisite**: turn on **Operate Halo** in the message box under **＋ › Capabilities** (off by default). The AI can ask you to turn it on, but can't turn it on itself.
+In a workspace conversation, the AI uses [Operate Halo](/en/features/operate-halo) as needed. No setup is required.
 :::
 
 ::: warning
-With **Operate Halo** on, Halo tells the AI to confirm with you in words before it deletes a workspace, but no confirmation dialog appears and the deletion happens at once. See [Delete a workspace](#delete) for what deleting removes.
+When you ask the AI to delete a workspace, it should confirm with you in chat first, but no confirmation dialog appears and the deletion happens at once. See [Delete a workspace](#delete) for what deleting removes.
 :::
 
 ## Halo Workspace and your own workspaces {#halo-workspace}
@@ -89,7 +89,7 @@ A Digital Human can change workspace: choose **Move to another workspace** from 
 
 With **Default Location**, the path shown in the dialog is only a preview. The real folder is named with a random ID, not the workspace name. To find it, use **Show in Folder** on the workspace's card.
 
-With **Custom Folder**, Halo sets that folder as the working directory. Conversations, settings and memory stay in Halo's own data folder, not in this folder. The exception is [skills](/en/features/skills) installed to this workspace: they live in the folder's `.claude/skills/`.
+With **Custom Folder**, Halo sets that folder as the working directory. Conversations, settings and memory stay in Halo's own data folder, not in this folder. The exception is [skills](/en/features/skills) installed to this workspace: new installations go into `.agents/skills/` in the working directory.
 
 ### Drop a folder to create a workspace {#drop-folder}
 
@@ -157,7 +157,7 @@ The change is refused when:
 
 Deleting also:
 
-- Closes the workspace's canvas tabs without asking you to save.
+- Closes the workspace's canvas tabs without asking you to save and ends its terminal processes.
 - Switches Halo to another workspace if you deleted the current one.
 
 If a reply or task is still running in the workspace, deletion is refused with "This workspace is still running a reply or task. Stop it or wait for it to finish, then delete again."
@@ -206,7 +206,7 @@ You dropped a file. Drop the folder that contains it.
 
 ### I asked the AI to create a workspace and it asks me to turn on Operate Halo
 
-The AI needs **Operate Halo** to create, change or delete workspaces, and it can't turn that on itself. Turn on **Operate Halo** under **＋ › Capabilities** in the message box, then ask again.
+In a workspace conversation, **+ › Capabilities › Operate Halo** is automatic. There's no switch. If you're chatting with a Digital Human, switch to an ordinary conversation or [create it yourself](#create).
 
 ## Next steps {#next-steps}
 

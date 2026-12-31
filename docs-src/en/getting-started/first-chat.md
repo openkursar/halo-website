@@ -10,14 +10,14 @@ related: [getting-started/app-tour, features/office-documents, features/image-in
 # Your first task
 
 ::: say
-> Make me a 5-slide PowerPoint presenting next quarter's team plan, in a clean style.
+> Turn these meeting notes into a one-page Word checklist. Save it as Open House.docx in this workspace. Sort by deadline, include the owner and task, and mark missing details as TBD. Notes: Alex to confirm the venue by Friday. Sam to send invites by Wednesday. We also need someone to run check-in.
 
-Halo uses its built-in document skills to make a `.pptx` file; for bigger tasks, it first lists the steps it will take. The finished file shows up in the **Files** panel on the right. Nothing needs to be installed first.
+You don’t need sample files or a copy of Word. Open the result in Halo to see who needs to act first and which job still needs an owner.
 :::
 
 ## Before you start {#before-you-start}
 
-- Your AI model is connected and you see "What do you want to do today?". If not, start with [Connect an AI model](/en/getting-started/setup-ai).
+Look beside the send button. If it says **Configure AI Source** instead of a model name, click it to [connect an AI model](/en/getting-started/setup-ai). You can reach the home screen even if you skipped setup.
 
 ## 1. Where you start {#start}
 
@@ -29,7 +29,7 @@ Below the box are five buttons: **Continue recent task**, **Generate code**, **C
 
 ## 2. Give Halo your first task {#ask}
 
-Type the result you want and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd> + <kbd>Enter</kbd> adds a new line). Say it the way you'd brief a colleague; no special format is needed. Try one of these:
+Paste the request above, including the meeting notes, and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd> + <kbd>Enter</kbd> adds a new line). You can specify the file name, format and what to check in plain language. Prefer a different task? Try one of these:
 
 | What you want | You could say |
 |---|---|
@@ -38,7 +38,7 @@ Type the result you want and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd> + 
 | Make a presentation | Make me a 5-slide PowerPoint presenting next quarter's team plan, in a clean style |
 | Tidy up a spreadsheet | Summarize this spreadsheet by department and save the result as a new Excel file |
 
-For the spreadsheet, click **＋** to the left of the message box, choose **Files and folders**, attach the file, then send. Halo reads files where they are on your computer; nothing is uploaded.
+For the spreadsheet, click **＋** to the left of the message box, choose **Files and folders**, attach the file, then send. In the desktop app, Halo reads the file in place. Content it reads can be sent to your model provider, so use a non-sensitive example.
 
 As it works, Halo shows its thinking and the tools it uses. For bigger jobs it also lists a task plan and checks items off one by one.
 
@@ -46,7 +46,9 @@ As it works, Halo shows its thinking and the tools it uses. For bigger jobs it a
 
 Files Halo makes are in the **Files** panel on the right. If the panel is closed, click the folder icon at the top right of the window ("Open workspace resources").
 
-Files Halo writes directly are marked "NEW" and files it changes "MOD", and the panel opens by itself when that happens. PowerPoint, Word and Excel files are made by programs Halo runs, so they often carry no mark; look for them by name.
+Click **Open House.docx**. Wednesday’s invitations should come before Friday’s venue booking, and the owner and deadline for check-in should both say “TBD”. If Halo only gave you a checklist in chat, reply: “Save the checklist as Open House.docx in this workspace and tell me where you saved it.”
+
+“NEW” and “MOD” mark new and modified files. Office files created by a program may have neither label, so look for the file by name.
 
 - **Click** a file to preview it in the canvas on the right. Word, Excel, PDF, images and web pages preview there; PowerPoint can't be previewed yet, so the canvas says "Presentation preview is not supported yet" and you click **Open in external application**.
 - **Double-click** a file to open it with an app on your computer, such as PowerPoint, Keynote or LibreOffice.
@@ -77,7 +79,7 @@ Halo reads these official docs to answer questions about itself. For example, as
 It walks you through the steps from the docs, and does the parts it can for you.
 
 ::: done
-When a file Halo made shows up in the Files panel and opens with an app on your computer, you've finished your first task.
+Try one last change: “Sam will handle check-in and prepare the sign-in sheet by Thursday. Update the same file and sort it again.” Reopen the checklist and check that the three rows now run Wednesday, Thursday, Friday.
 :::
 
 ## Troubleshooting {#troubleshooting}

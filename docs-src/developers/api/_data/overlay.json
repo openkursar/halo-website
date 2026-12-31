@@ -61,7 +61,7 @@
       "notes": [
         "Starts Halo working in the conversation and returns as soon as the turn is accepted: `success: true` means accepted, not answered. The reply is written afterwards.",
         "Follow the reply over the WebSocket after subscribing to the conversation, or poll GET /api/agent/generating/:conversationId with a growing interval (2 s, then double) and read the conversation when it is done.",
-        "Optional body fields: `resumeSessionId`, `thinkingEnabled` (boolean), `reasoningEffort` (`off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`; overrides `thinkingEnabled`, but a level the user chose for this conversation wins), `knowledgeBaseId`, `images` (base64 attachments; the whole JSON body must stay under 100 KB).",
+        "Optional body fields: `resumeSessionId`, `thinkingEnabled` (boolean), `reasoningEffort` (`off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`; overrides `thinkingEnabled`, but a level the user chose for this conversation wins), `knowledgeBaseId`, `images` (base64 attachments; reduce the number or size of images if the request returns `413`).",
         "Start work in a conversation you created with POST /api/spaces/:spaceId/conversations, so your turn never interrupts one the user is having.",
         "A turn can stop to ask the user a question. The user answers it in the Halo app, and the turn waits until then."
       ]
@@ -77,20 +77,20 @@
       ]
     },
     "get-api-agent-engine-capabilities": {
-      "source": "85ff7dea3902",
+      "source": "fdef6bd7eaed",
       "notes": [
         "Describes the agent engine in use: which streaming and tool features it provides natively and which Halo emulates. Always answers; falls back to the active engine's defaults."
       ]
     },
     "post-api-agent-toolsets-list": {
-      "source": "cfb6e70e81f2",
+      "source": "aef08b85e975",
       "body": "{\"spaceId\":\"<spaceId>\",\"conversationId\":\"<conversationId>\"}",
       "bodyExample": {
         "spaceId": "<spaceId>",
         "conversationId": "<conversationId>"
       },
       "notes": [
-        "Read-only: lists the on-demand capabilities (toolsets in the API) a conversation can use and whether each is open. The user opens and closes them in the composer under **＋ › Capabilities**."
+        "Read-only. Core capabilities are already available and have no loading switch. The assistant can activate other listed capabilities with `request_toolset` without waiting for a user to turn them on."
       ]
     },
     "get-api-terminal-list": {
@@ -196,11 +196,12 @@
       ]
     },
     "get-api-apps": {
-      "source": "b4b46ae7a7d9",
-      "returns": "{success:true,data:[{id,specId,spaceId,spec,status,userConfig,userOverrides,permissions,installedAt,lastRunAt?,lastRunOutcome?,errorMessage?}]}",
+      "source": "3c890f711f70",
+      "returns": "{success:true,data:[{id,specId,spaceId,spec,status,userConfig,userOverrides,permissions,installedAt,lastRunAt?,lastRunOutcome?,errorMessage?,collaborationOnly?}]}",
       "notes": [
         "Optional query parameters: `spaceId` (only that workspace) and `status`. Without `status`, uninstalled Digital Humans are left out. Without `spaceId`, the list covers every workspace, as the Halo app shows it.",
-        "`userConfig` and the `env` and `headers` of an MCP app's `spec.mcp_server` can hold credentials in plain text, and this API returns them as stored. Treat the response like a secret."
+        "`userConfig` and the `env` and `headers` of an MCP app's `spec.mcp_server` can hold credentials in plain text, and this API returns them as stored. Treat the response like a secret.",
+        "To match the directory, count entries with `spec.type: \"automation\"` and exclude `collaborationOnly: true`. The management API also lists Digital Humans used only in temporary collaborations."
       ]
     },
     "get-api-apps-appid": {
@@ -211,7 +212,7 @@
       ]
     },
     "post-api-apps-install": {
-      "source": "9e5b8deb6678",
+      "source": "89d6cab8b8b3",
       "body": "{\"spaceId\": \"<spaceId> | null\", \"spec\": {…the parsed spec.yaml…}, \"userConfig\": {…}}",
       "bodyExample": {
         "spaceId": "<spaceId>",
@@ -230,7 +231,7 @@
         "Unlike installing in the Halo app or through its assistant, this call does not install the skills the spec requires and does not undo a half-finished install. Check GET /api/apps/:appId afterwards.",
         {
           "kind": "error",
-          "text": "400 missing `spec` or a `spaceId` that is neither a string nor null, 403 `MCP_COMMAND_BLOCKED` (an MCP command this build's policy blocks), 409 `ALREADY_INSTALLED`, 503 `NOT_INITIALIZED`."
+          "text": "400 missing `spec` or a `spaceId` that is neither a string nor null, 403 `MCP_COMMAND_BLOCKED` (an MCP command this build's policy blocks), 409 `ALREADY_INSTALLED`, 503 `NOT_INITIALIZED`. A build that blocks remote MCP installation returns 403 `MCP_REMOTE_INSTALL_FORBIDDEN`; install in the app instead."
         }
       ]
     },
@@ -274,12 +275,13 @@
       ]
     },
     "patch-api-apps-appid-overrides": {
-      "source": "6c923cd55cb6",
+      "source": "bc74e414fa09",
       "notes": [
         "JSON Merge Patch: send only the fields to change; `null` clears one (for example `{\"modelSourceId\":null}` falls back to the global model).",
         "Fields: `notificationLevel`, `modelSourceId`, `modelId`, `spaceMemoryAccess` (true lets the Digital Human read its workspace's memory topics), `chatReasoningEffort` (`off` to `max`, for its chats, IM replies and runs), `memory` (`{enabled, autoConsolidate, cadence}`, always the whole object; `cadence` is `diligent`, `balanced` or `economical`) and `disabledTools` (MCP apps only: tool names to leave out, the whole list each time; `[]` or `null` turns them all back on).",
         "A `modelSourceId` for an account that no longer exists is accepted; the Digital Human then runs on the current global account until the override changes.",
-        "The run schedule is not set here; use POST /api/apps/:appId/frequency."
+        "The run schedule is not set here; use POST /api/apps/:appId/frequency.",
+        "Send the full `tags` list (up to 12, each at most 32 characters). `[]` or `null` clears the list. To rename a tag across a category, use POST /api/apps/tags/rename."
       ]
     },
     "patch-api-apps-appid-spec": {
@@ -355,27 +357,11 @@
       ]
     },
     "get-api-teams": {
-      "source": "4040796c3c01",
+      "source": "9890922255d6",
       "notes": [
         "Optional query parameter `spaceId` narrows the list to teams owned by one workspace; without it the list covers every workspace, as the Halo app shows it.",
-        "`ephemeral: true` marks a temporary collaboration started from a conversation. It stays off the Teams page until it is kept with POST /api/teams/:teamId/save-collab.",
+        "Only saved teams appear here. `memberCount` includes the lead. Use the collaboration tools in the originating conversation for temporary work.",
         "`hostNodeId` set means the team is hosted on someone else's computer and was joined from here: you can read it and message its members, but not edit or run it."
-      ]
-    },
-    "post-api-teams-teamid-save-collab": {
-      "source": "d1a1e0a7040b",
-      "body": "{\"name\":\"Market research team\"}",
-      "bodyExample": {
-        "name": "Market research team"
-      },
-      "notes": [
-        "Keeps a temporary collaboration as a team, optionally under a new `name`. Keep one when the user asked for it."
-      ]
-    },
-    "get-api-teams-teamid-artifacts": {
-      "source": "c218ab7fc6c1",
-      "notes": [
-        "Covers the current or latest run. For an earlier run use GET /api/teams/:teamId/epochs/:epochId/artifacts. Read a file's content with GET /api/artifacts/content and its `path`."
       ]
     },
     "delete-api-teams-teamid": {
@@ -400,13 +386,6 @@
         "Replaces the whole list. Read the current edges from GET /api/teams/:teamId/detail, change them and send the full list back. Only meaningful when the team's `collabMode` is `structured`; member ids come from the same response."
       ]
     },
-    "post-api-teams-teamid-run": {
-      "source": "2e08ccf88f9b",
-      "notes": [
-        "Starts a run on the team's goal and returns once it has started; the run continues in the background. The lead works from the team goal, as this call carries no brief.",
-        "Fails for a temporary collaboration (keep it first) and for a team hosted on another computer. Follow progress with GET /api/teams/:teamId/detail or over the WebSocket."
-      ]
-    },
     "post-api-teams-teamid-triggers": {
       "source": "e7da03f08dc2",
       "notes": [
@@ -419,12 +398,6 @@
       "returns": "{success:true,data:[{id,teamId,sourceType:\"schedule\"|\"webhook\"|\"file\"|\"wecom\",config,enabled,createdAt}]}",
       "notes": [
         "`config` is returned as stored, including any secret it holds. Treat the response like a secret."
-      ]
-    },
-    "post-api-teams-teamid-leave": {
-      "source": "3cf24adca24a",
-      "notes": [
-        "Only for a team joined from another computer (`hostNodeId` set in GET /api/teams). The members this computer brought leave with it; joining again needs a new invite from the host."
       ]
     },
     "post-api-store-install": {
@@ -449,7 +422,7 @@
       ]
     },
     "post-api-store-apps-slug-install": {
-      "source": "a4fd86f9ce1c",
+      "source": "8185a1f927ec",
       "body": "{\"spaceId\":\"<spaceId>\"}",
       "bodyExample": {
         "spaceId": "<spaceId>"
@@ -457,11 +430,12 @@
       "notes": [
         "Always send `spaceId`. It is used exactly as sent: leave it out and the item installs for every workspace; name another workspace and it installs there. Both answer `success: true`, and the response does not say where it went.",
         "Send `\"spaceId\": null` only for a deliberate global install of a skill or MCP app. Optional field: `userConfig` (object).",
-        "Same as POST /api/store/install with the slug in the path, including the 403 `MCP_COMMAND_BLOCKED` case."
+        "Same as POST /api/store/install with the slug in the path, including the 403 `MCP_COMMAND_BLOCKED` case.",
+        "For a slug such as `owner/repo`, use POST /api/store/install with the slug in the request body. This path accepts a single segment only."
       ]
     },
     "get-api-store-capabilities": {
-      "source": "b915912e3fce",
+      "source": "09708c13c62b",
       "notes": [
         "Reports which Store features this build supports. Publishing happens in the Halo app, not through this API."
       ]
@@ -499,13 +473,14 @@
       ]
     },
     "post-api-tlon-kbid-resolve-sources": {
-      "source": "6a1986129737",
+      "source": "88200c130086",
       "notes": [
         "Maps paths read from a knowledge base back to the original documents, deduplicated and absolute. Paths that no longer exist are dropped, so a shorter list than the one sent is normal.",
         {
           "kind": "error",
           "text": "400 when `readPaths` is not an array; an empty array returns nothing."
-        }
+        },
+        "For a watched folder, `version` comes from the first line of `VERSION.md` or the Git commit."
       ]
     },
     "post-api-spaces": {
@@ -547,10 +522,232 @@
       ]
     },
     "put-api-ai-sources-sources-sourceid": {
-      "source": "c866c65e56ab",
+      "source": "77030a92edbe",
       "notes": [
         "Merges field by field, so send only what changes. Leave `apiKey` out and the stored key is untouched: renaming a source or pointing it at a different model never needs it.",
-        "Don't send `apiKey` here. Keys are managed in **Settings › AI Model**."
+        "Don't send `apiKey` here. Keys are managed in **Settings › AI Model**.",
+        "For an organization-managed source, the sign-in name takes precedence over `name`."
+      ]
+    },
+    "post-api-subagent-models-create": {
+      "source": "d10b0912b984",
+      "summary": "Create a custom model assignment",
+      "body": "{\"name\":\"Research\",\"description\":\"Review sources\",\"target\":{\"kind\":\"model\",\"sourceId\":\"<sourceId>\",\"modelId\":\"<modelId>\"}}",
+      "bodyExample": {
+        "name": "Research",
+        "description": "Review sources",
+        "target": {
+          "kind": "model",
+          "sourceId": "<sourceId>",
+          "modelId": "<modelId>"
+        }
+      }
+    },
+    "post-api-subagent-models-update": {
+      "source": "b7b2e9522ee6",
+      "summary": "Update a model assignment",
+      "body": "{\"id\":\"<profileId>\",\"expectedRevision\":1,\"name\":\"Research\",\"description\":\"Review sources\",\"target\":{\"kind\":\"model\",\"sourceId\":\"<sourceId>\",\"modelId\":\"<modelId>\"}}",
+      "bodyExample": {
+        "id": "<profileId>",
+        "expectedRevision": 1,
+        "name": "Research",
+        "description": "Review sources",
+        "target": {
+          "kind": "model",
+          "sourceId": "<sourceId>",
+          "modelId": "<modelId>"
+        }
+      }
+    },
+    "post-api-subagent-models-clear-builtin": {
+      "source": "5d645f4e510f",
+      "summary": "Clear a fixed model assignment target",
+      "body": "{\"id\":\"<profileId>\",\"expectedRevision\":1}",
+      "bodyExample": {
+        "id": "<profileId>",
+        "expectedRevision": 1
+      }
+    },
+    "post-api-subagent-models-delete": {
+      "source": "1d7b2ba780c6",
+      "summary": "Delete a custom model assignment",
+      "body": "{\"id\":\"<profileId>\",\"expectedRevision\":1}",
+      "bodyExample": {
+        "id": "<profileId>",
+        "expectedRevision": 1
+      }
+    },
+    "post-api-subagent-models-set-selection-mode": {
+      "source": "dd08d60815d3",
+      "summary": "Change the default model selection for new subagents",
+      "body": "{\"selectionMode\":\"inherit\",\"expectedRevision\":1}",
+      "bodyExample": {
+        "selectionMode": "inherit",
+        "expectedRevision": 1
+      }
+    },
+    "get-api-agent-engine-availability": {
+      "source": "5b5091f9976c",
+      "returns": "{success:true,data:{engines:[{engineId:\"halo\"|\"anthropic\"|\"codex\"|\"dsh\",available:boolean,version:string,fingerprint:string,reason?:string}],activeEngine,degradedFrom}}",
+      "notes": [
+        "Halo (`halo`) is the default engine. Check `activeEngine` rather than assuming the configured engine started. `degradedFrom` identifies the requested engine if Halo fell back to another one."
+      ]
+    },
+    "post-api-skills-list": {
+      "source": "e99151ea0438",
+      "body": "{\"spaceId\":\"<spaceId>\"}",
+      "bodyExample": {
+        "spaceId": "<spaceId>"
+      }
+    },
+    "post-api-skills-read": {
+      "source": "150f0a7bbf4d",
+      "body": "{\"id\":\"<copy.id from POST /api/skills/list>\",\"spaceId\":\"<spaceId>\"}",
+      "bodyExample": {
+        "id": "<copy.id from POST /api/skills/list>",
+        "spaceId": "<spaceId>"
+      }
+    },
+    "post-api-skills-save": {
+      "source": "5dd96ae751e4",
+      "body": "{\"ref\":{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"},\"content\":\"<complete SKILL.md>\",\"revision\":\"<revision from read>\"}",
+      "bodyExample": {
+        "ref": {
+          "id": "<copy.id>",
+          "spaceId": "<spaceId>"
+        },
+        "content": "<complete SKILL.md>",
+        "revision": "<revision from read>"
+      }
+    },
+    "post-api-skills-import": {
+      "source": "56fba1079e06",
+      "body": "{\"spaceId\":\"<spaceId>\",\"requestId\":\"<stable request ID>\",\"spec\":{\"type\":\"skill\",\"name\":\"my-skill\",\"version\":\"1.0\",\"description\":\"What it does\",\"skill_content\":\"<complete SKILL.md>\"}}",
+      "bodyExample": {
+        "spaceId": "<spaceId>",
+        "requestId": "<stable request ID>",
+        "spec": {
+          "type": "skill",
+          "name": "my-skill",
+          "version": "1.0",
+          "description": "What it does",
+          "skill_content": "<complete SKILL.md>"
+        }
+      }
+    },
+    "post-api-skills-set-enabled": {
+      "source": "3430d49ebc5c",
+      "body": "{\"ref\":{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"},\"enabled\":false}",
+      "bodyExample": {
+        "ref": {
+          "id": "<copy.id>",
+          "spaceId": "<spaceId>"
+        },
+        "enabled": false
+      }
+    },
+    "post-api-skills-move-preview": {
+      "source": "4d57cc0ee48c",
+      "body": "{\"ref\":{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"},\"spaceId\":null}",
+      "bodyExample": {
+        "ref": {
+          "id": "<copy.id>",
+          "spaceId": "<spaceId>"
+        },
+        "spaceId": null
+      }
+    },
+    "post-api-skills-move": {
+      "source": "be90190dd6c9",
+      "body": "{\"ref\":{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"},\"spaceId\":null,\"revision\":\"<revision from read>\"}",
+      "bodyExample": {
+        "ref": {
+          "id": "<copy.id>",
+          "spaceId": "<spaceId>"
+        },
+        "spaceId": null,
+        "revision": "<revision from read>"
+      }
+    },
+    "post-api-skills-copy": {
+      "source": "aac40f40a3de",
+      "body": "{\"ref\":{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"},\"spaceId\":\"<spaceId>\",\"name\":\"my-copy\"}",
+      "bodyExample": {
+        "ref": {
+          "id": "<copy.id>",
+          "spaceId": "<spaceId>"
+        },
+        "spaceId": "<spaceId>",
+        "name": "my-copy"
+      }
+    },
+    "post-api-skills-delete": {
+      "source": "2e7b166a34ae",
+      "body": "{\"ref\":{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"},\"revision\":\"<revision from read>\"}",
+      "bodyExample": {
+        "ref": {
+          "id": "<copy.id>",
+          "spaceId": "<spaceId>"
+        },
+        "revision": "<revision from read>"
+      }
+    },
+    "post-api-skills-export": {
+      "source": "7b58914e25cc",
+      "body": "{\"id\":\"<copy.id>\",\"spaceId\":\"<spaceId>\"}",
+      "bodyExample": {
+        "id": "<copy.id>",
+        "spaceId": "<spaceId>"
+      }
+    },
+    "post-api-skills-restore-legacy": {
+      "source": "2ff5c1870bad",
+      "body": "{\"appId\":\"<UUID from list.legacyRemoved>\",\"spaceId\":\"<spaceId>\"}",
+      "bodyExample": {
+        "appId": "<UUID from list.legacyRemoved>",
+        "spaceId": "<spaceId>"
+      }
+    },
+    "post-api-skills-delete-legacy": {
+      "source": "7d80717dcbae",
+      "body": "{\"appId\":\"<UUID from list.legacyRemoved>\"}",
+      "bodyExample": {
+        "appId": "<UUID from list.legacyRemoved>"
+      }
+    },
+    "post-api-teams": {
+      "source": "1acc67aceb5c",
+      "notes": [
+        "For `memberSourcing: manual`, use existing Digital Human ids from GET /api/apps. For `ai`, omit `members` and send `confirmedProposal` alongside `input`: up to five entries with `memberName`, `role` and `responsibility`. Use POST /api/teams/propose-members to draft them.",
+        "Set `collabMode` to `free` for direct contact between members or `structured` to start with edges from the lead. Edit those edges with PUT /api/teams/:teamId/edges. `escalationRouting` sends questions to `user` or `lead`.",
+        "Creating a saved team also creates its lead and any AI-sourced members. A failure rolls back the team. Review delegated permissions in Halo before starting work."
+      ]
+    },
+    "post-api-teams-teamid-members": {
+      "source": "fb9d3f96f351",
+      "notes": ["To fill a role with a new Digital Human, create it first, then add it here. Review delegated permissions in Halo."]
+    },
+    "patch-api-teams-teamid-members-appid": {
+      "source": "c08e079c75e9",
+      "notes": ["Only members running on this computer can be changed. Review delegated permissions in Halo."]
+    },
+    "delete-api-teams-teamid-triggers-triggerid": {
+      "source": "e9ba510185f8",
+      "notes": ["To pause a schedule instead, use POST /api/teams/:teamId/triggers with the existing `triggerId` and set `enabled` to `false` inside `trigger`."]
+    },
+    "get-api-apps-tags": {
+      "source": "454232e8f614",
+      "query": "?type=automation"
+    },
+    "get-api-store-app-detail": {
+      "source": "57abeb925460",
+      "query": "?slug=author%2Fweekly-report"
+    },
+    "get-api-store-cli-catalog": {
+      "source": "1d6f4dfa1a4b",
+      "notes": [
+        "No Store account is needed. Halo API authentication still applies. The list is empty when the Store offers no CLI tools. If `preparation` is present, built-in tools are still being set up. Read `installed` again shortly.",
+        "Users install tools from the CLI tools page in the Store. A revoked tool is unavailable to new tasks."
       ]
     }
   },
@@ -576,15 +773,16 @@
       "summary": "切换到另一个已配置的模型来源"
     },
     "post-api-ai-sources-set-model": {
-      "source": "8c74eb0fd67d",
+      "source": "e277453993bf",
       "summary": "在当前模型来源内切换模型"
     },
     "put-api-ai-sources-sources-sourceid": {
-      "source": "c866c65e56ab",
+      "source": "77030a92edbe",
       "summary": "修改一个已配置的模型来源",
       "notes": [
         "逐个字段合并，只发送要改的字段。不带 `apiKey` 时已保存的密钥保持不变：改名或换模型都不需要它。",
-        "不要通过这里发送 `apiKey`。密钥在 **设置 › AI 模型** 中管理。"
+        "不要通过这里发送 `apiKey`。密钥在 **设置 › AI 模型** 中管理。",
+        "由组织管理的来源使用组织登录名称，传入的 `name` 不生效。"
       ]
     },
     "delete-api-ai-sources-sources-sourceid": {
@@ -592,7 +790,7 @@
       "summary": "删除一个已配置的模型来源"
     },
     "post-api-model-capabilities-resolve": {
-      "source": "7ebba3f4f67e",
+      "source": "344a64f8bbd8",
       "summary": "解析某个模型实际生效的能力"
     },
     "get-api-model-capabilities-preset-modelid": {
@@ -624,8 +822,11 @@
       "summary": "设置工作区的显示顺序"
     },
     "get-api-spaces-spaceid": {
-      "source": "a386bbae6dd7",
-      "summary": "读取一个工作区"
+      "source": "dd8264bf2d6b",
+      "summary": "读取一个工作区",
+      "notes": [
+        "准备删除工作区时加 `?includeDeletionImpact=true`，返回 `deletionEffect` 和 `deletionImpact`，含将迁移的数字人 `digitalHumans` 和要停止的工作数 `activeWorkCount`。普通查询不计算影响范围。"
+      ]
     },
     "put-api-spaces-spaceid": {
       "source": "6d19e471f06e",
@@ -652,8 +853,12 @@
       "summary": "立即整合工作区记忆"
     },
     "delete-api-spaces-spaceid": {
-      "source": "ff0cf307e6f7",
-      "summary": "删除工作区及其中的全部内容"
+      "source": "1bc3325ea83d",
+      "summary": "删除工作区，保留并迁移数字人",
+      "notes": [
+        "先用 `?includeDeletionImpact=true` 读取工作区，确认 `digitalHumans` 和 `activeWorkCount`。数字人连同记忆与会话移到 Halo 工作区，正在进行的工作会停止。",
+        "工作区会话和由 Halo 管理的工作区文件将永久删除，外部项目文件保留。请先向用户确认这些影响。"
+      ]
     },
     "post-api-spaces-spaceid-open": {
       "source": "cb5f9cd49424",
@@ -712,16 +917,22 @@
       "summary": "探测一个已安装 MCP 服务器的连通性和工具"
     },
     "get-api-agent-engine-capabilities": {
-      "source": "85ff7dea3902",
+      "source": "fdef6bd7eaed",
       "summary": "读取当前 Agent 引擎的能力"
     },
     "get-api-agent-engine-availability": {
       "source": "5b5091f9976c",
-      "summary": "列出已安装的 Agent 引擎及当前使用的引擎"
+      "summary": "列出已安装的 Agent 引擎及当前使用的引擎",
+      "notes": [
+        "默认引擎是 Halo（`halo`）。以 `activeEngine` 为准；如果实际引擎与选择的不同，`degradedFrom` 会标出未能启动的引擎。"
+      ]
     },
     "post-api-agent-toolsets-list": {
-      "source": "cfb6e70e81f2",
-      "summary": "列出会话可用的按需能力"
+      "source": "aef08b85e975",
+      "summary": "查询会话中可手动控制的能力",
+      "notes": [
+        "只读。核心能力无需加载，不在开关列表里。AI 可按需调用 `request_toolset`，不必等用户手动开启。"
+      ]
     },
     "get-api-terminal-list": {
       "source": "e715303232e2",
@@ -824,7 +1035,7 @@
       "summary": "检查飞书机器人是否真正可达，而不只是已连接"
     },
     "get-api-im-channels-status": {
-      "source": "3b25d42c21c7",
+      "source": "0631f367c057",
       "summary": "获取所有即时通讯通道的连接状态，或用 ?instanceId= 查询一个"
     },
     "post-api-im-channels-reconnect": {
@@ -852,7 +1063,7 @@
       "summary": "清除微信机器人的凭据并停止它"
     },
     "get-api-im-sessions": {
-      "source": "99f0351df336",
+      "source": "4228654c5a69",
       "summary": "列出数字人的全部聊天线程，包括它自己的和即时通讯中的"
     },
     "post-api-im-sessions-set-proactive": {
@@ -884,11 +1095,15 @@
       "summary": "读取正在运行的 Halo 版本"
     },
     "get-api-apps": {
-      "source": "b4b46ae7a7d9",
-      "summary": "列出工作区中的数字人（及其他已安装应用）"
+      "source": "3c890f711f70",
+      "summary": "列出工作区中的数字人（及其他已安装应用）",
+      "notes": [
+        "`spaceId` 不传时覆盖全部工作区，不传 `status` 时排除已卸载项。若要与数字人列表的数量一致，只统计 `spec.type: automation` 且未标为 `collaborationOnly: true` 的项。",
+        "远程接口可能原样返回 `userConfig` 和 MCP 的 `env`、`headers` 中的凭据。不要记录或转发完整响应。"
+      ]
     },
     "post-api-apps-install": {
-      "source": "9e5b8deb6678",
+      "source": "89d6cab8b8b3",
       "summary": "用完整的 spec 对象安装数字人（或其他类型的应用）"
     },
     "get-api-apps-appid": {
@@ -912,8 +1127,11 @@
       "summary": "重新安装已卸载的数字人"
     },
     "post-api-apps-appid-move-space": {
-      "source": "89e2b5f365c7",
-      "summary": "设置数字人在哪个工作区开始新的工作"
+      "source": "23553fa47084",
+      "summary": "迁移数字人及其全部记忆与会话",
+      "notes": [
+        "先确认目标工作区和受影响的工作。迁移会停止运行和回复；记忆、会话和待决事项一并移动，项目文件留在原目录。必须指定 `newSpaceId`，不能传 `null` 或空字符串。数字人不存在返回 `404`。"
+      ]
     },
     "post-api-apps-appid-clear-memory": {
       "source": "09be32c87ff7",
@@ -976,7 +1194,7 @@
       "summary": "替换数字人的用户配置值"
     },
     "patch-api-apps-appid-overrides": {
-      "source": "6c923cd55cb6",
+      "source": "bc74e414fa09",
       "summary": "按合并补丁修改单个数字人的覆盖设置（通知级别、模型）"
     },
     "post-api-apps-appid-frequency": {
@@ -1072,8 +1290,8 @@
       "summary": "删除与数字人的一个聊天线程"
     },
     "get-api-teams": {
-      "source": "4040796c3c01",
-      "summary": "列出团队，可只看某个工作区的团队"
+      "source": "9890922255d6",
+      "summary": "列出已保存的团队，可按工作区筛选"
     },
     "post-api-teams": {
       "source": "1acc67aceb5c",
@@ -1083,16 +1301,8 @@
       "source": "933138bc04e6",
       "summary": "按团队目标起草成员角色（不创建任何东西）"
     },
-    "get-api-teams-collab-for-conversation-conversationid": {
-      "source": "b382b5d9a7ae",
-      "summary": "获取从某个会话发起的临时协作"
-    },
-    "post-api-teams-teamid-save-collab": {
-      "source": "d1a1e0a7040b",
-      "summary": "把临时协作保留为团队"
-    },
     "get-api-teams-teamid": {
-      "source": "7160ca9ac56d",
+      "source": "07ec7bb62b69",
       "summary": "获取团队本身的记录"
     },
     "get-api-teams-teamid-detail": {
@@ -1100,27 +1310,27 @@
       "summary": "获取团队详情：成员、协作关系、在线情况、看板和决定"
     },
     "get-api-teams-teamid-chat-messages": {
-      "source": "ccdbec62a856",
+      "source": "abb69d6fd871",
       "summary": "读取团队中某位成员的聊天记录"
     },
     "post-api-teams-teamid-members-appid-send": {
-      "source": "32863f307f4e",
+      "source": "045e4b795ef9",
       "summary": "给一位团队成员发消息并等待回复"
     },
     "post-api-teams-teamid-members-appid-stop": {
-      "source": "8750b72de8a4",
+      "source": "fc168c1f9cf9",
       "summary": "停止一位团队成员正在进行的工作"
     },
     "get-api-teams-teamid-artifacts": {
-      "source": "c218ab7fc6c1",
+      "source": "ca7bf0a24f48",
       "summary": "列出当前或最近一次运行中各成员产出的文件"
     },
     "get-api-teams-teamid-conversations": {
-      "source": "ee9224586d0a",
-      "summary": "列出团队进行中的会话，最新的在前"
+      "source": "d29d5741b59b",
+      "summary": "列出团队任务与聊天会话，最新的在前"
     },
     "post-api-teams-teamid-conversations": {
-      "source": "9df06a56838d",
+      "source": "ebe01549f765",
       "summary": "新建团队会话"
     },
     "patch-api-teams-teamid-conversations-epochid": {
@@ -1128,7 +1338,7 @@
       "summary": "重命名团队会话"
     },
     "delete-api-teams-teamid-conversations-epochid": {
-      "source": "880e41273161",
+      "source": "b49609c2966e",
       "summary": "归档（关闭）团队会话"
     },
     "get-api-teams-teamid-epochs": {
@@ -1140,7 +1350,7 @@
       "summary": "获取一次运行的任务、发现和成员"
     },
     "get-api-teams-teamid-epochs-epochid-artifacts": {
-      "source": "44667cb69672",
+      "source": "1e4652c36073",
       "summary": "列出一次运行中产出的文件"
     },
     "patch-api-teams-teamid": {
@@ -1172,12 +1382,19 @@
       "summary": "整体替换结构化团队中的交接关系"
     },
     "post-api-teams-teamid-run": {
-      "source": "2e08ccf88f9b",
-      "summary": "让团队围绕目标开始一次运行"
+      "source": "74fd228acd94",
+      "summary": "让团队围绕目标开始一次运行",
+      "notes": [
+        "`instruction` 是本次任务说明，省略则使用团队常设目标；没有常设目标时必填。`trigger.type: manual` 允许多个任务并行，不指定时自动触发的任务仍会避免重叠。",
+        "请保存返回的 `epochId` 来跟踪本次任务，不要用最近一次运行代替。此接口不能启动临时协作或远程托管的团队。"
+      ]
     },
     "post-api-teams-teamid-pause": {
-      "source": "08193267796d",
-      "summary": "停止团队当前的运行"
+      "source": "f23aca9bab84",
+      "summary": "停止团队所有未结束的运行",
+      "notes": [
+        "停止所有未结束的团队运行及其中成员的当前工作，不标记为完成，也不删除工作。独立会话不受影响。"
+      ]
     },
     "get-api-teams-teamid-triggers": {
       "source": "53465452a248",
@@ -1188,8 +1405,12 @@
       "summary": "为团队添加或修改计划任务、文件或企业微信触发器"
     },
     "post-api-teams-teamid-leave": {
-      "source": "3cf24adca24a",
-      "summary": "退出由别人电脑托管的团队"
+      "source": "db34b8a780b6",
+      "summary": "撤回指定的本地成员或整机退出远程团队",
+      "notes": [
+        "仅适用于 `hostNodeId` 已设置的远程团队。传入非空的 `appIds` 数组只撤回选定的本机成员；最后一位离开时本机也退出。空请求体或 `{}` 会让整台电脑和全部本机成员退出。参数错误返回 `400`，不要改用 `{}` 重试。",
+        "再次加入需要新邀请。`NOT_JOINED` 表示本机没有加入该远程团队。不要改用解散团队的接口。"
+      ]
     },
     "get-api-teams-teamid-federation-presence": {
       "source": "1272a2cd97be",
@@ -1208,7 +1429,7 @@
       "summary": "列出商店条目（旧接口，不分页；建议用 POST /api/store/query）"
     },
     "get-api-store-apps-slug": {
-      "source": "dfc1ff6014ff",
+      "source": "762ac3bd6480",
       "summary": "按 slug 获取一个商店条目的完整详情"
     },
     "get-api-store-app-document": {
@@ -1220,7 +1441,7 @@
       "summary": "按 slug 从商店安装"
     },
     "post-api-store-apps-slug-install": {
-      "source": "a4fd86f9ce1c",
+      "source": "8185a1f927ec",
       "summary": "按 slug 从商店安装（slug 写在路径中）"
     },
     "post-api-store-refresh": {
@@ -1236,7 +1457,7 @@
       "summary": "列出已配置的商店来源"
     },
     "get-api-store-capabilities": {
-      "source": "b915912e3fce",
+      "source": "09708c13c62b",
       "summary": "查询本版本支持哪些商店功能（发布、评审、安装数）"
     },
     "get-api-store-category-taxonomy": {
@@ -1300,7 +1521,7 @@
       "summary": "从本地 .dhpkg 文件安装数字人"
     },
     "post-api-tlon": {
-      "source": "a0426232fa77",
+      "source": "bc042884d9d2",
       "summary": "创建知识库"
     },
     "get-api-tlon": {
@@ -1320,7 +1541,7 @@
       "summary": "按 ID 获取一个知识库"
     },
     "put-api-tlon-kbid": {
-      "source": "929084133c8c",
+      "source": "ede22ca73547",
       "summary": "重命名知识库或修改它的描述和状态"
     },
     "delete-api-tlon-kbid": {
@@ -1348,7 +1569,7 @@
       "summary": "把运行 Halo 的电脑上的文件夹关联为实时文档来源"
     },
     "delete-api-tlon-kbid-linked-dirs-linkid": {
-      "source": "98cc3efe7cbb",
+      "source": "082a5ee23419",
       "summary": "停止关注一个关联文件夹"
     },
     "post-api-tlon-kbid-linked-dirs-linkid-retry": {
@@ -1372,7 +1593,7 @@
       "summary": "读取知识库的文档地图（index.md）"
     },
     "post-api-tlon-kbid-resolve-sources": {
-      "source": "6a1986129737",
+      "source": "88200c130086",
       "summary": "把从知识库读到的路径映射回原始文档"
     },
     "post-api-tlon-kbid-ingest": {
@@ -1386,6 +1607,175 @@
     "get-api-tlon-kbid-ingest-status": {
       "source": "e8ee5c15f070",
       "summary": "获取知识库当前的索引进度"
+    },
+    "get-api-subagent-models": {
+      "source": "e797b76e6df8",
+      "summary": "读取新子智能体的模型分配",
+      "notes": [
+        "返回三个内置位置，即使它们尚未配置或保存。响应不含凭据。修改单个配置用该项的 `revision`，修改选模方式用顶层 `revision`。"
+      ]
+    },
+    "post-api-subagent-models-create": {
+      "source": "d10b0912b984",
+      "summary": "创建自定义模型分配",
+      "notes": [
+        "传入 `name`、`description` 和 `target`。目标可以是指定模型（`kind: model`，加 `sourceId`、`modelId`），也可以是模型组（`kind: group`，加 `groupId`）。创建后不会自动开启按任务选模。"
+      ]
+    },
+    "post-api-subagent-models-update": {
+      "source": "b7b2e9522ee6",
+      "summary": "更新模型分配",
+      "notes": [
+        "传入 `id`、该项的 `expectedRevision`、`description` 和 `target`。自定义项必须传 `name`，内置项不能传。版本冲突时不会覆盖已保存的设置。"
+      ]
+    },
+    "post-api-subagent-models-clear-builtin": {
+      "source": "5d645f4e510f",
+      "summary": "清空内置分配的模型目标",
+      "notes": [
+        "传入 `id` 和该项的 `expectedRevision`。保留内置位置和用途，不改变已创建的子智能体。清空最后一个目标后恢复为 `inherit`。"
+      ]
+    },
+    "post-api-subagent-models-delete": {
+      "source": "1d7b2ba780c6",
+      "summary": "删除自定义模型分配",
+      "notes": [
+        "传入 `id` 和该项的 `expectedRevision`。不能删除内置项，也不会改变已创建的子智能体。"
+      ]
+    },
+    "post-api-subagent-models-set-selection-mode": {
+      "source": "dd08d60815d3",
+      "summary": "修改子智能体默认选模方式",
+      "notes": [
+        "`selectionMode` 为 `inherit`（继承）或 `task`（按任务选择），`expectedRevision` 取设置的顶层 `revision`。只有主人明确同意并且已配置至少一个目标时才开启 `task`。"
+      ]
+    },
+    "get-api-apps-tags": {
+      "source": "454232e8f614",
+      "summary": "按使用次数列出数字人、技能或 MCP 的标签",
+      "notes": [
+        "必填 `type`：`automation`、`skill` 或 `mcp`。按使用次数降序排列，不统计已移除的项。ASCII 字母不区分大小写。"
+      ]
+    },
+    "post-api-apps-tags-rename": {
+      "source": "47054b33ddad",
+      "summary": "批量重命名或删除某类应用的标签",
+      "notes": [
+        "`type` 指定列表：`automation`、`skill` 或 `mcp`。`to: null` 从整个列表移除标签，改成已有标签名会合并。ASCII 字母不区分大小写，标签最长 32 个字符。",
+        "只改一项用 PATCH /api/apps/:appId/overrides，每次传完整的 `tags` 数组，最多 12 个标签。`[]` 或 `null` 表示清空。"
+      ]
+    },
+    "get-api-teams-teamid-outputs": {
+      "source": "e66f9cfe1a35",
+      "summary": "按时间倒序列出团队各项工作的产出文件",
+      "notes": [
+        "`limit` 默认 30，最大 100。`since` 按最后声明时间筛选，`q` 匹配文件或成员名称，`total` 是符合条件的总数。`epochId` 标识产出所属的工作。远程路径属于发布者的电脑，`ref` 仅在对应团队和任务内有效。"
+      ]
+    },
+    "get-api-teams-teamid-epochs-epochid-roster": {
+      "source": "e88cafef9689",
+      "summary": "读取一项工作的成员名单和实时状态"
+    },
+    "get-api-store-app-detail": {
+      "source": "57abeb925460",
+      "summary": "按 slug 查询商店条目详情（推荐）",
+      "notes": [
+        "必填 `slug`。编码整个值，包括斜杠和特殊字符。缺少或无效时返回 `400`。"
+      ]
+    },
+    "get-api-store-cli-catalog": {
+      "source": "1d6f4dfa1a4b",
+      "summary": "列出商店提供的命令行工具及其安装状态",
+      "notes": [
+        "不需要登录商店账号，仍须通过 Halo API 鉴权。商店不提供命令行工具时结果为空。有 `preparation` 时内置工具仍在准备，稍后再读 `installed`。用户可以在商店的命令行工具页安装；已撤回的工具不能用于新任务。"
+      ]
+    },
+    "post-api-skills-list": {
+      "source": "e99151ea0438",
+      "summary": "列出工作区和全局的技能副本",
+      "notes": [
+        "必须提供 `spaceId`。工作区 ID 会列出该工作区和全局副本，`null` 只列出全局副本。可选 `q`（最多 1024 字符）、`source`（`all`、`mine`、`digital-human` 或 `builtin`）、`offset`（非负安全整数）和 `limit`（1–100，默认 50）。检查 `truncated` 和 `warnings`，必要时继续翻页。",
+        "用返回的 `copy.id` 和本次查询的 `spaceId` 组成 `ref`，不要用文件路径替代 ID。移动、替换或删除前先重新读取并确认影响范围。"
+      ]
+    },
+    "post-api-skills-read": {
+      "source": "150f0a7bbf4d",
+      "summary": "读取一个技能副本及其文件版本",
+      "notes": [
+        "把 `id` 和 `spaceId` 直接放在请求体中，不包在 `ref` 里。使用列表返回的副本 ID；兼容旧的 `app:` 安装 ID。不能指定任意文件路径。"
+      ]
+    },
+    "post-api-skills-save": {
+      "source": "5dd96ae751e4",
+      "summary": "按刚读取的版本保存技能指令",
+      "notes": [
+        "只替换 `SKILL.md`，保留配套文件。`content` 最多 1 MiB（UTF-8）。必须传 `revision`（1–512 字符），版本过期时请重新读取并合并改动，不要直接重试。"
+      ]
+    },
+    "post-api-skills-import": {
+      "source": "56fba1079e06",
+      "summary": "向指定范围导入完整的个人技能包",
+      "notes": [
+        "必须指定 `spaceId`，`null` 表示全局。仅接受技能 spec，传文件内容，不传本机路径。`requestId` 必填，由 8–128 个 ASCII 字母、数字、下划线或连字符组成，仅重试同一次导入时复用。",
+        "多文件技能按相对路径提供 `skill_files`（UTF-8 文本）和 `skill_assets`（`encoding: base64`、`content`）。包大小和 HTTP 请求体大小均有限制。",
+        "默认不覆盖。仅限目标范围内的个人副本可明确替换，传入 `replace: {ref: {id, spaceId}, revision}`，版本用刚读到的值。替换会移除新包中没有的旧资源，保留停用状态。"
+      ]
+    },
+    "post-api-skills-set-enabled": {
+      "source": "3430d49ebc5c",
+      "summary": "启用或停用一个技能副本，保留文件",
+      "notes": [
+        "`enabled` 必须是布尔值。停用仅影响指定副本，低优先级副本可能接替。重新查询列表确认结果；新会话可用的技能和运行中的会话已载入的内容可能不同。"
+      ]
+    },
+    "post-api-skills-move-preview": {
+      "source": "4d57cc0ee48c",
+      "summary": "预览移动技能的结果，不改动文件",
+      "notes": [
+        "`ref.spaceId` 是查询源副本的范围，顶层 `spaceId` 是目标范围，`null` 表示全局。出现冲突时不能移动。不能自行指定目标路径。"
+      ]
+    },
+    "post-api-skills-move": {
+      "source": "be90190dd6c9",
+      "summary": "把完整技能包移到指定范围",
+      "notes": [
+        "先预览，再传入当前 `revision` 和目标 `spaceId`（`null` 为全局）。移动会保留配套文件和停用状态，成功后原位置不再有这个副本。后续使用返回的新 ID。"
+      ]
+    },
+    "post-api-skills-copy": {
+      "source": "aac40f40a3de",
+      "summary": "用新名字创建独立的个人技能副本",
+      "notes": [
+        "目标 `spaceId` 必填，`null` 为全局。必须指定合法的 `name`，最长 128 字符。可用 `content` 替换副本的 `SKILL.md`（最多 1 MiB UTF-8）；配套文件一同复制。"
+      ]
+    },
+    "post-api-skills-delete": {
+      "source": "2e7b166a34ae",
+      "summary": "把一个技能包移到主机的废纸篓或回收站",
+      "notes": [
+        "需要当前 `revision`。只删除指定副本，文件进入运行 Halo 的主机回收站，不在远程客户端。API 无法撤销。若只想停用，请改用 POST /api/skills/set-enabled。同名的低优先级副本可能会生效。"
+      ]
+    },
+    "post-api-skills-export": {
+      "source": "7b58914e25cc",
+      "summary": "将一个技能副本导出为 Base64 编码的 ZIP",
+      "notes": [
+        "直接传 `id` 和 `spaceId`。返回完整压缩包，包含二进制资源。不能指定主机上的保存路径，也不能通过 HTTP 打开主机文件夹。"
+      ]
+    },
+    "post-api-skills-restore-legacy": {
+      "source": "2ff5c1870bad",
+      "summary": "恢复指定的旧版已移除技能",
+      "notes": [
+        "只接受 `legacyRemoved` 中的 `appId`，不能恢复用户刚删除的文件。目标 `spaceId` 必填（`null` 为全局），可用 `name` 指定新的命令名（1–128 字符）。"
+      ]
+    },
+    "post-api-skills-delete-legacy": {
+      "source": "7d80717dcbae",
+      "summary": "永久丢弃指定的旧版可恢复技能包",
+      "notes": [
+        "只接受 `legacyRemoved` 中明确选定的 `appId`。清除旧版保存的内容及其恢复选项，不会移除当前技能目录里的文件。"
+      ]
     }
   }
 }

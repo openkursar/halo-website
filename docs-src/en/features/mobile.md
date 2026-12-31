@@ -25,8 +25,10 @@ Both open the same Halo that runs on your computer: the same conversations, work
 
 - **Remote Access is on on the computer**: in the Halo desktop app, open **Settings › Remote Access › Enable Remote Access**. See [Turn on Remote Access](/en/features/remote-access#turn-on). The phone has no such setting.
 - **The computer stays on and Halo keeps running**: if the computer is off or asleep, or Halo has quit, the phone can't connect. On macOS and Windows, closing the window leaves Halo running in the background; on Linux, closing the window quits Halo. To keep it available, see [Keep Digital Humans running](/en/digital-humans/keep-running).
-- **The phone can reach the computer**: on the same Wi-Fi, use the **LAN Address**. On another network, first turn on [internet access](/en/features/remote-access#internet-access) on the computer and use the **Permanent Address**.
-- **Have the access password ready**: on the computer, open **Settings › Remote Access › Access Password**, click **Copy** and send it to your phone. The password is case-sensitive, so pasting is safer than typing.
+- **The phone can reach the computer**: on the same Wi-Fi, use the **LAN Address**. On another network, first turn on [internet access](/en/features/remote-access#internet-access) on the computer and use the full HTTPS address shown.
+- **Have the access password ready**: check **Settings › Remote Access › Access Password** on the computer. The password is case-sensitive. Don't send it over chat or email.
+
+If you see **Relay Address** or **Relay pairing code**, scan the QR code with the phone camera. Pair on the **My Devices** page in your phone browser, then sign in with the access password. Don't enter the pairing code in the Android app's **Access code** field. The app instructions below are for direct connections.
 
 You can also connect to a [Halo Server](/en/server/) the same way. See [Connect several computers](#several-computers).
 
@@ -102,7 +104,7 @@ About the device list:
 | Remove | swipe the card left, tap the delete button that appears, then **Remove** in "Remove this device?" |
 | The computer's access password changed | the app returns to **My Devices**; add the computer again with the new password |
 
-**Connect to a Halo Server**: a [Halo Server](/en/server/) is Halo running without a window in a Linux container. When adding the device, enter its address (default port `8080`, for example `http://example.com:8080`) and, as the access code, the `HALO_REMOTE_PASSWORD` set at deployment. That password needs at least 8 characters, or the app can't log in. To deploy one, see the [Halo Server quickstart](/en/server/).
+**Connect to a Halo Server**: a [Halo Server](/en/server/) is Halo running without a window in a Linux container. When adding the device, enter its address (default port `8080`, for example `http://192.168.1.100:8080` on a trusted LAN or `https://halo.example.com` behind a reverse proxy) and, as the access code, the `HALO_REMOTE_PASSWORD` set at deployment. That password needs at least 8 characters, or the app can't log in. To deploy one, see the [Halo Server quickstart](/en/server/).
 
 ## Phone browser {#phone-browser}
 
@@ -141,7 +143,7 @@ In the Android app, or in a phone browser narrower than 640 pixels, Halo switche
 | **Model** | shows the current model; tap to switch. In a Digital Human's chat it opens that Digital Human's model settings |
 | **Search** | searches conversations, files, tasks, knowledge bases and Digital Humans |
 | **Settings** | opens Settings; some sections are desktop-only, see [What only the computer can do](#desktop-only) |
-| **Open terminal** | opens a terminal in the current workspace; commands run on the computer. Shown only when the computer runs macOS or Windows and a workspace is open |
+| **Open terminal** | opens a terminal in the current workspace; commands run on the computer. Requires an open workspace and a macOS, Windows or Linux x64 host |
 | **Changes** | reviews and commits the current workspace's Git changes; Git runs on the computer. Needs an open workspace |
 
 **Open browser** is in the desktop app's **More** menu, but never appears on a phone; see the next section.
@@ -154,7 +156,7 @@ You can't do the following in the Android app or a phone browser. Use the Halo d
 
 | On the phone | What happens |
 |---|---|
-| **Settings › System**, **Advanced**, **Remote Access** | these three sections are hidden, including the **Federation Gateway** field inside **Remote Access**. The **Task Notifications** switch in **System** exists only on the computer |
+| **Settings › System**, **Advanced**, **Remote Access** | all three are hidden when connected to a desktop. Halo Server shows **Advanced** and a separate **Federation Gateway** section. **Task Notifications** is desktop-only |
 | **Settings › Appearance** | no **Display Size** |
 | **Settings › AI Model** | no Claude Code CLI sign-in; accounts that sign in through a web page offer only **Manual login** (copy the link, paste the code) |
 | New workspace | **Custom Folder** is unavailable and shows "Please select folder in desktop app"; changing a workspace's folder shows "The folder can only be changed in the desktop app." |
@@ -173,7 +175,7 @@ System notifications for finished tasks: **Task Notifications** on the computer 
 
 On a phone, the attachment item under the composer's **＋** is **Files** ("Upload from this device into the workspace; images go to the AI directly"), not the desktop's "Files and folders".
 
-1. Open a workspace first. Without one, you see "Open a workspace to attach files".
+1. Open a workspace first. Without one, you see "Open a workspace to attach files". While the AI is replying, **+** shows only capabilities. Wait for the reply to finish before uploading.
 2. Tap **＋ › Files** in the composer and pick files on the phone.
 3. The files are uploaded into this workspace's folder on the computer, then attached for the AI. While uploading you see "Uploading 1 file(s)…", and **Send** stays disabled until it finishes.
 
@@ -187,7 +189,7 @@ On a phone, the attachment item under the composer's **＋** is **Files** ("Uplo
 
 ## iOS {#ios}
 
-Halo 3.0.4 has no iOS app, and there is none in the App Store. On an iPhone or iPad, use the [phone browser](#phone-browser).
+Halo has no iOS app, and there is none in the App Store. On an iPhone or iPad, use the [phone browser](#phone-browser).
 
 - The browser offers the same features as the Android app, without the background connection and system notifications, which only the Android app has.
 - Developers can build an iOS version from source themselves.
@@ -217,7 +219,7 @@ Allow Halo to use the camera in Android's system settings and try again, or type
 
 ### I can't find the QR code on the computer
 
-**Scan to Access** shows only while the **Internet Access** tunnel is running; the LAN address has no QR code. On the same Wi-Fi, type the **LAN Address**.
+Click **Turn On** under **Internet Access** first. **Scan to Access** can also appear during relay pairing. The LAN address has no QR code. On the same Wi-Fi, type the **LAN Address**.
 
 ### "Reconnecting..." appears at the top
 

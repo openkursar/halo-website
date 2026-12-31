@@ -76,17 +76,17 @@ Saying the conversation's title usually works. When titles are easy to mix up, p
 
 ## What incoming messages look like {#incoming-messages}
 
-A message from another conversation's AI (or a Digital Human) never appears as if you had said it. It shows as a left-aligned, muted card:
+Messages from another conversation's AI or a Digital Human appear separately from your own words.
 
-- The heading reads "From @*title*:", followed by the sender's one-line summary and the time.
-- The card is collapsed by default. On arrival it opens for a few seconds, then collapses. Expand it to read the full message.
+- Look for **Received a message from “…”** at the start of a reply. Expand the line to read the message. When several arrive together, expand the summary first.
+- To check the original discussion, click the source title below the message.
 - The footer reads "From conversation" › *title link* · "sent by that conversation's AI".
 - If the sending conversation has been deleted, it shows "deleted conversation".
 - Messages from a Digital Human's scheduled run are one-way notices, marked "one-way notice from a scheduled run, no reply possible".
 - If a message arrives while the AI is writing a reply, it appears as a row in that reply's process timeline.
 
 ::: done
-A "From @…:" card in the target conversation with "sent by that conversation's AI" in its footer means the message arrived. When you asked a question, the other side's answer showing up in your current conversation means it replied.
+Expand the incoming message in the target conversation. “Sent by that conversation's AI” confirms delivery. When you asked a question, the other side's answer showing up in your current conversation means it replied.
 :::
 
 ## Limits {#limits}
@@ -123,7 +123,7 @@ The description under the switch reads: "Allow this app to read and send message
 - The two [switches in Settings](#settings) apply to Digital Humans as well.
 
 ::: warning
-Turning **Conversation Collaboration** off doesn't block every path. If a conversation or Digital Human has [Operate Halo](/en/features/operate-halo) on, its AI can still read and message a Digital Human's chats through Halo's API, regardless of this switch. Turn on **Operate Halo** only for conversations and Digital Humans you trust.
+**Conversation Collaboration** only governs the workflow above. Ordinary workspace conversations have [Operate Halo](/en/features/operate-halo) automatically. Reading and messaging a Digital Human's chats through Halo's API is separate from this switch. Digital Humans also have **Operate Halo** built in, with no separate switch. It isn't available to IM guests or to team requests from other computers.
 :::
 
 For every capability on that tab, see [Capabilities and settings](/en/digital-humans/capabilities).
@@ -176,4 +176,4 @@ The referenced conversation has been deleted.
 
 - [Conversations](/en/features/conversations): starting conversations, the `@` menu and the cards in a reply.
 - [The task panel](/en/features/tasks): with several conversations running, see in one place which are running and which are waiting for you.
-- [Let the AI operate Halo](/en/features/operate-halo): before turning on **Operate Halo**, see what the AI can change and which actions have no confirmation.
+- [Let the AI operate Halo](/en/features/operate-halo): see what the AI can change and which actions have no confirmation.

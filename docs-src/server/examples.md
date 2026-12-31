@@ -11,7 +11,7 @@ audience: [developer]
 
 示例中的占位符：
 
-- `$HALO_URL`、`$HALO_TOKEN`：基础地址和访问密码，设置方法见[快速上手](/developers/quickstart#set-variables)。直连时基础地址是 `http://<HOST>:8080`，经反向代理时是 `https://<HOST>/<PATH_PREFIX>`。
+- `$HALO_URL`、`$HALO_TOKEN`：基础地址和访问密码，设置方法见[快速上手](/developers/quickstart#set-variables)。直连时基础地址是 `http://127.0.0.1:8080`，经反向代理时是 `https://<HOST>/<PATH_PREFIX>`。
 - `<APP_ID>`：数字人的 ID。
 - `<SPACE_ID>`：数字人所在工作区的 ID。
 
@@ -83,20 +83,26 @@ curl -s -X POST "$HALO_URL/api/apps/<APP_ID>/chat/send" \
 
 ### 4a. 轮询取回复 {#polling}
 
+`chat/send` 返回表示请求已受理。下面的演示只适用于新建线程里的一次请求。生产环境要给轮询设置超时，遇到鉴权或参数错误就停止；不要把 `isGenerating: false` 当成这次请求已成功的证据。复用线程时，确认返回记录里有本次用户消息和之后的新回复，避免把上次的答案发出去。
+
 ```bash
 THREAD='app-chat:<APP_ID>:http:direct:user-12345'
 
-# 等到这个线程不再生成，间隔逐次加倍
-delay=2
-until curl -s "$HALO_URL/api/apps/<APP_ID>/chat/status?conversationId=$THREAD" \
-    -H "Authorization: Bearer $HALO_TOKEN" | grep -q '"isGenerating":false'; do
-  sleep "$delay"
-  delay=$((delay * 2))
-done
-
-# 读取聊天记录，最后一条 assistant 消息就是回复
-curl -s "$HALO_URL/api/apps/<APP_ID>/chat/messages?conversationId=$THREAD" \
-  -H "Authorization: Bearer $HALO_TOKEN"
+# 仅演示一次新请求；状态查询失败或超时就停止
+(
+  for delay in 2 4 8 10 10 10 10 10; do
+    sleep "$delay"
+    status=$(curl -fsS --max-time 10 -G "$HALO_URL/api/apps/<APP_ID>/chat/status" \
+      --data-urlencode "conversationId=$THREAD" -H "Authorization: Bearer $HALO_TOKEN") || exit 1
+    if grep -Eq '"isGenerating"[[:space:]]*:[[:space:]]*false' <<<"$status"; then
+      curl -fsS --max-time 10 -G "$HALO_URL/api/apps/<APP_ID>/chat/messages" \
+        --data-urlencode "conversationId=$THREAD" -H "Authorization: Bearer $HALO_TOKEN"
+      exit $?
+    fi
+  done
+  echo 'Timed out waiting for the reply' >&2
+  exit 1
+)
 ```
 
 输出（节选）：
@@ -110,7 +116,7 @@ curl -s "$HALO_URL/api/apps/<APP_ID>/chat/messages?conversationId=$THREAD" \
 
 ### 4b. 用 WebSocket 取回复 {#websocket}
 
-用任意 WebSocket 客户端（例如命令行工具 `websocat`）连接 `ws://<HOST>:8080/ws`，依次发送下面两帧，然后再调用第 3 步的 `chat/send`：
+用任意 WebSocket 客户端（例如命令行工具 `websocat`）连接 `ws://127.0.0.1:8080/ws`，依次发送下面两帧，然后再调用第 3 步的 `chat/send`：
 
 ```json
 {"type":"auth","payload":{"token":"<YOUR_ACCESS_PASSWORD>"}}

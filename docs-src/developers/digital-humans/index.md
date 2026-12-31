@@ -14,7 +14,7 @@ audience: [developer]
 | 部分 | 内容 | 详见 |
 |---|---|---|
 | spec | 它的指令（`system_prompt`）、触发方式、设置表单、能力和依赖，写在一个 `type: automation` 的 `spec.yaml` 里 | [spec 参考](/developers/digital-humans/spec) |
-| 工作区 | 它的工作目录：它读写的文件，以及 `.claude/skills/` 下的技能 | [编写技能](/developers/skills) |
+| 工作区 | 它的工作目录：它读写的文件，以及 `.agents/skills/` 下的技能 | [编写技能](/developers/skills) |
 | 记忆 | 保存在 Halo 数据文件夹里（不在工作目录中）的 `memory.md`，每次开始工作时载入，关闭记忆时除外 | [记忆](/developers/digital-humans/production#memory) |
 | 工作动态 | 每次运行一条记录：它的汇报、产出和提问 | [管理数字人](/digital-humans/manage#work-activity) |
 | 线程 | 它的聊天：主线程、通过 API 新建的线程，以及每个机器人聊天各一个 | [为每位用户分配线程](/developers/api/recipes#thread-per-user) |
@@ -46,10 +46,10 @@ audience: [developer]
 - 它的记忆文件；
 - 是什么启动了它。Webhook 是请求的 `path`、`method`、`body` 和 `query`；文件变化是文件路径和变化类型。请求头和调用方地址不会交给它。
 - 它的工具：
-  - 始终可用：`report_to_user`、网页搜索、Halo 自己的文档和本机文字识别（OCR），以及通过 **设置 › 消息通道** 里配置好的通道发送通知；
-  - 按权限：AI 浏览器、终端、邮件、IM 推送，以及打开时的操作 Halo 和对话协作；
-  - `requires.mcps` 里列出的 MCP 服务器；
-  - 它所在工作区和全局范围里的所有技能。
+  - `report_to_user`、Halo 文档、本机文字识别（OCR），以及 **设置 › 消息通道** 中已配置的通知通道；
+  - 主人自己的数字人默认可以操作 Halo。AI 浏览器、终端、邮件、IM 推送、网页搜索和对话协作由权限控制，部分工具还需要先配置；
+  - `requires.mcps` 里声明并已连接的 MCP 服务器；
+  - 工作区和全局范围中生效的技能。分享时只有 `requires.skills` 里声明的依赖会随数字人一起提供。
 
 ## 让 Halo 来做，还是自己写 spec {#ask-or-write}
 

@@ -8,7 +8,7 @@ related: [features/models, getting-started/api-keys, features/settings, advanced
 
 # 模型网关与代理
 
-添加 AI 来源、修改代理都要你自己在 **设置** 里操作，Halo 帮不上。来源加好以后，打开 **操作 Halo**，就可以对 Halo 说「这个对话换成公司网关的模型」，让它在已有来源之间切换，见 [模型与账号](/features/models)。
+添加 AI 来源、修改代理都要你自己在 **设置** 里操作，Halo 帮不上。来源加好以后，就可以对 Halo 说「这个对话换成公司网关的模型」，让它在已有来源之间切换，见 [模型与账号](/features/models)。
 
 ## 开始之前 {#before-you-start}
 
@@ -148,7 +148,7 @@ ai-gateway.example.com, .corp.example.com, 10.0.0.0/8
 
 ## 没有外网时能用什么 {#offline}
 
-内网有可用的模型网关时，Halo 的大部分功能不需要外网。下面是 3.0.4 的情况：
+内网有可用的模型网关时，Halo 的大部分功能不需要外网。
 
 | 功能 | 没有外网时 |
 |---|---|
@@ -165,11 +165,11 @@ ai-gateway.example.com, .corp.example.com, 10.0.0.0/8
 
 ## 共用 ~/.claude 时的配置覆盖 {#claude-cli-overrides}
 
-这一节只影响 Claude Code 引擎（默认引擎）。
+先核对实际使用的[引擎](/features/agent-engines)。默认使用 Halo SDK；只有使用 Claude Code 时才按下面的步骤排查。使用 Halo SDK 时，先检查当前选中的来源、模型，以及[负载均衡](/features/load-balancing)组里有哪些来源。
 
 Claude Code 引擎会读取配置目录里的 `settings.json`，也会读取工作区文件夹里的 `.claude/settings.json`。如果这些文件的 `env` 里设置了 API 地址或 Key，它们可能盖过 Halo 选好的来源：测试连接正常，聊天却连到别的服务或报错。
 
-配置目录在 **设置 › 高级 › Claude CLI 集成 › 配置目录**：
+配置目录在 **设置 › 高级 › Claude Code 兼容性 › 配置目录**：
 
 | 选项 | 读哪里 | 说明 |
 |---|---|---|
@@ -177,7 +177,7 @@ Claude Code 引擎会读取配置目录里的 `settings.json`，也会读取工�
 | **Claude CLI 默认** | `~/.claude`，和单独安装的 Claude CLI 共用 | 标记 **高风险**、**不推荐**。确认对话框「高风险：共享配置」写明：「如果您的独立 Claude CLI 配置了自定义 API 密钥或端点，它将优先于您在 Halo 中选择的模型，这可能会导致聊天功能异常。」点 **使用共享配置** 才会切换 |
 | **自定义路径** | 你指定的目录 | 同样会读取其中的 `settings.json` |
 
-改完点 **应用**，看到「已保存。重启任何活跃的对话以应用。」后，重新开始正在进行的会话。面板上的「当前生效路径：」显示 Halo 实际在用的目录。各选项的完整说明见 [Claude CLI 集成](/features/settings#claude-cli-integration)，目录位置见 [数据与配置位置](/advanced/config-paths)。
+改完点 **应用**，看到「已保存。重启任何活跃的对话以应用。」后，重新开始正在进行的会话。面板上的「当前生效路径：」显示 Halo 实际在用的目录。各选项的完整说明见 [Claude Code 兼容性](/features/settings#claude-cli-integration)，目录位置见 [数据与配置位置](/advanced/config-paths)。
 
 要用公司网关，又必须选 **Claude CLI 默认** 时，先把 `~/.claude/settings.json` 里 `env` 中的 API 地址和 Key 去掉，让 Halo 的 AI 来源生效。
 

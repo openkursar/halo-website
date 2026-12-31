@@ -61,8 +61,8 @@ export function sidebar(locale: Locale): DefaultTheme.SidebarMulti {
 }
 
 const NAV_LABELS = {
-  zh: { changelog: '更新日志', download: '下载 Halo' },
-  en: { changelog: 'Changelog', download: 'Download Halo' },
+  zh: { releases: '版本', changelog: '更新日志', download: '下载 Halo' },
+  en: { releases: 'Releases', changelog: 'Changelog', download: 'Download Halo' },
 }
 
 const ACTIVE_MATCH: Record<string, string> = {
@@ -89,7 +89,7 @@ export function nav(locale: Locale): DefaultTheme.NavItem[] {
     if (link) items.push({ text: s[locale], link, activeMatch: `^${p}${ACTIVE_MATCH[s.id]}` })
   }
   const version: DefaultTheme.NavItemWithChildren = {
-    text: `v${facts.version}`,
+    text: NAV_LABELS[locale].releases,
     items: [
       ...(exists('guide/changelog', locale) ? [{ text: NAV_LABELS[locale].changelog, link: `${p}guide/changelog` }] : []),
       ...(isInternal ? [] : [{ text: NAV_LABELS[locale].download, link: facts.landingDownload }]),

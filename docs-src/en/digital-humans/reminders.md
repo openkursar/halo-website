@@ -38,7 +38,8 @@ The Digital Human replied with the reminder time, and the reminder is listed und
 
 ## See and cancel reminders {#manage}
 
-- Open the Digital Human, switch to **Capabilities and settings**, and find **Reminders** under **Trigger**. Each one shows what it says, when, which chat it was set in, and who asked. Click **Cancel this reminder** to delete it.
+- For this conversation only, click **Reminders** in the chat to see what's coming up and when. To stop a reminder, select its stop control and confirm. To bring it back, ask the Digital Human again.
+- For all of this Digital Human's reminders, open **Capabilities and settings › Trigger › Reminders**. Each one shows what it says, when, which chat it was set in, and who asked. Click **Cancel this reminder** to delete it.
 - Or ask in the chat where you set it: "Which reminders have I set?", "Cancel tomorrow's reminder."
 
 ![The Reminders list in a Digital Human's Trigger settings: one reminder at 08:30 on Mondays, showing the next time and the main chat, with a cancel button on the right](/images/digital-humans/reminders/reminders-list.en.webp)

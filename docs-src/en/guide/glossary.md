@@ -86,7 +86,7 @@ A relay you deploy yourself so computers on different networks can join one team
 
 ## Capabilities {#capabilities}
 
-Per-conversation switches in the composer ＋. The AI can ask you to turn one on but cannot turn it on itself.
+In a workspace conversation, select ＋ next to the message box to see what the AI can do. It uses built-in capabilities such as Web Control and Team Collaboration as needed. Choose what a Digital Human can use in its own settings.
 
 - Chinese: 能力
 - In the app: "Capabilities", "Web Control", "AI Terminal", "Text Recognition", "Operate Halo", "Team Collaboration"
@@ -114,6 +114,14 @@ An external tool server connected through the Model Context Protocol.
 
 - Chinese: MCP 服务器
 - In the app: "MCP"
+- More: [MCP servers](/en/features/mcp)
+
+## Tool loading {#tool-loading}
+
+When Halo SDK reads detailed descriptions of MCP tools. The default is Always loaded. With On demand, the AI sees a service description first and looks up individual tools as needed. This doesn’t change the connection or tool permissions.
+
+- Chinese: 工具加载
+- In the app: "Halo SDK tool loading", "Always loaded", "On demand", "Capability description"
 - More: [MCP servers](/en/features/mcp)
 
 ## Knowledge base {#knowledge-base}
@@ -281,6 +289,30 @@ An AI source is one account or key; each offers models; the model is chosen per 
 - In the app: "AI Model", "Configure AI Source", "Manage AI Provider", "Switch model"
 - More: [Models and accounts](/en/features/models)
 
+## Load-balancing group {#load-balancing-group}
+
+A set of models Halo can try in order or spread new conversations across. If a service fails or runs out of quota, Halo tries another model in the group. This can change which provider receives your conversation and what you pay.
+
+- Chinese: 负载均衡组
+- In the app: "Create Load-Balancing Group", "Use in order", "Spread across accounts"
+- More: [Load balancing](/en/features/load-balancing)
+
+## Model assignments {#model-assignments}
+
+How new subagents get their models. By default they use the model of the agent that delegated the work. You can let the AI choose based on the purposes you describe. The main conversation keeps its model.
+
+- Chinese: 模型分配
+- In the app: "Configure model assignments", "Inherit parent Agent", "AI selects by task"
+- More: [Multi-model collaboration](/en/features/multi-model)
+
+## Image generation {#image-generation}
+
+Ask Halo to create an image from a description or edit an existing one. You can configure the image model separately. Removing an image source leaves your chat accounts connected.
+
+- Chinese: 图片生成
+- In the app: "Image generation", "Add image source", "Image model"
+- More: [Generate and edit images](/en/features/image-generation)
+
 ## Deep Thinking {#deep-thinking}
 
 How much the model reasons before answering, from Off to Max, set per conversation.
@@ -299,7 +331,7 @@ The allowance left, shown only when the provider reports it.
 
 ## Agent engine {#agent-engine}
 
-The runtime that drives the AI's work: Claude Code SDK by default, plus Halo SDK, Codex SDK and DeepSeek dsh (the last three are experimental).
+The software that carries out a model’s instructions, such as reading files or running commands. Halo SDK is the default. Other options include Claude Code, Codex and DeepSeek dsh. Changing the default affects only new conversations and tasks.
 
 - Chinese: Agent 引擎
 - In the app: "AI Agent Engine"
@@ -315,7 +347,7 @@ Open your Halo from a phone or another device, on your network or over the inter
 
 ## Operate Halo {#operate-halo}
 
-A capability that lets the AI change settings and manage workspaces and Digital Humans through Halo's own API.
+Lets the AI use Halo’s own API to change settings and manage workspaces and Digital Humans. In a workspace conversation, try “Create a Digital Human that writes my weekly report.”
 
 - Chinese: 操作 Halo
 - In the app: "Operate Halo"

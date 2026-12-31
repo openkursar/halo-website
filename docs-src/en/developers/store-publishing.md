@@ -12,7 +12,8 @@ Publish a Digital Human or skill you built to the Store so others can install it
 ## Before you start {#before-you-start}
 
 - A Digital Human or skill that is installed and works the way you want. You can also publish a file directly: `.zip`, `.dhpkg`, `.yaml` or a folder for a Digital Human; `.md`, `.zip` or a folder for a skill.
-- No API keys, tokens or other secrets in the Digital Human's system prompt or the skill's files: the pre-flight checks block them.
+- Check prompts, default settings, scripts and attachments for API keys, tokens and webhook secrets. Remove them yourself: pre-flight checks recognize only some formats.
+- List every non-built-in skill the Digital Human uses in `requires.skills`, including personal skill folders. A skill your workspace can find may not be available to the recipient. Import the package in a clean workspace and check that scripts and templates open.
 
 ::: info Builds can differ
 The **Publish App** button appears in the Store only when this Halo build has a publish target. Where a submission goes also depends on the build; see [where it goes](#targets). A Halo provided by your company may show different options.

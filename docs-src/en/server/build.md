@@ -30,7 +30,7 @@ It runs, in order:
 1. **Switches to the server profile**: temporarily uses `server.product.json` (brand-neutral, API-key sign-in only, because OAuth cannot complete headless). On exit, whether it succeeded, failed or was interrupted, it restores `product.json`, leaving the working tree unchanged.
 2. **Prepares Linux native dependencies** and builds the app (`electron-vite`).
 3. **Cross-builds the linux-x64 headless app** (`electron-builder --linux dir --x64`).
-4. **Compresses and splits**: packs the output as `tar.gz`, splits it into parts under 90 MB in `deploy/server/bundle/` (so it fits in a git repository) and checks the size of the rejoined parts.
+4. **Compresses and splits**: packs the output as `tar.gz`, splits it into parts of up to 90 MiB by default in `deploy/server/bundle/` (so it fits in a git repository) and checks the size of the rejoined parts.
 
 The output goes to `deploy/server/` by default. To write it elsewhere (your own deployment repository, for example), run `bash scripts/build-server-halo.sh /path/to/dir`; that folder needs a `Dockerfile` (copy it from `deploy/server/`).
 
@@ -40,16 +40,16 @@ Once the bundle exists, build and run the image as in the [Halo Server quickstar
 
 ```bash
 docker build -t halo-server deploy/server
-docker run -d -p 8080:8080 -e HALO_REMOTE_PASSWORD=<YOUR_ACCESS_PASSWORD> halo-server
+docker run -d -p 127.0.0.1:8080:8080 -e HALO_REMOTE_PASSWORD halo-server
 ```
 
-Replace `<YOUR_ACCESS_PASSWORD>` with a random password of 8–64 characters.
+Export `HALO_REMOTE_PASSWORD` as a random 8–64 character password before running the container. This example only checks local startup. For model configuration and persistence, use the [quickstart](/en/server/#run).
 
 `deploy/server/bundle/` is not committed to the Halo repository. If you keep your own deployment repository (for example so a function platform can build from git), commit the files of `deploy/server/` together with `bundle/` there.
 
 ## Customize {#customize}
 
-The `server.product.json` used for the build is brand-neutral by default. To change the brand name, data folder, built-in provider and more, edit that file; `product.schema.json` explains each field. Fuller enterprise customization (branding, single sign-on, security policy) is described in the enterprise deployment guide in the Halo repository (`docs/enterprise-deployment.md`).
+The build checks `SERVER_PRODUCT` first, then `halo-local/server.product.json`, then the repository's `server.product.json`. Customize a separate copy using `product.schema.json`. Check `activating server profile` in the build log to identify the selected file. The build verifies the packaged profile and the worker launch files when Halo SDK is present. Fuller enterprise customization (branding, single sign-on, security policy) is described in the enterprise deployment guide in the Halo repository (`docs/enterprise-deployment.md`).
 
 ## How it works {#how-it-works}
 
@@ -73,11 +73,9 @@ Halo Server is the same application as desktop Halo, in a different runtime shap
              your network and API callers
 ```
 
-**Headless launch**: in server mode (`HALO_SERVER_MODE=1`) the main process starts headless with these flags and opens no window:
+**Virtual display**: no desktop session is required. The entrypoint starts Xvfb (`:99`, `1920x1080x24` by default), then launches Halo with `--ozone-platform=x11 --disable-gpu --disable-dev-shm-usage`. The built-in browser uses that display. If the logs show `starting Xvfb` but not `Xvfb ready`, check that `/tmp` is writable and the display number is free. If Xvfb exits, Halo stops too.
 
-```text
---ozone-platform=headless --no-sandbox --disable-gpu --disable-dev-shm-usage
-```
+**Isolation**: the entrypoint adds `--no-sandbox` when running as root. Don't use a privileged container or mount the Docker socket or the host's home directory. Mount only the data directory the service needs.
 
 **Path prefix**: platforms usually serve the app under a path prefix, such as `/fc-xxxx/`. The web app adapts to the prefix by itself; when calling the API, use the prefixed address the platform gives you as the base URL.
 

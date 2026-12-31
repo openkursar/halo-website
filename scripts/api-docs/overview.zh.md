@@ -11,7 +11,7 @@ editLink: false
 
 Halo 提供一套 HTTP API 和 WebSocket 事件流。Halo 的远程网页版和安卓客户端用的就是这套接口，所以脚本或后台服务能做到你在应用里做的大部分事：管理工作区和会话，运行数字人和团队并与之对话，管理知识库、消息通道和商店，以及操作终端。
 
-本参考由 Halo {{appVersion}} 生成，收录 {{documentedCount}} 个操作。Halo 自己的客户端还会用到另外 {{internalCount}} 个端点，它们不在本参考之列，也不是稳定的契约，任何版本都可能修改或移除，且不另行通知。
+本参考由 Halo 的接口定义生成，收录 {{documentedCount}} 个操作。Halo 自己的客户端还会用到另外 {{internalCount}} 个端点，它们不在本参考之列，也不是稳定的契约，任何版本都可能修改或移除，且不另行通知。
 
 第一次用这套 API？先跟着[快速上手](/developers/quickstart)发出第一个请求。
 
@@ -30,7 +30,7 @@ Halo 提供一套 HTTP API 和 WebSocket 事件流。Halo 的远程网页版和�
 
 ## 鉴权 {#authentication}
 
-`/api/` 下的每个请求都要以 Bearer 令牌的形式带上访问密码：
+直连时，需要鉴权的请求用访问密码作为 Bearer 令牌。通过中继连接时，请[先登录](#lockout)，再用返回的 `session` 代替密码：
 
 ```http
 Authorization: Bearer <ACCESS_PASSWORD>
@@ -38,8 +38,8 @@ Authorization: Bearer <ACCESS_PASSWORD>
 
 `<ACCESS_PASSWORD>` 是：
 
-- Halo 桌面版：**设置 › 远程访问** 中的 **访问密码**。Halo 默认生成 12 位密码；想换成自己的密码，点它旁边的 **编辑**（8–64 位，需包含大写字母、小写字母和数字）。修改后，使用旧密码的请求会立即被拒绝。改完请重启 Halo，已经建立的连接也会一并断开。
-- Halo Server：环境变量 `HALO_REMOTE_PASSWORD` 的值。请自己设置一个 8–64 位的密码，登录页不接受更短的密码，不要依赖默认值。见 [Halo Server 配置](/server/configuration)。
+- Halo 桌面版：**设置 › 远程访问** 中的 **访问密码**。Halo 默认生成 12 位密码；想换成自己的密码，点它旁边的 **编辑**（8–64 位，需包含大写字母、小写字母和数字）。修改后远程连接断开，旧密码立即失效。
+- Halo Server：服务器配置的访问密码。如果没有保存有效密码，启动前必须设置环境变量 `HALO_REMOTE_PASSWORD`。请使用 8–64 位密码。见 [Halo Server 配置](/server/configuration)。
 
 ::: danger 访问密码就是管理员密码
 访问密码可以完全控制这台 Halo，包括它的文件、终端和 AI。请像对待管理员密码一样对待它：只放在服务端，不要写进网页、代码仓库或日志。
@@ -51,14 +51,17 @@ Authorization: Bearer <ACCESS_PASSWORD>
 
 ### 校验密码与锁定 {#lockout}
 
-向 `POST /api/remote/login` 发送 `{"token":"<ACCESS_PASSWORD>"}`，密码正确时返回 `{"success":true}`。它不会建立会话，之后的每个请求仍要带请求头。
+向 `POST /api/remote/login` 发送 `{"token":"<ACCESS_PASSWORD>"}`，请求头设为 `Content-Type: application/json`。根据返回值决定下一步使用哪个凭据：
 
-发往这个端点和 WebSocket 登录的错误密码会被限流：同一 IP 在 5 分钟内失败 5 次，这个 IP 锁定 15 分钟；1 小时内累计失败 10 次（不论来自哪些 IP），所有人的登录锁定 30 分钟。被锁定的请求返回 `429`，带以秒为单位的 `Retry-After` 响应头和 `"code": "LOCKED"`。带请求头的普通请求不受限流影响，令牌错误时返回 `401`。
+- 直连：返回 `{"success":true}`，只校验密码，不建立会话。每次请求继续用访问密码。
+- 中继：返回 `{"success":true,"session":"…"}`。把示例中的 `HALO_TOKEN` 设为 `session` 的值，HTTP 请求和 WebSocket 鉴权都用它。失效后重新登录。
+
+发往这个端点和直连 WebSocket 登录的错误密码会被限流：同一 IP 在 5 分钟内失败 5 次，这个 IP 锁定 15 分钟；1 小时内累计失败 10 次（不论来自哪些 IP），所有人的登录锁定 30 分钟。被锁定的请求返回 `429`，带以秒为单位的 `Retry-After` 响应头和 `"code": "LOCKED"`。带请求头的普通请求不受限流影响，令牌错误时返回 `401`。
 
 ## 请求 {#requests}
 
-- 发送 JSON，并带上 `Content-Type: application/json`。JSON 请求体上限 100 KB。
-- ID 都是 UUID，少数固定 ID 除外，例如 Halo 工作区的 `halo-temp`。
+- 发送 JSON，并带上 `Content-Type: application/json`。JSON 请求体默认上限为 100 KiB。聊天请求对附件另有限制，`/api/skills/` 的 JSON 请求体上限为 48 MiB。文件和包本身的大小限制仍然适用。
+- 原样使用 Halo 返回的 ID，不要假设它们都是 UUID。例如 Halo 工作区的 ID 固定为 `halo-temp`，技能副本也有自己的标识格式。
 - 本参考中路径参数写作 `:name`，调用时把整段替换成实际值。
 - 路径中没有版本前缀。
 
@@ -100,15 +103,15 @@ API 允许任意来源的跨域请求，方法限于 `GET`、`POST`、`PUT`、`D
 
 ## 无法撤销的操作 {#destructive}
 
-会修改或删除已有数据的操作都带有标记。**不可撤销** 的操作删除后无法恢复，也不会进入回收站，调用前请先征得用户确认。**可撤销** 的操作改动之后还能改回来。
+会修改或删除已有数据的操作都带有标记。Halo 无法撤销标为 **不可撤销** 的操作，调用前请先向用户确认目标和影响。**可撤销** 的操作改动之后还能改回来。
 
 ## Halo 助手也在用这套 API {#assistant}
 
-开启 **操作 Halo** 能力后，Halo 自己的助手会调用这套 API 替用户操作 Halo。它经由本机上一个独立的监听端口、使用单独的令牌，只能调用标有 **助手可调用** 的操作，读到的响应中密钥类字段会被遮盖。没有这个标记的操作留给用户在应用里完成，或者由你通过这套 API 完成。
+主人的工作区助手和数字人默认可以通过这套 API 操作 Halo，无需手动开启。外部发送者和临时团队成员不会因此获得权限。助手经由本机上一个独立的监听端口、使用单独的令牌，只能调用标有 **助手可调用** 的操作，读到的响应中密钥类字段会被遮盖。没有这个标记的操作留给用户在应用里完成，或者由你通过这套 API 完成。
 
 ## 稳定性 {#stability}
 
-- API 没有版本号。本参考对应 Halo {{appVersion}}，每次发版都会重新生成。可以用 [`GET /api/system/version`](/developers/api/settings#get-api-system-version) 查询运行中的 Halo 版本；`/api/remote/status` 返回的 `version` 固定为 `1.0.0`，不随版本变化。
+- API 没有版本号。本参考在每次发版时重新生成。可以用 [`GET /api/system/version`](/developers/api/settings#get-api-system-version) 查询运行中的 Halo 版本；`/api/remote/status` 返回的 `version` 固定为 `1.0.0`，不随版本变化。
 - 操作和响应字段可能在版本之间变化。升级集成所依赖的 Halo 之前，请先查看[更新日志](/guide/changelog)。
 
 ## 分组 {#groups}

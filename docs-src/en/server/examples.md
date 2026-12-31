@@ -11,7 +11,7 @@ This page has end-to-end examples you can copy. The overall flow and its constra
 
 Placeholders used below:
 
-- `$HALO_URL`, `$HALO_TOKEN`: the base URL and access password, set as in the [quickstart](/en/developers/quickstart#set-variables). The base URL is `http://<HOST>:8080` for a direct connection, or `https://<HOST>/<PATH_PREFIX>` behind a reverse proxy.
+- `$HALO_URL`, `$HALO_TOKEN`: the base URL and access password, set as in the [quickstart](/en/developers/quickstart#set-variables). The base URL is `http://127.0.0.1:8080` for a direct connection, or `https://<HOST>/<PATH_PREFIX>` behind a reverse proxy.
 - `<APP_ID>`: the Digital Human's id.
 - `<SPACE_ID>`: the id of the Digital Human's workspace.
 
@@ -83,20 +83,26 @@ Output:
 
 ### 4a. Get the reply by polling {#polling}
 
+`chat/send` acknowledges the request. This example assumes a single request on a new thread. In production, set a timeout and stop polling on authentication or request errors. `isGenerating: false` alone doesn't prove that this request succeeded. On a reused thread, check for the current user message and a new reply after it before returning anything to the user.
+
 ```bash
 THREAD='app-chat:<APP_ID>:http:direct:user-12345'
 
-# Wait until this thread stops generating, doubling the interval each time
-delay=2
-until curl -s "$HALO_URL/api/apps/<APP_ID>/chat/status?conversationId=$THREAD" \
-    -H "Authorization: Bearer $HALO_TOKEN" | grep -q '"isGenerating":false'; do
-  sleep "$delay"
-  delay=$((delay * 2))
-done
-
-# Read the transcript; the last assistant message is the reply
-curl -s "$HALO_URL/api/apps/<APP_ID>/chat/messages?conversationId=$THREAD" \
-  -H "Authorization: Bearer $HALO_TOKEN"
+# One new request only. Stop on a failed status check or timeout.
+(
+  for delay in 2 4 8 10 10 10 10 10; do
+    sleep "$delay"
+    status=$(curl -fsS --max-time 10 -G "$HALO_URL/api/apps/<APP_ID>/chat/status" \
+      --data-urlencode "conversationId=$THREAD" -H "Authorization: Bearer $HALO_TOKEN") || exit 1
+    if grep -Eq '"isGenerating"[[:space:]]*:[[:space:]]*false' <<<"$status"; then
+      curl -fsS --max-time 10 -G "$HALO_URL/api/apps/<APP_ID>/chat/messages" \
+        --data-urlencode "conversationId=$THREAD" -H "Authorization: Bearer $HALO_TOKEN"
+      exit $?
+    fi
+  done
+  echo 'Timed out waiting for the reply' >&2
+  exit 1
+)
 ```
 
 Output (shortened):
@@ -110,7 +116,7 @@ Output (shortened):
 
 ### 4b. Get the reply over the WebSocket {#websocket}
 
-With any WebSocket client (the command-line tool `websocat`, for example), connect to `ws://<HOST>:8080/ws`, send these two frames, and then call `chat/send` from step 3:
+With any WebSocket client (the command-line tool `websocat`, for example), connect to `ws://127.0.0.1:8080/ws`, send these two frames, and then call `chat/send` from step 3:
 
 ```json
 {"type":"auth","payload":{"token":"<YOUR_ACCESS_PASSWORD>"}}

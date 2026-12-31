@@ -8,7 +8,7 @@ related: [developers/quickstart, developers/api/, server/, developers/digital-hu
 
 # Developers
 
-Everything Halo does in its window, your own code can do too. This section covers calling Halo from scripts and services, running it as a server, building Digital Humans and skills, and sharing what you build.
+Send work to Halo over HTTP and follow progress and results over WebSocket. This section covers calling Halo from scripts and services, running it as a server, building Digital Humans and skills, and sharing what you build.
 
 ## Where to start {#start}
 
@@ -23,7 +23,7 @@ Everything Halo does in its window, your own code can do too. This section cover
 
 ## Call Halo {#api}
 
-Halo answers HTTP requests and streams its progress over a WebSocket, on the desktop while **Settings › Remote Access** is on, and always on Halo Server. Every API call except sign-in and the status check carries the access password, which grants full control of that Halo.
+Halo answers HTTP requests and streams its progress over a WebSocket, on the desktop while **Settings › Remote Access** is on, and always on Halo Server. Authenticate with the access password for direct connections or the session token returned at login for relay connections. Protect both: either can give full control of Halo.
 
 - [HTTP API overview](/en/developers/api/): base URL, authentication, errors, and the operations by group
 - [WebSocket events](/en/developers/api/websocket): follow replies and status as they happen

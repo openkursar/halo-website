@@ -37,8 +37,8 @@ oa-approval-agent/
 
 打开 `spec.yaml`，重点看五部分：
 
-- **`requires.skills`** 把三个脚本声明为随包技能，它们会和数字人一起安装到它工作区的 `.claude/skills/` 下，提示词里 `browser_run` 调用的就是这些路径。
-- **`system_prompt`** 是一套操作流程：先列出禁止事项，再列出编号步骤。每一步都写明确切的调用，例如 `browser_run({ file: ".claude/skills/oa-todo-list/index.js", params: { pageSize: 30 } })`，以及失败时怎么办。最后一步用 `report_to_user` 汇报。
+- **`requires.skills`** 声明了三个随包技能。导入数字人时，Halo 会把它们安装到工作区的 `.agents/skills/` 目录下。
+- **`system_prompt`** 是一套操作流程：先列出禁止事项，再列出编号步骤。每一步都写明确切的调用，例如 `browser_run({ file: ".agents/skills/oa-todo-list/index.js", params: { pageSize: 30 } })`，以及失败时怎么办。最后一步用 `report_to_user` 汇报。
 - **`config_schema`** 是设置表单。`auto_approve` 是默认 `false` 的 `boolean`，所以在你打开它之前，数字人只汇报、不操作。`max_approvals_per_run` 限制一次运行最多处理多少项。
 - **`memory_schema`** 记录 `processed_todos`，保证同一项不会被处理两次，还记录上次运行时间和累计数量。
 - **`browser_login`** 写明系统的地址，Halo 会请你在那里登录。
@@ -107,7 +107,7 @@ async (params) => {
 | 现象 | 怎么做 |
 |---|---|
 | 报告说 OA 登录已过期（HTTP 401） | 用 **打开并登录** 重新登录。会话会在系统那边过期 |
-| `Path not allowed` | 脚本不在工作区或它的 `.claude/skills/` 文件夹里。请用 **创建数字人 › 导入** 安装这个包，技能才会放进工作区 |
+| `Path not allowed` | 检查脚本是否在工作区或[允许的技能目录](/developers/digital-humans/production#script-location)内。请用 **创建数字人 › 导入** 安装这个包，技能才会放进工作区 |
 | 数字人不自己运行 | 检查 `subscriptions`（示例按 `every: "30m"` 运行），并确认它没有被暂停。它还有未回答的提问时（比如请你重新登录），定时运行也会被跳过：在 **工作动态** 里回答它 |
 | 同一项被处理了两次 | 最后一步必须在汇报之前把处理过的 id 写进记忆 |
 

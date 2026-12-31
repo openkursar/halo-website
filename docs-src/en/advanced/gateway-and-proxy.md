@@ -8,7 +8,7 @@ related: [features/models, getting-started/api-keys, features/settings, advanced
 
 # Model gateway and proxy
 
-You add AI sources and change the proxy yourself in **Settings**; Halo can't do these for you. Once a source exists, turn on **Operate Halo** and you can say "switch this conversation to the company gateway model" to have Halo move between existing sources. See [Models and accounts](/en/features/models).
+You add AI sources and change the proxy yourself in **Settings**; Halo can't do these for you. Once a source exists, you can say "switch this conversation to the company gateway model" to have Halo move between existing sources. See [Models and accounts](/en/features/models).
 
 ## Before you start {#before-you-start}
 
@@ -146,7 +146,7 @@ Web search runs on the AI Browser's network in the background, so it follows the
 
 ## What works without internet access {#offline}
 
-With a model gateway reachable on the company network, most of Halo needs no internet access. As of 3.0.4:
+With a model gateway reachable on the company network, most of Halo needs no internet access.
 
 | Feature | Without internet access |
 |---|---|
@@ -163,11 +163,11 @@ With a model gateway reachable on the company network, most of Halo needs no int
 
 ## Overrides from a shared ~/.claude {#claude-cli-overrides}
 
-This section applies only to the Claude Code engine (the default engine).
+Check which [engine](/en/features/agent-engines) is running first. Halo SDK is the default. Follow the steps below only for Claude Code. For Halo SDK, check the selected source, model and any sources in the [load balancing](/en/features/load-balancing) group.
 
 The Claude Code engine reads `settings.json` in its config directory, and `.claude/settings.json` in the workspace folder. If the `env` block of those files sets an API address or key, it can take priority over the source chosen in Halo: the connection test passes, but chats reach another service or fail.
 
-The config directory is set in **Settings › Advanced › Claude CLI Integration › Config Directory**:
+The config directory is set in **Settings › Advanced › Claude Code compatibility › Config Directory**:
 
 | Option | Reads from | Notes |
 |---|---|---|
@@ -175,7 +175,7 @@ The config directory is set in **Settings › Advanced › Claude CLI Integratio
 | **Claude CLI Default** | `~/.claude`, shared with a standalone Claude CLI | Tagged **High Risk** and **Not Recommended**. The confirmation "High Risk: Shared Config" says: "If your standalone Claude CLI has a custom API key or endpoint configured, it will take priority over the model selected in Halo, which may break chat". It switches only after **Use Shared Config** |
 | **Custom Path** | A directory you choose | Its `settings.json` is read too |
 
-Click **Apply**. After "Saved. Restart any active conversation to apply.", restart the conversations in progress. "Current effective path:" on the panel shows the directory Halo actually uses. All options are described in [Claude CLI Integration](/en/features/settings#claude-cli-integration); folder locations are in [Where Halo keeps your data](/en/advanced/config-paths).
+Click **Apply**. After "Saved. Restart any active conversation to apply.", restart the conversations in progress. "Current effective path:" on the panel shows the directory Halo actually uses. All options are described in [Claude Code compatibility](/en/features/settings#claude-cli-integration); folder locations are in [Where Halo keeps your data](/en/advanced/config-paths).
 
 If you need the company gateway and must keep **Claude CLI Default**, remove the API address and key from `env` in `~/.claude/settings.json` so Halo's AI source takes effect.
 

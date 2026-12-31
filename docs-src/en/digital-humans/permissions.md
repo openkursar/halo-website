@@ -80,7 +80,7 @@ Choosing **Any command** first asks "Allow any command?": "Guests will be able t
 
 When the Digital Human needs a decision, it messages the owner privately. The owner can just reply in that direct chat, or answer in Halo. When work a team took on from a group chat gets stuck, that group is told: "「…」的这项工作在等主人决定。主人可以直接回复机器人的私聊，或在 Halo 里回答。" (the work is waiting for the owner, who can reply to the bot privately or answer in Halo). Guests can't answer.
 
-With Permission Control off, questions go to direct-chat contacts that have **Auto-sync run result** on.
+With Permission Control off, questions go to this bot's direct chats with **Send scheduled task results here** selected. Choose trusted recipients only: they also receive [automatically forwarded results](/en/digital-humans/notifications#auto-sync), including results from manual tests.
 
 ## Requests from colleagues' computers {#teammates}
 

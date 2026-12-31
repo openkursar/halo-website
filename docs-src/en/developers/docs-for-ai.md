@@ -82,7 +82,7 @@ Each time the docs are published, plain-text copies of the pages on this site ar
 
 - The entry point is `docs/index.md`. Chinese pages are under `docs/zh/`, English pages under `docs/en/`.
 - In the copies, links to other pages point into the mirror and screenshots are replaced by their descriptions, so the AI can keep reading.
-- The generated HTTP API reference is not mirrored. With **Operate Halo** on, Halo's AI calls those operations through its own API manual.
+- The generated HTTP API reference is not mirrored. Halo's assistant uses its own API manual to look up the operations available in the current session.
 - The mirror exists only on the documentation site, not in the offline copy that ships with the app.
 
 ## Pointing other AI tools at Halo's docs {#other-ai-tools}
@@ -93,5 +93,5 @@ Each time the docs are published, plain-text copies of the pages on this site ar
 
 ## Related pages {#related}
 
-- [Let the AI operate Halo](/en/features/operate-halo): what the AI can change for you once Operate Halo is on.
+- [Let the AI operate Halo](/en/features/operate-halo): what the AI can change for you and what you must do yourself.
 - [HTTP API overview](/en/developers/api/): call Halo from your own scripts and services.

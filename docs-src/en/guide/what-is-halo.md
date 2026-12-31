@@ -1,6 +1,6 @@
 ---
-title: "What is Halo: open-source Claude Code desktop app"
-description: "Halo is a free, open-source AI desktop app that puts Claude Code's agent power in an interface anyone can use: documents, websites and Digital Humans."
+title: "What is Halo? An open-source AI desktop app"
+description: "Write documents, use websites and edit code with your AI account. Schedule work or contact Digital Humans on WeCom, Feishu or WeChat."
 type: explanation
 audience: [all]
 related: [getting-started/install, digital-humans/overview, guide/from-claude-code, advanced/security]
@@ -16,7 +16,7 @@ Halo checks its own official documentation and suggests examples you can say as 
 
 ## In one sentence {#in-one-sentence}
 
-You describe a task the way you'd say it, and Halo gets it done on your computer: writing documents, tidying spreadsheets, working in websites, changing code. Repetitive work can go to Digital Humans, which work on a schedule, take requests in WeCom, Feishu or WeChat, and can team up to split a bigger job.
+Describe a task in plain language and Halo gets to work on your computer, whether you need a document written, a spreadsheet cleaned up, a form filled in or code changed. For recurring work, Digital Humans can run on a schedule, take requests in WeCom, Feishu or WeChat, and share a larger task as a team.
 
 ## What it can do for you {#what-it-does}
 
@@ -24,7 +24,7 @@ You describe a task the way you'd say it, and Halo gets it done on your computer
 |---|---|---|
 | An office user | Make Word, Excel, PowerPoint and PDF files from one sentence; tidy files; have the AI open websites to look things up or fill in forms | [Get started](/en/getting-started/) |
 | Someone who wants the AI to work on its own | Create Digital Humans that summarize, check and report on a schedule; connect WeCom, Feishu and WeChat; form teams | [Digital Humans overview](/en/digital-humans/overview) |
-| A developer | Claude Code's full agent power, plus file previews, Changes and code review, a terminal (macOS and Windows), skills and MCP | [Coming from Claude Code or Codex](/en/guide/from-claude-code) |
+| A developer | Edit project files, run tests and review changes. Use the AI Terminal (macOS, Windows and Linux x64), skills and MCP | [Coming from Claude Code or Codex](/en/guide/from-claude-code) |
 | An IT admin | Remote Access, a phone client, the headless Halo Server, a Federation Gateway for teams across networks, a private store | [For IT and admins](/en/advanced/) |
 
 More examples in [Use cases](/en/use-cases/).
@@ -33,7 +33,7 @@ More examples in [Use cases](/en/use-cases/).
 
 - **It runs on your computer**: macOS 12 or later, 64-bit Windows and 64-bit Linux. You can also reach your computer remotely from a browser or the Android app; see [Remote Access](/en/features/remote-access).
 - **It uses the AI model you choose**: sign in with a Claude, ChatGPT, GitHub Copilot, Tencent or Kiro account, or enter an API key; see [Connect an AI model](/en/getting-started/setup-ai). Halo itself is free; model costs are charged by the platform behind your account or key.
-- **It works through the Claude Code engine by default**: reading and writing files, running commands, driving the [AI Browser](/en/features/ai-browser), and using [skills](/en/features/skills) and [MCP](/en/features/mcp). A few experimental engines are available in Settings; see [Agent engines](/en/features/agent-engines).
+- **Halo SDK is the default engine.** You don’t need to install Claude Code. Try “Open the supplier’s website and put the latest prices in a spreadsheet.” Halo can use the [AI Browser](/en/features/ai-browser) and [skills](/en/features/skills) as needed, without asking you to turn on Web Control first. Connect other tools through [MCP](/en/features/mcp).
 - **Digital Humans run in the background on a schedule**: while Halo is running and the computer is awake, they start on time; see [Keep Digital Humans running](/en/digital-humans/keep-running).
 
 ## Where your data is {#data}
@@ -42,11 +42,13 @@ Conversations, files, Digital Humans and their memories are stored on your compu
 
 ## How it relates to Claude Code {#claude-code}
 
-Halo is built on Claude Code's agent capabilities: most of what the command line can do, you can hand to Halo in plain words. On top of that, Halo adds visual files and previews, the Changes view, Remote Access, Digital Humans and teams. If you already use Claude Code or Codex, see [Coming from Claude Code or Codex](/en/guide/from-claude-code).
+Halo began as a desktop interface for Claude Code. Today, Claude Code is one of several [agent engines](/en/features/agent-engines). The desktop app can connect to your local Claude Code or Codex installation, or you can use the built-in Halo SDK. Changing the default affects new conversations and tasks. Existing conversations keep their original engine.
+
+To keep using your projects and tools, see [Coming from Claude Code or Codex](/en/guide/from-claude-code).
 
 ## The name {#name}
 
-Halo is pronounced `/ˈheɪləʊ/`, like "hello".
+Halo is pronounced `/ˈheɪləʊ/` (“HAY-loh”).
 
 <!-- public:start -->
 ## Open source {#open-source}

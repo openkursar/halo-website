@@ -8,12 +8,15 @@ related: [troubleshooting/common-errors, troubleshooting/install, troubleshootin
 
 # Help center
 
-Start here when something goes wrong in Halo: ask Halo first, look up the exact error text, or pick the page for your kind of problem.
+**Can’t send your first message?** If you see **Configure AI Source**, click it to [connect a model](/en/getting-started/setup-ai). If a model is already selected, start a new conversation and send “Hello”.
+
+- **The new conversation works but the original doesn’t:** compare the model names and the **Advanced** section in each model menu. An older conversation may still use a different [engine](/en/features/agent-engines).
+- **All conversations fail:** look up the [error message](/en/troubleshooting/common-errors). For numbers such as 401 or 429, go straight to [model API status codes](/en/troubleshooting/api-errors#status-codes).
 
 ::: say
 > Halo says "The model service is limiting requests". What does that mean, and what should I do?
 
-Halo checks its own official documentation and tells you what the message means and how to fix it. Paste the full error text for a more precise answer.
+Halo checks its own official documentation and tells you what the message means and how to fix it. Remove keys, account details and internal addresses before pasting an error.
 :::
 
 ## Find your problem {#by-problem}
@@ -35,7 +38,7 @@ When you ask for help, include these to save a round of questions:
 1. What you did, what you expected, and what you actually saw.
 2. The exact error: copy the text in the red box, or click **Copy** (tooltip "Copy error message") on the failed step in the thought process above the reply.
 3. Your Halo version: **Settings › About**.
-4. A diagnostics report: open **Settings › System › System Diagnostics**, click **Run Diagnostics**, then **Copy Report** or **Export Report**. The report doesn't contain the key itself. In error messages, Bearer tokens, JWTs and some keys starting with `sk-` are masked, but formats such as Anthropic (`sk-ant-…`) and OpenAI project keys (`sk-proj-…`) are not; user names in macOS and Linux paths are hidden, but not in Windows paths. Read it through before sending and delete any key you see.
+4. A diagnostics report: open **Settings › System › System Diagnostics**, click **Run Diagnostics**, then **Copy Report** or **Export Report**. The configuration summary omits key values, but error messages can still contain secrets. In error messages, Bearer tokens, JWTs and some keys starting with `sk-` are masked, but formats such as Anthropic (`sk-ant-…`) and OpenAI project keys (`sk-proj-…`) are not; user names in macOS and Linux paths are hidden, but not in Windows paths. Read it through before sending and delete any key you see.
 5. If needed, the logs; see [Logs and diagnostics](/en/troubleshooting/diagnostics#logs).
 
 <!-- public:start -->

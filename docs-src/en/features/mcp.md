@@ -13,7 +13,7 @@ related: [features/skills, features/capabilities, developers/mcp]
 
 Halo searches the Store's MCP entries, picks one and installs it for you. Its tools are available from your next message. If the server needs a token, add it in the server's details afterwards and test the connection.
 
-**Prerequisite**: turn on **Operate Halo** in the composer under **+ › Capabilities**.
+Ask directly in a workspace conversation. Before installing, try “What can this connection change? I only need read access.” Enter credentials yourself in the connection settings.
 :::
 
 The AI can only install MCP servers from the Store. To connect your own server from a command or a URL, add it by hand with the steps below. The AI can't do that part for you.
@@ -158,7 +158,7 @@ The **Store**'s **MCP** tab lets you browse MCP servers, but you can't install t
 To install an MCP server from the Store, use one of these:
 
 - **From a Digital Human**: open **Digital Humans › My Digital Humans**, choose a Digital Human, go to **Capabilities and settings › Tools & Resources › MCP Tools** and click **Browse MCP store**. Find the entry with "Search store" and install it. It goes into that Digital Human's workspace and is added as one of its dependencies.
-- **Ask the AI**: turn on **Operate Halo** under **+ › Capabilities**, then say "Install a GitHub MCP server from the Store". See [Just tell Halo](#say-it) at the top of this page.
+- **Ask the AI**: say "Install a GitHub MCP server from the Store". See [Just tell Halo](#say-it) at the top of this page.
 
 ::: info Note
 A Halo provided by your company may restrict MCP servers: a command blocked by its security policy is refused with `This MCP server command is blocked by security policy.`, and some builds don't allow installing MCP servers from a remote client.
@@ -190,14 +190,26 @@ When a dependency is missing, Halo tells you:
 
 Digital Humans installed from the Store may come with MCP dependencies. Every setting is described in [Capabilities and settings](/en/digital-humans/capabilities).
 
-## Import from Claude CLI {#claude-cli}
+## Load tools on demand with Halo SDK {#tool-loading}
+
+If you have many connections but only use one for ticket lookups, open that connection’s details and find **Halo SDK tool loading**.
+
+1. Change **Tool loading** from the default **Always loaded** to **On demand**. The AI sees a summary first and looks up the tools when needed.
+2. In **Capability description**, try “Find a ticket by number and check its owner and status.” Use up to 512 characters or leave it blank for an automatic description.
+3. Click **Save** and confirm the shared change. Supported conversations pick it up when current work finishes. Older conversations keep their original tool context, so start a new Halo SDK conversation to try it.
+
+This doesn’t change the connection, tool permissions or other engines. To prevent ticket creation, [turn off the corresponding tool](#tool-switches).
+
+## Use project settings or import from Claude CLI {#claude-cli}
 
 <Badge type="info" text="Desktop only" />
 
-If you already set up MCP servers in the Claude Code CLI, bring them over:
+Already have a `.mcp.json` in the project root? Review its commands and URLs first. Only for trusted projects, enable **MCP servers** under **Settings › Advanced › Claude Code compatibility** (off by default). New local Halo SDK conversations use the project configuration, which can run local commands or connect to external servers.
 
-1. Open **Settings › Advanced › Claude CLI Integration**. Under **Migrate MCP Servers from Claude CLI**, click **Scan**. Halo reads the servers in `~/.claude.json`.
-2. Servers that already exist in Halo are marked "Already exists in Halo". Halo keeps its existing configuration for them; choosing **Overwrite** doesn't replace it. To use the CLI's configuration instead, uninstall the existing server in the Capability library first, then migrate.
+For a one-time import of your Claude Code CLI connections instead:
+
+1. Open **Settings › Advanced › Claude Code compatibility**. Under **Migrate MCP Servers from Claude CLI**, click **Scan**. Halo reads the servers in `~/.claude.json`.
+2. For a global connection marked “Already exists in Halo”, **Overwrite** replaces its settings and credentials with the CLI’s. This affects chats and Digital Humans using the shared connection. Skip it to keep the existing settings. You don’t need to uninstall anything first.
 3. Click **Migrate**. The imported servers appear under **MCP connections** as global connections.
 4. Click **Test connection** on each to confirm.
 

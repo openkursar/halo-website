@@ -12,7 +12,7 @@ related: [digital-humans/channels, digital-humans/capabilities, digital-humans/p
 ::: say
 > Post this weekly report summary to "Marketing group".
 
-Say it in the Digital Human's own chat, and it pushes the message to that group; in Halo's **IM sessions**, the message is labelled "Sent proactively". **Prerequisite**: the group is in its **Reachable Contacts**; see [Push to contacts](#push-to-contacts).
+Say it in the Digital Human's own chat, and it pushes the message to that group; in Halo's **IM / Remote**, the message is labelled "Sent proactively". **Prerequisite**: the group is in its **Reachable Contacts**; see [Push to contacts](#push-to-contacts).
 :::
 
 ## Two ways to send things out {#two-ways}
@@ -42,7 +42,12 @@ A few rules:
 
 ### Sync each run's result automatically {#auto-sync}
 
-Turn on **Auto-sync run result** for a contact under **Reachable Contacts**, and after each successful run the final reply is sent to that contact, labelled "Sent proactively · result of a run" in **IM sessions**. It's off by default.
+- **Every result:** Under **Reachable Contacts**, tick **Send scheduled task results here** for that chat (off by default). Successful scheduled or background runs send their final text if there is any. This doesn't change ordinary chat replies. No need to ask the Digital Human to send a second copy.
+- **Alerts only:** Leave the box unticked, keep **IM Push** on and write a rule in the **System Prompt**: “Only message the marketing group if stock drops below 20 units. Include the product and quantity left.” Even when there's no message, you can verify the check in **Work activity**.
+
+::: warning Manual test runs can send results too
+**Run now** also triggers automatic forwarding. Before a private test or to stop delivery, untick every chat that shouldn't receive the result, including chats added from other bots. Turning off **IM Push** alone doesn't clear recipients. If the list is hidden, turn **IM Push** back on, untick those chats, then switch it off again.
+:::
 
 ### Use another Digital Human's bot {#from-existing-chats}
 
@@ -73,7 +78,7 @@ Without a **Default Chat ID** on DingTalk, or a **Default User ID** on WeCom (ev
 - Whether ordinary conversations notify you when they finish in the background is set under **Settings › System › Task Notifications**, off by default.
 
 ::: done
-The contact received the Digital Human's message; in Halo's **IM sessions**, the message is labelled "Sent proactively".
+The contact received the Digital Human's message; in Halo's **IM / Remote**, the message is labelled "Sent proactively".
 :::
 
 ## Troubleshooting {#troubleshooting}

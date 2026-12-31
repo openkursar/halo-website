@@ -61,10 +61,10 @@ People and groups who have messaged the bot become this Digital Human's contacts
 Common uses:
 
 - **A daily report on schedule**: give the Digital Human a schedule, and write in its **System Prompt** "after each run, post the conclusion to the sales group".
-- **Results synced automatically**: turn on **Auto-sync run result** for the group under **Reachable Contacts**, and the final reply goes to the group after each successful run.
+- **Results synced automatically**: turn on **Send scheduled task results here** for the group under **Reachable Contacts**, and the final reply goes to the group after each successful run.
 - **Another Digital Human posting to the same group**: in that Digital Human's **Reachable Contacts**, click **Add from existing chats**; see [Use another Digital Human's bot](/en/digital-humans/notifications#from-existing-chats).
 
-If the network drops briefly, replies are queued for up to 2 minutes and sent once it's back; a proactive push fails meanwhile (the Digital Human is told the channel is disconnected), and **Auto-sync run result** skips that run.
+If the network drops briefly, replies are queued for up to 2 minutes and sent once it's back; a proactive push fails meanwhile (the Digital Human is told the channel is disconnected), and **Send scheduled task results here** skips that run.
 
 ## Put it to work from your phone {#remote-control}
 
@@ -90,7 +90,7 @@ The file isn't in its workspace or the temporary folder. Have it save the file i
 
 ### A reply stopped halfway
 
-Send `/stop`, then send the request again; you can also open the Digital Human's **IM sessions** in Halo to see how far it got.
+Send `/stop`, then send the request again; you can also open the Digital Human's **IM / Remote** in Halo to see how far it got.
 
 ## Next steps {#next-steps}
 

@@ -9,7 +9,7 @@ related: [getting-started/setup-ai, troubleshooting/install, advanced/updates]
 
 # Install Halo
 
-This is step 1 of [Get started](/en/getting-started/). Halo can't help with it because it isn't installed yet. Follow the part for your system; most people finish in a few minutes.
+Choose the package for your computer. On first launch, pick a language and theme, then [connect an AI model](/en/getting-started/setup-ai). The default engine, Halo SDK, is built in. You don’t need to install Claude Code or Codex.
 
 ## Before you start {#before-you-start}
 
@@ -57,34 +57,25 @@ The official Mac release is notarized by Apple, so this ordinary prompt is all y
 ### Windows {#install-windows}
 
 1. Double-click `Halo-Setup-<version>.exe`.
-2. If you see "Windows protected your PC", click **More info**, then **Run anyway**. Halo's Windows installer isn't code-signed yet, so Windows and some antivirus tools show this warning.
+2. If you see “Windows protected your PC”, check the download source. Choose **More info › Run anyway** only for an installer from the official site or your organization’s trusted distribution channel. Otherwise cancel and download a fresh copy.
 3. Follow the setup wizard. You can change the install folder there.
 4. When setup finishes, open Halo.
 
 ### Linux {#install-linux}
 
-1. Make the downloaded file executable:
-
-   ```bash
-   chmod +x Halo-<version>.AppImage
-   ```
-
-2. Double-click the file, or run it from a terminal:
-
-   ```bash
-   ./Halo-<version>.AppImage
-   ```
+1. Check the architecture with `uname -m`. Use the x64 AppImage for `x86_64`. For `aarch64`, use an arm64 AppImage only if the release offers one.
+2. In the file’s properties, select “Allow executing file as program”, then double-click it. Or type `chmod +x` followed by a space in a terminal, drag the downloaded file into the terminal and press Enter. Drag the file in again and press Enter to run it.
 
 ::: warning On Linux, closing the window quits Halo
-On macOS and Windows, closing the window only sends Halo to the background, and Digital Humans and schedules keep running. On Linux, closing the window quits Halo, and background work stops too. The Linux build also has no AI Terminal, and "Auto Launch on Startup" has no effect there.
+On macOS and Windows, closing the window only sends Halo to the background, and Digital Humans and schedules keep running. On Linux, closing the window quits Halo, and background work stops too. Linux x64 supports AI Terminal. Halo doesn’t set up automatic launch at login on Linux.
 :::
 
 ## 3. Windows: set up the command environment {#git-bash}
 
-This screen appears only on Windows, before anything else. If Halo can't find Git on your computer, it first shows "First-time setup required": the AI needs a command environment to run system commands such as git, npm or pip. You install it once.
+Halo for Windows includes Git Bash. If you see language and theme options, [skip ahead](#first-launch). “First-time setup required” appears only when Halo can’t use either an existing Git Bash installation or the bundled copy.
 
 1. Keep **Auto download and install** selected (it's marked "Recommended") and click **Continue**.
-2. The screen shows "First-time initialization, please wait...". Wait for the progress bar to finish. The installer already contains the files it needs, so normally nothing is downloaded.
+2. The screen shows "First-time initialization, please wait...". Wait for the progress bar to finish. Stay online while Halo downloads the replacement.
 3. After "Initialization complete", Halo moves on by itself.
 
 If you choose **Skip, install manually later**, Halo starts in "Limited functionality mode": the AI can chat and write code but can't run system commands. To install it later, click **Install now** in the banner at the top of the conversation view.
@@ -103,12 +94,14 @@ When Halo opens, it shows "Let's set things up":
 When you see "Welcome to Halo" and "Select a method to start", Halo is installed. Next, connect an AI model.
 :::
 
+On Windows and on Macs with Halo in Applications, Halo tries to launch automatically at login. To opt out, turn off **Settings › System › Auto Launch on Startup**.
+
 ## Updating Halo later {#updates}
 
 - Halo checks for new versions and downloads them in the background. When one is ready, it shows "New version Halo {version} available". Click **Restart now**, and a few seconds later you're on the new version. On Windows, if the button says **Install now**, this update uses the installer; just follow it.
 - Not now? Click **Remind me later**, and Halo asks again in 6 hours. Updates marked as required can't be postponed.
 - To check right away: open **Settings › About** and click **Check for updates** in the **Version** row.
-- Windows users upgrading from Halo 2.x to 3.0 still use the installer this one time. Later versions are prepared in the background and finish with a restart.
+- If an automatic update fails, click **Go to download** and install the new version over the old one. See [Update Halo](/en/advanced/updates).
 
 Updating, reinstalling over an existing copy, and uninstalling on Windows all keep your data (workspaces, conversations, Digital Humans). Where that data lives: [Where Halo keeps your data](/en/advanced/config-paths).
 

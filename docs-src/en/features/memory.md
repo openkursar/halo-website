@@ -51,7 +51,7 @@ The **Halo Workspace** has workspace memory too, also on by default. Its card me
 
 Halo switches off **Memory** for the current workspace and keeps the existing memory files. You can also say "Consolidate this workspace's memory now".
 
-**Prerequisite**: turn on **[Operate Halo](/en/features/operate-halo)** in the composer under **＋ › Capabilities**. The AI can ask you to turn it on but cannot turn it on itself.
+Workspace conversations use [Operate Halo](/en/features/operate-halo) automatically to change settings. The workspace's **Memory** setting determines whether memory itself is on.
 :::
 
 ## Digital Human memory {#digital-human-memory}
@@ -186,7 +186,7 @@ Only a Digital Human's memory can be cleared in one step. There are two places t
 2. Go to **Capabilities and settings › Advanced › Danger zone › Clear Memory**. After the warning "This will permanently delete all memory files (memory.md and run history). The app will start fresh on its next run.", click **Confirm Clear**.
 
 ::: danger Clearing cannot be undone
-Clearing permanently deletes `memory.md`, everything in `memory/` (topics, run records, archives, snapshots) and the run logs in `runs/`, snapshots included. Files in the workspace are not touched. With **Operate Halo** on, you can also ask the AI to clear it; it does so at once without asking again.
+Clearing permanently deletes `memory.md`, everything in `memory/` (topics, run records, archives, snapshots) and the run logs in `runs/`, snapshots included. Files in the workspace are not touched. You can also ask Halo to clear memory from a workspace conversation. Check the Digital Human's name and what you want cleared first: this route has no confirmation dialog.
 :::
 
 How other actions affect memory:
@@ -216,7 +216,7 @@ These requests can read and write the Digital Human's own memory (`memory.md` an
 The AI is told not to reveal sensitive memory content to guests. That is an instruction to the AI, not a filter, so don't let a Digital Human record anything guests must not see. History written for a guest is marked as coming from a guest. Permission settings are on [Owner and guest permissions](/en/digital-humans/permissions).
 
 ::: info Codex SDK and DeepSeek dsh engines
-On these two experimental [agent engines](/en/features/agent-engines), memory works, but there is no write lock and no enforced read-only boundary (for example, on the workspace memory a Digital Human reads); only the AI's instructions hold it back. The default engine and the Halo SDK enforce both.
+These [agent engines](/en/features/agent-engines) support memory but lack a write lock and rely on instructions for read-only access, such as a Digital Human reading workspace memory. For conversations updating the same memory at once, use **Halo SDK** (the default) or **Claude Code** for write locking and read-only checks.
 :::
 
 ## How is memory different from a knowledge base? {#memory-vs-knowledge-base}

@@ -8,19 +8,22 @@ related: [getting-started/first-chat, features/capabilities, digital-humans/over
 
 # 使用指南
 
-这里按用途整理了 Halo 3.0.4 每项功能的使用说明：日常对话和工作区、让 AI 动手做事的各项能力、开发者常用功能、在手机上使用，以及设置参考和给管理员的页面。不知道从哪看起，先读 [直接对 Halo 说](#just-tell-halo)。
+想让 Halo 帮你做一件事？先试试[直接对 Halo 说](#just-tell-halo)。如果这件事每天都要做，可以[创建一个数字人](/digital-humans/create)。
 
 ## 直接对 Halo 说 {#just-tell-halo}
 
 很多事不用先读文档。在会话里说出你想做的事，Halo 会动手去做。Halo 自己会读这份文档，所以「怎么接入企业微信机器人？」这样的问题也可以直接问它，它会按文档一步步带你。
 
-有些操作要先在输入框 **＋ › 能力** 里打开对应的开关。比如让 AI 替你新建工作区或切换模型，需要打开 **操作 Halo**，这个开关默认是关的。AI 可以请你打开，并把开关高亮给你看，但不能自己打开。每个开关管什么，见 [能力开关](/features/capabilities)。
+> 把这个对话改名为「春季发布会」。读一下我附上的两份方案，按预算、时间和风险列出差异，把需要我拍板的事放在最前面。不要改原文件。
 
 ## 日常使用 {#everyday-use}
 
 - [工作区](/features/spaces)：按项目分开对话、文件和记忆，以及 Halo 工作区和你自己的工作区有什么不同。
 - [会话](/features/conversations)：发消息、中途停止和继续、回答 AI 的提问、管理会话列表。
-- [文件和图片](/features/image-input)：把文件、文件夹和图片交给 AI 一起处理。
+- [文件、图片和音视频](/features/image-input)：交给 AI 一份文件，或定位录音和视频里的关键片段。
+- [生成和编辑图片](/features/image-generation)：从文字生成插图，或按要求修改已有图片。
+- [负载均衡](/features/load-balancing)：设置备用账号，或让多个模型分担新对话。
+- [多模型协作](/features/multi-model)：让不同模型分担同一项工作。
 - [模型与账号](/features/models)：登录 AI 账号或填写 API Key，多个账号并用，按会话选模型和深度思考。
 - [记忆](/features/memory)：Halo 会记住什么、记在哪里，怎样整理或关掉。
 - [任务面板](/features/tasks)：在一个地方看到正在运行的任务和等你回答的问题。
@@ -28,7 +31,7 @@ related: [getting-started/first-chat, features/capabilities, digital-humans/over
 
 ## 让 AI 动手 {#what-the-ai-can-do}
 
-- [能力开关](/features/capabilities)：**＋ › 能力** 里每个开关打开后 AI 能多做什么。
+- [AI 能力与权限](/features/capabilities)：哪些能力可以直接使用，哪些取决于配置和权限。
 - [AI 浏览器](/features/ai-browser)：让 AI 打开网页、填表和下载文件，需要登录的网站由你先登录一次。
 - [AI 终端](/features/ai-terminal)：和 AI 共用一个终端，适合 SSH 和长时间运行的命令。
 - [知识库](/features/knowledge-base)：把你的文档放进来，让 AI 依据这些文档回答。
@@ -36,12 +39,13 @@ related: [getting-started/first-chat, features/capabilities, digital-humans/over
 - [文件与画布](/features/files-and-canvas)：找到 AI 做出或改过的文件，在画布里直接预览。
 - [邮件与日历](/features/email)：接好邮箱后，数字人可以替你收发邮件、管理日历。
 - [会话之间互相协作](/features/cross-conversation)：引用另一个会话，或让会话之间传话、交接和询问进度。
-- [让 AI 帮你操作 Halo](/features/operate-halo)：打开 **操作 Halo** 后，AI 能替你改哪些东西，哪些仍要你自己动手。
+- [让 AI 帮你操作 Halo](/features/operate-halo)：AI 能替你改哪些东西，哪些仍要你自己动手。
 
 ## 开发者常用 {#for-developers}
 
 - [变更、代码评审与 Git](/features/code-review)：看 AI 改了哪些代码，暂存、提交、推送，再让 AI 帮你评审。
-- [Agent 引擎](/features/agent-engines)：默认引擎和几个实验性引擎有什么区别，怎样切换。
+- [Agent 引擎](/features/agent-engines)：了解默认的 Halo SDK，比较和切换引擎。
+- [命令行工具](/features/cli-tools)：从商店安装并管理命令行工具。
 - [技能](/features/skills)：从商店安装技能，在会话里用 `/` 调用。
 - [MCP 服务器](/features/mcp)：给 Halo 接入外部工具，并测试连接是否正常。
 - [命令与快捷键](/features/commands)：斜杠命令、聊天软件里的停止和清空命令、键盘快捷键一览。

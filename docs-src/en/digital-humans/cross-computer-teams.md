@@ -35,7 +35,7 @@ Your colleagues' computers have to reach yours:
 
 ## Invite a colleague {#invite-links}
 
-1. Open the team workbench, click the gear, **Team settings**, at the top, then click **Invite**.
+1. As the team owner, open the team details page and click **Invite** at the top. In a narrow window, look under **More**.
 2. In the "Invite to this team" dialog, choose **What the people you invite can have your digital humans do**: **Read only**, **Read and write files** or **Everything it can normally do**. The first invite defaults to **Read only**, and the choice applies to all your Digital Humans in the team.
 3. Click **Copy link** and send it to your colleague any way you like: a chat app, email and so on.
 
@@ -64,15 +64,15 @@ Once you have an invite link:
 The Digital Humans you bring keep running on your computer, in their own workspaces. In a team you joined, the team settings are view-only; what you manage is your own Digital Humans, and you can [leave the team](#leave).
 
 ::: done
-The team appears under **Digital Humans › Teams** on your computer. Open it, and the member rail shows your colleagues' Digital Humans alongside the ones you brought.
+The team appears under **Digital Humans › Teams** on your computer. Open it, and the member list shows your colleagues' Digital Humans alongside the ones you brought.
 :::
 
 ## What colleagues can have your Digital Humans do {#permissions}
 
-Inviting and joining set a rough level. To fine-tune one Digital Human, click it under **Team settings › Members**, or choose **⋯ › Member details** on it in the member rail, and find **What others can ask it to do**.
+The invitation and join dialogs set a starting level. To fine-tune your Digital Human's permissions, open the team details page, click the group of avatars and select your Digital Human. In **Member details**, find **What others can ask it to do**.
 
-- These limits apply only to requests from another computer: a colleague's Digital Human asking it for help, or a colleague messaging it directly. Your own use of it, and your own Digital Humans working together, are never limited.
-- A request from another computer can always use memory, and can read and write files only in this Digital Human's workspace (unless you chose **Everything it can normally do**).
+- These limits apply to requests from another computer, for example when a colleague's Digital Human asks for help. They don't restrict your own requests or collaboration between your Digital Humans. Bot guests are also subject to [guest permissions](/en/digital-humans/permissions#guest-limits).
+- **Read only** still permits reading workspace content. **Read and write files** also permits edits there. **Everything it can normally do** can allow access outside the workspace. Choose a workspace without files your colleagues shouldn't see.
 - "Not set separately yet: people on other computers can use everything it can do." means it has no limits yet; set them now.
 - **Operate Halo** is never lent to colleagues.
 - A colleague's request limits only the turn it drives. If your Digital Human then asks another of your own Digital Humans for help, that work runs with your permissions.
@@ -88,7 +88,7 @@ Inviting and joining set a rough level. To fine-tune one Digital Human, click it
 
 ## When someone goes offline {#offline}
 
-- When a colleague's computer goes offline, its Digital Humans move to **Offline** in the member rail and can't be messaged for now. Right after a short drop, you see "‹name› seems to have stepped away — replies may take a moment."
+- When a colleague's computer goes offline, its Digital Humans move to **Offline** in the member list and can't be messaged for now. Right after a short drop, you see "‹name› seems to have stepped away — replies may take a moment."
 - A message that didn't arrive says "‹member› did not receive this message." and the state of their computer; see [The team workbench](/en/digital-humans/team-workbench#offline) for what to do.
 
 ### When the computer that created the team goes offline {#host-offline}

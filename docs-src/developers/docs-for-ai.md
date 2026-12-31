@@ -82,7 +82,7 @@ Halo 里的 AI 回答关于 Halo 自己的问题前，会先读官方的「Halo 
 
 - 入口是 `docs/index.md`，中文页面在 `docs/zh/`，英文页面在 `docs/en/`。
 - 副本里的站内链接改成镜像里的路径，截图换成文字说明，方便接着往下读。
-- 镜像不包含生成的 HTTP API 参考。打开 **操作 Halo** 后，Halo 的 AI 用它自己的接口手册调用这些接口。
+- 镜像不包含生成的 HTTP API 参考。Halo 的助手通过自己的接口手册查阅当前会话可用的操作。
 - 镜像只在文档站点上，不在安装包自带的离线副本里。
 
 ## 让其他 AI 工具读 Halo 文档 {#other-ai-tools}
@@ -93,5 +93,5 @@ Halo 里的 AI 回答关于 Halo 自己的问题前，会先读官方的「Halo 
 
 ## 相关页面 {#related}
 
-- [让 AI 帮你操作 Halo](/features/operate-halo)：打开「操作 Halo」后，AI 能替你改哪些设置。
+- [让 AI 帮你操作 Halo](/features/operate-halo)：AI 能替你改哪些设置，哪些操作需要你自己完成。
 - [HTTP API 概览](/developers/api/)：用你自己的脚本或服务调用 Halo。

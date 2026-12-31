@@ -8,12 +8,15 @@ related: [troubleshooting/common-errors, troubleshooting/install, troubleshootin
 
 # 帮助中心
 
-Halo 出了问题，从这里开始：先直接问 Halo；有报错原文就按原文查；也可以按问题类型找到对应的排查页面。
+**连第一条消息都发不出去？** 如果输入框旁显示 **配置 AI 来源**，点它[连接模型](/getting-started/setup-ai)。已经选了模型，试着新建对话，发一句「你好」。
+
+- **新对话能回复，原来的不行**：比较两个对话的模型名和模型菜单里的 **高级** 设置。旧对话可能仍在使用另一种[引擎](/features/agent-engines)。
+- **所有对话都失败**：先查[错误信息](/troubleshooting/common-errors)。如果有 401、429 这样的数字，直接查[模型 API 错误码](/troubleshooting/api-errors#status-codes)。
 
 ::: say
 > 我在 Halo 里看到「模型服务正在限流」，这是什么意思？该怎么办？
 
-Halo 会查自己的官方文档，告诉你这条提示的意思和处理办法。把报错原文完整复制进去，回答会更准。
+Halo 会查自己的官方文档，告诉你这条提示的意思和处理办法。粘贴报错前，删掉密钥、账号和内部地址。
 :::
 
 ## 按问题找 {#by-problem}
@@ -35,7 +38,7 @@ Halo 会查自己的官方文档，告诉你这条提示的意思和处理办法
 1. 你做了什么、想要什么结果、实际看到了什么。
 2. 报错原文：复制红框里的文字，或者在回复上方的思考过程里，找到出错的那一步点 **复制**（提示「复制错误信息」）。
 3. Halo 的版本：**设置 › 关于**。
-4. 诊断报告：**设置 › 系统 › 系统诊断**，点 **运行诊断**，再点 **复制报告** 或 **导出报告**。报告不含 Key 本身。错误信息里的 Bearer 令牌、JWT 和部分 `sk-` 开头的 Key 会被遮盖，但 Anthropic（`sk-ant-…`）和 OpenAI 项目 Key（`sk-proj-…`）这类格式不会；macOS、Linux 路径里的用户名会被隐去，Windows 路径的不会。发出前先通读一遍，删掉看到的 Key。
+4. 诊断报告：**设置 › 系统 › 系统诊断**，点 **运行诊断**，再点 **复制报告** 或 **导出报告**。配置摘要不列出 Key 的值，但错误信息可能包含密钥。错误信息里的 Bearer 令牌、JWT 和部分 `sk-` 开头的 Key 会被遮盖，但 Anthropic（`sk-ant-…`）和 OpenAI 项目 Key（`sk-proj-…`）这类格式不会；macOS、Linux 路径里的用户名会被隐去，Windows 路径的不会。发出前先通读一遍，删掉看到的 Key。
 5. 需要的话，再附上日志，见 [日志与诊断](/troubleshooting/diagnostics#logs)。
 
 <!-- public:start -->

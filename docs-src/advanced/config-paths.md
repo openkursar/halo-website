@@ -8,7 +8,7 @@ related: [advanced/migrate, advanced/security, features/settings]
 
 # 数据与配置位置
 
-本页列出 Halo 3.0.4 桌面版在本机用到的每个文件夹：Halo 数据文件夹、应用数据文件夹、日志、诊断报告、工作区和记忆、技能，以及 Claude 配置目录。Halo 的数据分两处存放：你的数据（设置、对话、工作区、数字人）在 Halo 数据文件夹；AI 浏览器的登录状态、Claude 配置等运行环境在应用数据文件夹。换电脑时怎么搬，看 [换电脑迁移](/advanced/migrate)。
+本页列出 Halo 桌面版在本机用到的每个文件夹：Halo 数据文件夹、应用数据文件夹、日志、诊断报告、工作区和记忆、技能，以及 Claude 配置目录。除个人技能和外部项目文件外，主要数据分两处存放：你的数据（设置、对话、工作区、数字人）在 Halo 数据文件夹；AI 浏览器的登录状态、Claude 配置等运行环境在应用数据文件夹。换电脑时怎么搬，看 [换电脑迁移](/advanced/migrate)。
 
 ## 位置总览 {#overview}
 
@@ -19,7 +19,7 @@ related: [advanced/migrate, advanced/security, features/settings]
 | [日志](#logs) | `~/Library/Logs/halo` | `%APPDATA%\halo\logs` | `~/.config/halo/logs` |
 | [导出的诊断报告](#diagnostics) | `~/Downloads/halo-diagnostics-<时间戳>.json` | 「下载」文件夹 | 「下载」文件夹 |
 | [Claude 配置目录](#claude-config)（默认） | `~/Library/Application Support/halo/claude-config` | `%APPDATA%\halo\claude-config` | `~/.config/halo/claude-config` |
-| [全局技能](#skills)（默认） | Claude 配置目录下的 `skills/` | 同左 | 同左 |
+| [全局技能](#skills)（默认） | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` | `~/.agents/skills/` |
 
 - `%USERPROFILE%` 是 `C:\Users\<用户名>`，`%APPDATA%` 是 `C:\Users\<用户名>\AppData\Roaming`。这两个写法可以直接粘贴到资源管理器的地址栏。
 - 应用数据和日志的文件夹名是小写的 `halo`。
@@ -67,7 +67,7 @@ Halo 数据文件夹存放你的设置、凭据、对话、工作区、数字人
 | 里面的内容 | 存的是什么 |
 |---|---|
 | `Partitions/browser/` | [AI 浏览器](/features/ai-browser) 的登录状态和网站数据。**设置 › 系统 › 浏览器数据 › 清除浏览器数据** 会清掉它们。最外层的 `Cookies`、`Local Storage` 等属于 Halo 自己的窗口，不会被清除 |
-| `claude-config/` | 默认的 [Claude 配置目录](#claude-config)，含全局技能 |
+| `claude-config/` | 默认的 [Claude 配置目录](#claude-config)；个人技能位置见下方[技能](#skills) |
 | `git-bash/` | 仅 Windows：Halo 自动下载安装的 Git Bash |
 | `Crashpad/` | 崩溃转储，见 [诊断报告和崩溃报告](#diagnostics) |
 | `logs/auth-audit.log` | 仅 macOS 放在这里，见 [日志](#logs) |
@@ -127,12 +127,12 @@ Halo 数据文件夹存放你的设置、凭据、对话、工作区、数字人
 
 | 范围 | 位置 | 谁能用 |
 |---|---|---|
-| 全局技能 | `<Claude 配置目录>/skills/<技能文件夹>/` | 所有工作区的对话和数字人 |
-| 工作区技能 | `<项目文件夹>/.claude/skills/<技能文件夹>/` | 只有这个工作区 |
+| 全局技能 | `~/.agents/skills/<技能文件夹>/` | 各工作区都可用 |
+| 工作区技能 | `<项目文件夹>/.agents/skills/<技能文件夹>/` | 只有这个工作区 |
 
-- 默认设置下，全局技能在应用数据文件夹的 `claude-config/skills/`。改了 [Claude 配置目录](#claude-config)，全局技能的位置也跟着变。
-- 文件夹名相同时，工作区技能优先于全局技能。
-- 手动放进这些文件夹的技能也会被发现。停用或卸载的技能会从磁盘上删除。
+- 旧的 `.claude/skills/` 也会被识别。更改 [Claude 配置目录](#claude-config) 不会搬走 `.agents/skills/` 里的文件。
+- 同名时优先用工作区的副本。编辑前先核对路径，别改错了另一份。
+- 停用会保留文件。要临时停用，不要点删除；删除个人技能会把所选副本移入回收站。
 
 怎样添加、导入和管理技能，看 [技能](/features/skills)。
 
@@ -140,7 +140,7 @@ Halo 数据文件夹存放你的设置、凭据、对话、工作区、数字人
 
 Claude Code 引擎从 Claude 配置目录读取技能、设置和 MCP 配置，它的会话记录也存在这里。默认目录是应用数据文件夹里的 `claude-config`，它相当于独立安装的 Claude Code CLI 的 `~/.claude/`。
 
-在 **设置 › 高级 › Claude CLI 集成 › 配置目录** 里选择。<Badge type="info" text="仅桌面版" />
+在 **设置 › 高级 › Claude Code 兼容性 › 配置目录** 里选择。<Badge type="info" text="仅桌面版" />
 
 | 选项 | 目录 | 说明 |
 |---|---|---|
@@ -163,7 +163,7 @@ Claude Code 引擎从 Claude 配置目录读取技能、设置和 MCP 配置，�
 | 诊断报告 | **设置 › 系统 › 系统诊断 › 运行诊断 › 导出报告**，看显示的路径 |
 | 工作区的工作目录 | **管理工作区** 页上工作区卡片的 **更多 › 在文件夹中显示**。**Halo 工作区** 打开的是 `~/.halo/temp/artifacts` |
 | 数字人的记忆文件夹 | 数字人的 **能力与设置 › 高级 › 应用规格 › 记忆文件 › 在访达中显示**。这个链接在 Windows 和 Linux 上也叫这个名字 |
-| Claude 配置目录 | **设置 › 高级 › Claude CLI 集成 › 配置目录** 显示当前路径，按这个路径在文件管理器里打开 |
+| Claude 配置目录 | **设置 › 高级 › Claude Code 兼容性 › 配置目录** 显示当前路径，按这个路径在文件管理器里打开 |
 
 工作区记忆没有单独的打开按钮。工作区卡片的 **在文件夹中显示** 打开的是工作目录，不是记忆所在的位置。
 

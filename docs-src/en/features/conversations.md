@@ -11,28 +11,30 @@ related: [features/image-input, features/models, features/capabilities, features
 ::: say
 > Rename this conversation to "Q3 review", then delete last week's test conversation.
 
-Halo renames it and deletes the other one, and the list on the left updates. The delete is not confirmed and cannot be undone.
+Halo renames it and deletes the other one, and the list on the left updates. Halo deletes an idle conversation without asking for confirmation. You can't undo this.
 
-**Prerequisite**: turn on **Operate Halo** under **+ › Capabilities** in the composer (off by default). Halo can ask you to turn it on, but it can't turn it on itself.
+Workspace conversations use **Operate Halo** as needed. No switch is required. If more than one conversation might match, ask Halo to list titles and dates first.
 :::
 
 A conversation is the running record of one piece of work. Halo bases every reply on what was said in the current conversation, so give separate tasks separate conversations: if you discuss an email and then an annual report in the same one, the two topics tend to blur.
 
 ## Start a new conversation {#new-conversation}
 
-1. Click **Conversation** in the left rail, then **New** at the top of the conversation list. Or press <Shortcut mac="⌘ K" other="Ctrl K" /> and choose **New Conversation** under **Quick actions**.
-2. "What do you want to do today?" appears with the composer and a few buttons such as **Generate code** and **Analyze document**. A button only fills the composer with a sentence; it doesn't send it.
+1. Click **Conversation** in the left rail, then **New conversation** at the top of the conversation list. Or press <Shortcut mac="⌘ K" other="Ctrl K" /> and choose **New Conversation** under **Quick actions**.
+2. "What do you want to do today?" appears with the composer and a few buttons such as **Generate code** and **Analyze document**. Those two buttons fill in a prompt without sending it. **Continue recent task** opens the [task panel](/en/features/tasks) instead.
 3. Type what you want done and press <kbd>Enter</kbd>.
 
 A new conversation is titled with the date and time. Once you send the first message, its first 50 characters become the title, unless you've already renamed it.
 
 ## Organize the conversation list {#conversation-list}
 
-The conversation list sits on the left of the conversation view, in three collapsible sections:
+The sidebar groups conversations by source. Click a heading to collapse it. Pin frequent conversations at the top or group related ones by project:
 
 | Section | What's in it |
 |---|---|
-| **Pinned** | Conversations you pinned |
+| **Pinned** | Conversations you pinned, in a list that scrolls independently |
+| **Categories** | Your own groups, visible after you create the first one |
+| **Teams** | Tasks grouped by team. Click a task for its conversation or the team avatar to open the team |
 | **Digital Humans** | Conversations with this workspace's Digital Humans, grouped by Digital Human |
 | **Conversations** | Your direct conversations with Halo |
 
@@ -43,7 +45,7 @@ Hover over a row and two buttons appear on its right:
 - **More** › **Delete**: delete the conversation.
 
 ::: danger Deleting a workspace conversation is not confirmed and cannot be undone
-After you click **Delete**, a workspace conversation is gone at once and can't be recovered. A Digital Human's conversation asks "Delete this conversation?" first, and its default conversation offers **Clear chat** instead, also with a confirmation.
+Clicking **Delete** immediately removes an idle workspace conversation. If a task is running, stop it or wait for it to finish. If the conversation is busy, try again shortly. A Digital Human's conversation asks "Delete this conversation?" first, and its default conversation offers **Clear chat** instead, also with a confirmation.
 :::
 
 The small dot in front of each row shows its state without opening it:
@@ -58,9 +60,20 @@ The small dot in front of each row shows its state without opening it:
 
 Conversations that are running or waiting for you, across all workspaces, are also gathered in the [task panel](/en/features/tasks).
 
-A conversation that doesn't run on the default engine shows a small tag next to its title, such as "Halo" or "Codex". Once a conversation exists, its engine is fixed.
+To switch engines without starting over, click the model name by the composer, expand **Advanced**, choose a **Conversation engine** and click **Change engine**. The current engine finishes any work in progress. Send a message once it's idle and the new engine picks up the history and goal. Changing the global default leaves existing conversations alone. See [Agent engines](/en/features/agent-engines).
 
 Drag the list's right edge to make it wider or narrower. While the canvas is open, the list shrinks to a strip of small icons; hover one to see its name. On phones and narrow screens, the list is behind the **Conversation history** button in the header.
+
+### Group conversations by project {#categories}
+
+Suppose you planned a launch with Halo, asked a Digital Human to draft the announcement and gave a team the final checks. Keep all three together without moving files or merging histories. Categories change only your sidebar. They don't share messages between participants.
+
+1. On the planning conversation, choose **More › Move to category › New category**, enter “Fall launch” and click **Create and move**.
+2. Drag the other two rows onto “Fall launch” or choose it under **Move to category**. Each row belongs to one category. Pinned conversations stay in **Pinned** until you unpin them.
+3. For a longer list, click **Manage categories** beside **Categories**, then **Organize conversations in bulk**. Before you create your first category, the button is beside **Conversations**. Search by title, source or category, select the rows, click **Move to category** and pick a destination. Use **Load more team tasks** to reach older tasks.
+4. Rename and reorder categories in **Manage categories**. Clear any search before reordering. To take one conversation out, use **More › Remove from current category**. **Delete category** keeps all the conversations in it.
+
+To tidy up without deleting a team task, choose **More › Hide from sidebar**. The task stays in the team. Expand that team, click **Hidden tasks**, then **Restore** to bring it back. Answer any pending question before hiding a task.
 
 ## Find an earlier conversation {#search}
 
@@ -77,6 +90,12 @@ The conversation list has no search box. To find an earlier conversation, or a s
 | <Shortcut mac="⌘ F" other="Ctrl F" /> | The current conversation (desktop app only; in a browser the browser keeps it) |
 | <Shortcut mac="⌘ ⇧ F" other="Ctrl Shift F" /> | The current workspace |
 
+### Find something you asked {#find-my-messages}
+
+Remember typing “budget excludes tax” but don't want every reply that quoted it? Look for short marks down the right side of a long conversation. Hover to preview your messages. Click a single-message mark to jump straight there, or a grouped mark to open a list. On a narrow screen or with fewer marks, use the list icon.
+
+When there are more messages than marks, the list includes **Find my messages**. Type “excludes tax”, use ↑ ↓ to select a match and press <kbd>Enter</kbd> to jump. For something Halo said, or earlier history that hasn't loaded, search **Current conversation** as described above.
+
 ## Send messages and choose the send key {#send-key}
 
 By default, <kbd>Enter</kbd> sends and <kbd>Shift</kbd> + <kbd>Enter</kbd> starts a new line. To swap them, open **Settings › Appearance › Send Key** and choose **Ctrl+Enter**: <kbd>Enter</kbd> then adds a line and <kbd>Ctrl</kbd> + <kbd>Enter</kbd> sends.
@@ -89,7 +108,7 @@ By default, <kbd>Enter</kbd> sends and <kbd>Shift</kbd> + <kbd>Enter</kbd> start
 
 Next to the composer you'll also find these, each with its own page:
 
-- **+** ("Add files, context and capabilities"): attach files and images, see [Files and images](/en/features/image-input); turn on switches such as Web Control or Operate Halo, see [Capabilities](/en/features/capabilities).
+- **+** ("Add files, context and capabilities"): attach files and images, see [Files and images](/en/features/image-input); check [Capabilities](/en/features/capabilities) to see what's available. Halo uses Web Control and Operate Halo automatically as needed.
 - **Knowledge**: load knowledge bases into this conversation, see [Knowledge Base](/en/features/knowledge-base).
 - The model name left of Send: change this conversation's model and set **Deep Thinking**, see [Models and accounts](/en/features/models).
 
@@ -101,7 +120,8 @@ You can keep typing and sending while Halo works. You don't have to wait for the
 2. The message appears under the running reply, marked **Queued**.
 3. Halo reads it as soon as it finishes its current step. The mark changes to **Appended**, and Halo carries on with the new instruction.
 
-- A queued message can carry text and references, but not images.
+- In an ordinary conversation, additions can include text, references and images. While a reply runs, **+** lists only capabilities. Paste a screenshot or drag it into the composer instead.
+- If an addition fails to send, check the composer. If you've already started a new draft, the returned message appears separately above it. Finish your draft, click **Restore**, check the message and send it again.
 - A queued message can't be edited or withdrawn.
 - If you press Stop before Halo reads it, the message is marked **Stopped, not handled** and never runs.
 
@@ -112,16 +132,14 @@ You can keep typing and sending while Halo works. You don't have to wait for the
 
 <kbd>Esc</kbd> works in order: if the + panel is open, the first press closes it; in goal mode, the first press leaves goal mode; the next press stops the reply.
 
-The card's text may be in English, for example "Stopped by user." when you stopped after some text was written, or "Reached the maximum turn limit. Send a message to continue." when the step limit was hit; send another message to go on. The limit is **Settings › Advanced › Max Turns per Message**: default 999, range 10–9999.
+“Stopped.” or “Interrupted.” below an earlier reply means the text above it is progress so far. If you see “Reached the step limit.”, send another message to continue. The limit is **Settings › Advanced › Max Turns per Message**: default 999, range 10–9999.
 
 ## Answer Halo's questions {#question-card}
 
-When Halo needs a decision from you, such as which style to use or who to send something to, it pauses and shows a question card at the bottom of the reply, with 1–4 questions. The thought-process header reads "Waiting for user response...", and the conversation's dot in the list turns amber.
+When Halo needs a decision from you, such as which style to use or who to send something to, it pauses and shows a question card at the bottom of the reply, with 1–4 questions. The card reads “Waiting for your response” and the conversation's dot turns amber.
 
-1. For each question, pick one or more options. If none fits, click "Other..." and type your own answer.
-2. Once every question is answered, click "Submit". The card disappears and Halo carries on.
-
-The card is English-only for now, in every UI language. Halo doesn't ask you to approve each tool it runs; the question card is the only thing that makes it stop and wait for you.
+1. For each question, pick one or more options. If none fits, click **Other...** and type your own answer.
+2. Once every question is answered, click **Submit**. If submission fails, retry on the card.
 
 ## Point at Digital Humans, files and conversations with @ {#mentions}
 
@@ -129,7 +147,7 @@ Type **@** at the start or after a space to open a menu with three groups:
 
 | Group | Picking an entry |
 |---|---|
-| **Digital humans** | Hands this message to that Digital Human and starts a new conversation with it (see [Chat with a Digital Human](#digital-human-chat)) |
+| **Digital humans** | Opens your latest conversation with that Digital Human, or starts one if you have none (see [Chat with a Digital Human](#digital-human-chat)) |
 | **Conversations** | Inserts a link to that conversation, which Halo then reads (see [Conversations that work together](/en/features/cross-conversation)) |
 | **Files** | Inserts the path of that file or folder in the workspace |
 
@@ -151,11 +169,11 @@ Every reply can be unfolded to show what Halo did:
 
 | What you see | What it is |
 |---|---|
-| The collapsible thought process above the reply | Halo's thinking, the tools it called and their results. While running, the header names the current action; afterwards it shows "Already thought" and the time taken. With more than 8 steps you can switch to **Full view** |
-| **Show tool result** on a step | Opens that step's result: code, search hits, a file list or web content, with a **Copy** button |
+| **Work process** above the reply | Shows the current action while Halo works. Afterwards, expand it for steps and elapsed time. Expand grouped actions to see which files Halo read or commands it ran. For longer histories, click **Show N earlier entries** |
+| **View** on a step | Check its input and result, such as file contents, search matches or an error. Choose **Show raw JSON** to check the exact arguments sent to the tool |
 | **Task plan** | The checklist Halo writes for bigger tasks, with completed, in-progress and pending counts. Only the latest plan is shown, and you can't tick items yourself |
 | A grey number at the bottom right of the reply (such as 12K) | The context size the model saw for this reply. Hover to see "Token usage": Used / limit, Input, Output and more |
-| "Context has been intelligently compressed" | The conversation got long, so the engine summarized older context to make room. The earlier messages stay in the transcript for you to scroll back to |
+| “Context compacted” or “Context compacted automatically” | The conversation got long, so the engine summarized older context to make room. The earlier messages stay in the transcript for you to scroll back to |
 | A retry card, such as "Could not reach the model service" or "The model service is limiting requests" | A model request failed and Halo is counting down to retry, showing which attempt this is. **Stop** on the card gives up |
 | A red "Something went wrong" | The reply failed. Look up the exact message in [Error messages](/en/troubleshooting/common-errors) |
 
@@ -183,15 +201,24 @@ To have Halo work on one specific passage, you don't need to copy and paste it. 
 
 ## Set a goal for a conversation {#goal}
 
-<Badge type="warning" text="Experimental" /> Goals work only with the **Halo SDK** engine. Choose it in **Settings › Advanced › AI Agent Engine**, where it's marked "Experimental". Switching needs a restart and applies to new conversations. See [Agent engines](/en/features/agent-engines).
+Goals work in workspace conversations using **Halo SDK**, the default engine. If an older conversation uses a different engine, [switch engines](/en/features/agent-engines) under **Advanced** in the model menu.
 
-With a goal set, Halo keeps working toward it, and context compaction never loses it.
+A goal stays in view and survives context compaction, so Halo can keep working toward it.
+
+![The Goal chip in the composer and the prompt to describe the outcome you want](/images/features/conversations/goal-mode.en.webp)
 
 1. Click **+** in the composer and choose **Set a goal** under **Context**. The composer enters goal mode and shows a **Goal** chip.
 2. Describe the outcome you want. Lines starting with `-`, `*`, `1.` or `[ ]` become "done when" criteria; the other lines are the goal itself.
-3. Press <kbd>Enter</kbd> ("Set goal and start").
+3. Press your send key to set the goal and start. Here's an example:
 
-A goal bar appears above the composer showing "Pursuing goal", "Goal achieved" or "Goal abandoned", where you can edit the goal, start a **New goal** or **Clear goal**. Halo may also update, complete or abandon the goal itself. A message you send while Halo works updates the running goal instead of joining the queue.
+```text
+Reconcile this month's expenses for Finance.
+- Match each expense to a receipt and list missing receipts separately
+- Group by department and check totals against the source records
+- Save as Expenses.xlsx without changing the originals
+```
+
+A goal bar appears above the composer showing "Pursuing goal", "Goal achieved" or "Goal abandoned", where you can edit the goal, start a **New goal** or **Clear goal**. Halo may also update, complete or abandon the goal itself. An ordinary follow-up like “sort by amount” joins the queue without replacing the goal. To change the criteria, open the editor from the goal bar and click **Save goal** after editing. To resume a finished goal, choose **Reopen goal**.
 
 Press <kbd>Esc</kbd>, or Backspace in an empty box, to leave goal mode and keep what you typed. Digital Human conversations have no goal.
 
@@ -200,16 +227,16 @@ Press <kbd>Esc</kbd>, or Backspace in an empty box, to leave goal mode and keep 
 You can hand a piece of work to one of your Digital Humans right from the conversation view:
 
 1. Type **@** in the composer and pick a Digital Human, or click **+ › Context › Chat with a digital human**.
-2. A chip with its name appears at the left of the composer (hover to see "Chatting with …"), and Halo opens a new conversation with it. Your messages now go to that Digital Human.
+2. A chip with its name appears at the left of the composer (hover to see "Chatting with …"), and Halo opens your latest conversation with it, creating one if needed. Your messages now go to that Digital Human.
 3. To switch, click the chip and pick someone else. To go back to Halo, click the × next to it ("Switch back to Halo"). You can't switch while a reply is running.
 
-Picking someone with @ or the chip always starts a new conversation. To continue an earlier one, click it in the **Digital Humans** section of the conversation list; the **+** next to each Digital Human there starts a new conversation with it.
+To return to an older conversation, click it in the **Digital Humans** section of the conversation list; the **+** next to each Digital Human there starts a new conversation with it.
 
 How a Digital Human's conversation differs from an ordinary one:
 
 | | Ordinary conversation | Digital Human conversation |
 |---|---|---|
-| **Capabilities** switches in +, the **Knowledge** button, **Goal** | Yes | No; the Digital Human's tools and knowledge bases are set in its own settings |
+| **Capabilities** list in +, the **Knowledge** button, **Goal** | Yes | No; the Digital Human's tools and knowledge bases are set in its own settings |
 | **Conversations** group in @ | Yes | Only if that Digital Human has **Conversation Collaboration** on |
 | Replies signed by | Halo | The Digital Human's name |
 | Clearing the history | Delete the conversation | **Clear chat** at the bottom of the transcript, after a confirmation |
@@ -249,7 +276,7 @@ The current engine isn't Halo SDK, or you're in a Digital Human's conversation. 
 
 ### I can't add an image to a queued message
 
-Additions sent while Halo works carry only text and references. Wait for the reply to finish, or stop it, then send the image.
+The file picker under **+** is hidden while Halo works. In a workspace conversation, paste the image or drag it into the composer. If the current view doesn't support images in additions, send it when the reply finishes.
 
 ### Selecting text in a reply shows no Comment button
 

@@ -21,8 +21,8 @@ Which commands you see depends on the engine:
 
 | AI Agent Engine | / menu |
 |---|---|
-| Claude Code SDK (default) | Lists the commands the engine reports, plus your skills |
-| Halo SDK <Badge type="warning" text="Experimental" /> | Lists the commands the engine reports, plus your skills |
+| Halo SDK (default) | Lists the commands and skills reported by the engine |
+| Claude Code | Lists the commands and skills reported by the engine |
 | Codex SDK, DeepSeek dsh | Report no commands, so no menu appears |
 
 To see what is available right now, type **/** and read the list:
@@ -33,7 +33,7 @@ To see what is available right now, type **/** and read the list:
 - Before a new conversation's first reply, the list may be empty or show every entry as **Built-in**. It updates once the first reply arrives.
 - Picking a command while in goal mode leaves goal mode.
 
-Commands such as `/compact` exist only when the engine reports them. A manual compaction shows "Context has been intelligently compressed" in the conversation without a token count; automatic compactions add the count.
+Commands such as `/compact` exist only when the engine reports them. In **Work process**, look for “Context compacted” after manual compaction or “Context compacted automatically”. Earlier messages remain in the transcript. You can still [jump to a previous question](/en/features/conversations#find-my-messages).
 
 IM commands such as `/halo-stop` and `/halo-clear` do nothing in the Halo window:
 
@@ -75,7 +75,7 @@ Send these commands to a Digital Human's bot in WeCom, Feishu or WeChat to make 
 
 ### Answering a Digital Human's question: just reply, no command {#answer-in-im}
 
-Halo 3.0.4 has no `/answer` command. The "`/answer` plus a number and an option" form taught by older docs no longer works.
+Reply with your choice or your own answer. Leave out `/answer` and the question number.
 
 When a Digital Human needs your decision, the question arrives in your direct chat with the bot. The message is in Chinese: it starts with 「「name」的任务需要你决定：…」 ("name's task needs your decision"), lists options A, B and so on, and ends with 「直接回复我就行，也可以在 Halo 里回答。」 ("just reply to me, or answer in Halo").
 
@@ -101,7 +101,7 @@ After you open a search result, a highlight bar appears: ↑ for earlier matches
 |---|---|---|---|
 | <kbd>⌘</kbd> <kbd>T</kbd> | <kbd>Ctrl</kbd> <kbd>T</kbd> | Open a new [AI Browser](/en/features/ai-browser) tab in the canvas | Conversation view, even with the canvas closed |
 | <kbd>⌘</kbd> <kbd>W</kbd> | <kbd>Ctrl</kbd> <kbd>W</kbd> | Close the current canvas tab | Canvas open |
-| <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>W</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd> | Close all canvas tabs | Canvas open |
+| <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>W</kbd> | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd> | Close tabs in bulk; [tabs the AI uses have separate rules](/en/features/files-and-canvas#ai-tabs) | Canvas open |
 | <kbd>⌃</kbd> <kbd>Tab</kbd> / <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>Tab</kbd> | <kbd>Ctrl</kbd> <kbd>Tab</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Tab</kbd> | Next / previous canvas tab | Canvas open |
 | <kbd>⌘</kbd> <kbd>1</kbd>–<kbd>9</kbd> | <kbd>Ctrl</kbd> <kbd>1</kbd>–<kbd>9</kbd> | Jump to canvas tab 1–9 | Canvas open |
 | <kbd>Esc</kbd> | <kbd>Esc</kbd> | Collapse the canvas back to the chat | Canvas open, unless a menu or viewer inside it used the key first |

@@ -54,7 +54,7 @@ An invite link is itself the credential to join: "Anyone with this link can brin
 - The Halo source code. The gateway's source is in the `gateway` folder of the Halo source repository
 
 <!-- public:start -->
-The source is in the [Halo repository on GitHub](https://github.com/openkursar/hello-halo). Check out the tag that matches your Halo version (for example `v3.0.4`) before you build.
+The source is in the [Halo repository on GitHub](https://github.com/openkursar/hello-halo). Check out the tag that matches your Halo version (use the full tag from the release page, including the patch version) before you build.
 <!-- public:end -->
 
 ## Deploy the gateway {#deploy}
@@ -167,7 +167,7 @@ The gateway address is then `https://gateway.example.com`.
 
 ## Enter the gateway address on each computer {#configure-halo}
 
-<Badge type="info" text="Desktop only" /> The Federation Gateway field is in the **Remote Access** settings, which appear only in the desktop app. The field is there even when Remote Access is off.
+On the desktop, open **Settings › Remote Access › Federation Gateway**, even if Remote Access is off. When managing [Halo Server](/en/server/) in a browser, go directly to **Settings › Federation Gateway**. The gateway carries team traffic. It's not the relay address for signing in from a phone.
 
 Which computers need it:
 

@@ -8,7 +8,7 @@ related: [advanced/config-paths, advanced/security, digital-humans/manage]
 
 # Move Halo to a new computer
 
-Halo has no "export everything" button, but all of its data lives in two folders. Copy them as described below and Halo on the new computer is the same as before: workspaces, conversations, Digital Humans, teams, knowledge bases, skills, MCP servers and settings all come along.
+To move your workspaces, conversations, Digital Humans, teams, knowledge bases and settings, quit Halo completely and copy both main data folders. Check personal skills, custom workspace folders and separately installed engines as well.
 
 Copying folders happens outside Halo, so Halo can't do this step for you.
 
@@ -17,11 +17,12 @@ Copying folders happens outside Halo, so Halo can't do this step for you.
 | Folder | What's in it | macOS | Windows | Linux |
 |---|---|---|---|---|
 | **Halo data folder** | Settings and credentials (`config.json`), workspaces and conversations, Digital Humans, teams, knowledge bases | `~/.halo` | `%USERPROFILE%\.halo` | `~/.halo` |
-| **App data folder** | AI Browser data, the AI engine's conversation records, global skills, Git Bash on Windows | `~/Library/Application Support/halo` | `%APPDATA%\halo` | `~/.config/halo` |
+| **App data folder** | AI Browser data, some engines' session data, Git Bash on Windows | `~/Library/Application Support/halo` | `%APPDATA%\halo` | `~/.config/halo` |
 
-- **Copy both folders.** With only the Halo data folder, old conversations are still listed, but when you continue one the AI starts from a fresh context.
+- **Back up personal skills separately.** Copy `~/.agents/skills/` (`%USERPROFILE%\.agents\skills\` on Windows) and each project's `.agents/skills/`. Check older `.claude/skills/` folders too. Compare copies with the same name before merging.
+- **Check your engine.** Open **Settings › Advanced › AI Agent Engine** on the new computer. Install or connect Claude Code again if needed. Continuing with Halo SDK keeps conversation history, not the previous engine's internal execution state.
 - **Copy project folders too.** If some workspaces point at your own project folders (outside `.halo`), bring those folders along. Where to put them: [Keep the same paths](#same-paths).
-- **If you use the Claude CLI default config directory**: when **Settings › Advanced › Claude CLI Integration › Config Directory** is set to the Claude CLI default (`~/.claude`), the AI engine's conversation records and global skills live in `~/.claude`. Copy that folder as well.
+- **If you use the Claude CLI default config directory**: when **Settings › Advanced › Claude Code compatibility › Config Directory** is set to the Claude CLI default (`~/.claude`), Claude Code keeps its sessions and settings in `~/.claude`. Transfer what you need without overwriting existing CLI data on the new computer.
 - **If you moved the data folder**: if you set the environment variable `HALO_DATA_DIR` to keep the Halo data folder somewhere else, copy that folder and set the same variable on the new computer.
 - A company build of Halo may use a data folder name other than `.halo`. Use the folders that actually exist on your computer. Full details: [Where Halo keeps your data](/en/advanced/config-paths).
 
@@ -103,7 +104,7 @@ If you don't need to move everything, export one Digital Human as a package (a `
 A package contains the Digital Human's definition and the skills it ships with. It doesn't contain conversations, memory, knowledge base contents or IM bot bindings. After importing, reconnect bots and choose the knowledge bases to use on the new computer.
 
 ::: tip Changing workspaces on the same computer needs no export
-To have a Digital Human work in another workspace on the same computer, open it, click **More › Move to another workspace** and pick the new workspace in **Change default workspace**, see [Runs and management](/en/digital-humans/manage). With [Operate Halo](/en/features/operate-halo) on, you can also just tell Halo "Move the news assistant to another workspace".
+To have a Digital Human work in another workspace on the same computer, open it, click **More › Move to another workspace** and pick the new workspace in **Change default workspace**, see [Runs and management](/en/digital-humans/manage). You can also ask the AI to [operate Halo](/en/features/operate-halo) in a regular conversation: "Move the news assistant to another workspace".
 :::
 
 ## Troubleshooting {#troubleshooting}

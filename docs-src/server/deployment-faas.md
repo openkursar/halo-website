@@ -14,7 +14,7 @@ platforms: [server]
 
 `deploy/server/Dockerfile` 在构建时完成三件事：
 
-1. **重组应用包**：`npm run build:server` 生成的 linux-x64 应用被拆成小于 90 MB 的分片（`bundle/halo-bundle.tgz.part-*`，便于放进 git 仓库），构建时重新拼接并解压到 `/app/linux-unpacked`。
+1. **重组应用包**：`npm run build:server` 生成的 linux-x64 应用被拆成默认每片最多 90 MiB 的分片（`bundle/halo-bundle.tgz.part-*`，便于放进 git 仓库），构建时重新拼接并解压到 `/app/linux-unpacked`。
 2. **安装系统库与字体**：用 apt 安装 Chromium 和 Electron 依赖的 GTK、X11、nss 等库，以及中文字体（文泉驿微米黑）。slim 基础镜像不带字体，缺了它文字会显示成空白。
 3. **设置运行时默认值**：`HALO_SERVER_MODE=1`、`PORT=8080`、`HOME=/tmp`（没有设置 `HALO_DATA_DIR` 时数据写在 `/tmp/.halo`），由 tini 启动主进程。
 
@@ -27,7 +27,7 @@ platforms: [server]
 任选一种：
 
 - **推送镜像（推荐）**：按 [Docker 部署](/server/deployment-docker#build-image) 在本地构建镜像，推送到平台能访问的镜像仓库，再用这个镜像创建服务。
-- **由平台从 git 构建**：把 `deploy/server/` 的文件连同生成的 `bundle/` 放进你自己的私有 git 仓库（`bundle/` 已按小于 90 MB 分片），把平台的代码源指向这个仓库。选择用 Dockerfile 构建，Dockerfile 路径为仓库根目录的 `./Dockerfile`。构建时需要联网安装系统库。
+- **由平台从 git 构建**：把 `deploy/server/` 的文件连同生成的 `bundle/` 放进你自己的私有 git 仓库（`bundle/` 已按默认每片最多 90 MiB 分片），把平台的代码源指向这个仓库。选择用 Dockerfile 构建，Dockerfile 路径为仓库根目录的 `./Dockerfile`。构建时需要联网安装系统库。
 
 ### 2. 设置环境变量 {#env}
 
@@ -65,7 +65,9 @@ Halo Server 运行完整的 Electron（Chromium）主进程，内存需求较大
 
 ### 5. 暴露端口 {#port}
 
-把服务的对外端口设为容器的 `8080`，或你设置的 `PORT`。
+让平台把 HTTPS 入口转发到容器的 `8080` 或指定的 `PORT`，并允许 `/ws` 的 WebSocket 升级。不要在公网直接开放容器的 HTTP 端口。用平台的密钥管理功能注入访问密码和模型密钥，不要把 `.env` 或运行数据放进构建仓库。
+
+需要定时运行数字人或保持消息通道在线时，把最小和最大实例数都设为 1，并确认空闲时仍可运行后台任务。升级时先停旧实例，再让新实例挂载同一个数据卷，避免滚动更新出现两个写入者。
 
 ## 路径前缀 {#path-prefix}
 

@@ -28,7 +28,7 @@ The steps on this page are yours to do in Settings; Halo's AI can't run diagnost
 |---|---|
 | System Info | Version, platform, system memory, uptime |
 | Health Metrics | Consecutive failures, recovery attempts, active processes, orphan processes found |
-| Process Status | **Claude (AI Sessions)**: the AI session processes running. **Cloudflared (Tunnel)**: the tunnel process for internet access, "Not running" when no tunnel is started; the row is hidden when a company build disables the tunnel |
+| Process Status | **Claude (AI Sessions)**: Claude session processes. Seeing none is normal when you’re using the default Halo SDK engine. **Cloudflared (Tunnel)**: the tunnel process for internet access, "Not running" when no tunnel is started; the row is hidden when a company build disables the tunnel |
 | Service Status | **OpenAI Router**: the service that forwards model requests on this computer. **HTTP Server**: the Remote Access service, "Not started" when Remote Access is off. **Child process local connection**: whether the AI engine's processes can reach the local forwarding service |
 | Cleanup Actions | Dead process entries cleared and orphan processes found during the check |
 | Recent Errors | The 5 most recent errors |
@@ -73,7 +73,7 @@ The report contains:
 - the type of model provider in use, whether a key is configured (just "Yes" or "No") and the number of MCP servers; the exported file also has the domain of the current model service;
 - process and health counters, and the 10 most recent errors and warnings.
 
-The report never contains a key itself. Bearer tokens, JWTs and some `sk-` keys in error messages are masked, but formats such as Anthropic keys (`sk-ant-…`) and OpenAI project keys (`sk-proj-…`) are not. The user name in macOS and Linux paths is removed; in Windows paths (`C:\Users\…`) it is not. Read the report before you send it and delete any key you find.
+The configuration summary omits key values, but error messages can still contain secrets. Bearer tokens, JWTs and some `sk-` keys in error messages are masked, but formats such as Anthropic keys (`sk-ant-…`) and OpenAI project keys (`sk-proj-…`) are not. The user name in macOS and Linux paths is removed; in Windows paths (`C:\Users\…`) it is not. Read the report before you send it and delete any key you find.
 
 ## Find the logs {#logs}
 

@@ -11,7 +11,7 @@ related: [digital-humans/create, digital-humans/capabilities, advanced/private-s
 ::: say
 > Find a Digital Human in the Store that sums up tech news every day, and install it in this workspace.
 
-Halo searches the Store, lists a few good matches for you to choose from, and installs your pick in the current workspace. **Prerequisite**: **Operate Halo** under **＋ › Capabilities** in the message box must be on.
+Ask in the workspace where you want to install it. Halo searches the Store, suggests a few matches and installs your pick in that workspace.
 :::
 
 ## Open the Store {#open}
@@ -19,7 +19,8 @@ Halo searches the Store, lists a few good matches for you to choose from, and in
 Click **Store** on the left rail to open "Explore · Store":
 
 - The search box at the top searches every source at once, matching names, descriptions, authors and tags.
-- Below it are four tabs: **Discover**, **Digital Human**, **Skill** and **MCP**. **Discover** is the Store's front page; in the official build it lists everything (**All Apps**), and a company's own store may add featured picks and collections; the other three show one kind each, with category filters and **Load more** at the bottom.
+- Browse **Discover** for all apps, featured picks and collections, or select **Digital Human**, **Skill** or **MCP** to filter by category. Click **Load more** at the bottom. The selection depends on your sources.
+- If the Store offers **Command-line tools**, check [CLI tools](/en/features/cli-tools) for device requirements and installation steps.
 - If the list looks out of date, click **Refresh** next to the search box.
 
 ![The Digital Human tab of Explore · Store: the search box, Refresh and Publish App at the top, then category filters and Digital Human cards](/images/digital-humans/store/browse.en.webp)

@@ -36,6 +36,8 @@ related: [troubleshooting/api-errors, troubleshooting/install, troubleshooting/c
 
 ## 连接模型、获取模型列表时 {#model-setup}
 
+如果只有旧对话提示 Claude Code 或 Codex 不可用，先在运行 Halo 的电脑上打开 **设置 › 高级**，接入对应引擎。看到 **继续使用 Halo SDK** 时，也可选它接着做。若来源是 **Claude Code CLI**，切到 Halo SDK 还需要[更换来源](/troubleshooting/api-errors#sign-in)。
+
 | 看到的提示 | 意思 | 怎么办 |
 |---|---|---|
 | 「API 密钥无效或没有权限」 | Key 填错了，或者没有这个模型的权限 | 重新复制 Key；确认账户能用这个模型 |
@@ -43,6 +45,8 @@ related: [troubleshooting/api-errors, troubleshooting/install, troubleshooting/c
 | 「请求频率受限或配额已用尽」 | 被限流，或额度用完 | 稍后再试，或充值 |
 | 「请求超时，请检查服务器或代理」 | 服务器太慢或代理有问题 | 检查代理设置，稍后再试 |
 | 「无法连接服务器，请检查网络或代理」 | 连不上 | 检查网络、代理和 API URL |
+| 「此端点未找到模型。请输入模型 ID 或检查 URL。」 | 接口没返回模型列表 | 核对 **API URL**，在 **模型 ID** 中填服务商给出的准确名称。有些网关支持对话但不提供模型列表 |
+| 「为此端点输入模型 ID」 | 这个接口需要指定模型 | 填平台提供的模型 ID，不是账号名 |
 | 「获取模型失败」 | 其他原因 | 看冒号后面服务商给的说明 |
 
 **测试连接** 的结果只有英文，比如 "Invalid API key"、"Rate limited - try again later"、"Cannot connect to API server - check URL"，意思和上表对应。详见 [获取 API Key](/getting-started/api-keys)。
@@ -102,7 +106,7 @@ related: [troubleshooting/api-errors, troubleshooting/install, troubleshooting/c
 
 连续出错时，Halo 会自己重置 AI 引擎；还不行，会弹出英文的「Halo is having trouble」，可以选 **Restart App**（重启）或 **Try to Fix**（修复）。
 
-也可以手动处理：打开 **设置 › 系统 › 系统诊断**，点 **运行诊断**，再点 **重置 AI 引擎**；还不行就点 **重启应用**，详见 [重置 AI 引擎或重启](/troubleshooting/diagnostics#recover)。要找人帮忙时，点 **复制报告** 或 **导出报告**。报告不含 Key 本身。错误信息里的 Bearer 令牌、JWT 和部分 `sk-` 开头的 Key 会被遮盖，但 Anthropic（`sk-ant-…`）和 OpenAI 项目 Key（`sk-proj-…`）这类格式不会；macOS、Linux 路径里的用户名会被隐去，Windows 路径的不会。发出前先通读一遍，删掉看到的 Key。
+也可以手动处理：打开 **设置 › 系统 › 系统诊断**，点 **运行诊断**，再点 **重置 AI 引擎**；还不行就点 **重启应用**，详见 [重置 AI 引擎或重启](/troubleshooting/diagnostics#recover)。要找人帮忙时，点 **复制报告** 或 **导出报告**。配置摘要不列出 Key 的值，但错误信息可能包含密钥。错误信息里的 Bearer 令牌、JWT 和部分 `sk-` 开头的 Key 会被遮盖，但 Anthropic（`sk-ant-…`）和 OpenAI 项目 Key（`sk-proj-…`）这类格式不会；macOS、Linux 路径里的用户名会被隐去，Windows 路径的不会。发出前先通读一遍，删掉看到的 Key。
 
 ## 下一步 {#next-steps}
 

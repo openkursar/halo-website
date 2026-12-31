@@ -8,7 +8,7 @@ related: [features/spaces, features/memory, features/models, features/parallel-w
 
 # 使用技巧
 
-下面每条技巧只讲怎么做、为什么，细节都在链接的页面里。适用于 Halo 3.0.4。
+下面每条技巧只讲怎么做、为什么，细节都在链接的页面里。
 
 | 我想… | 看这条 |
 |---|---|
@@ -107,7 +107,7 @@ related: [features/spaces, features/memory, features/models, features/parallel-w
 你本人使用时，AI 运行命令、改文件、删文件都**不会逐次征求同意**。**设置 › 系统** 的 **权限** 卡片上标着 **完全权限模式**，**信任模式** 一直打开，不能关闭。所以：
 
 - **大改之前先备份，或先用 Git 提交一次。** 改坏了可以回退。代码项目可以在 [变更](/features/code-review) 里查看和提交改动。
-- **不需要时关掉操作 Halo。** **操作 Halo** 默认关闭。打开后，AI 能改动这台 Halo 里所有的工作区、数字人和团队，删除也没有确认弹窗。新会话会沿用你上次的开关设置，用完记得在 **＋ › 能力** 里关掉。见[操作 Halo](/features/operate-halo)。
+- **先列清单，再决定改哪些。** 普通会话可以按需[操作 Halo](/features/operate-halo)，范围不限于当前工作区。比如先说「列出最近没运行的数字人，不要改动」，核对名字后再指定要暂停哪一位。
 - **远程访问用强密码。** 任何拿到访问密码的人都能完全控制这台 Halo。自定义密码要 8–64 位，包含大小写字母和数字；不用时关掉远程访问。
 
 更多见[安全、隐私与数据流](/advanced/security)。

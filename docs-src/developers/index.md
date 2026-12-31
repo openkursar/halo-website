@@ -8,7 +8,7 @@ related: [developers/quickstart, developers/api/, server/, developers/digital-hu
 
 # 开发者
 
-Halo 在窗口里能做的事，你自己的代码也能做。本节介绍怎样从脚本和服务里调用 Halo、把它作为服务端运行、开发数字人和技能，以及分享你做的东西。
+用 HTTP API 把任务交给 Halo，再通过 WebSocket 接收进度和结果。本节介绍怎样从脚本和服务里调用 Halo、把它作为服务端运行、开发数字人和技能，以及分享你做的东西。
 
 ## 从哪里开始 {#start}
 
@@ -23,7 +23,7 @@ Halo 在窗口里能做的事，你自己的代码也能做。本节介绍怎样
 
 ## 调用 Halo {#api}
 
-Halo 接受 HTTP 请求，并通过 WebSocket 实时推送进度：桌面版在 **设置 › 远程访问** 开启时提供，Halo Server 始终提供。除了登录和状态检查，每个 API 调用都要带上访问密码，它能完全控制这台 Halo。
+Halo 接受 HTTP 请求，并通过 WebSocket 实时推送进度：桌面版在 **设置 › 远程访问** 开启时提供，Halo Server 始终提供。直连时用访问密码鉴权，中继连接用登录返回的会话令牌。两者都能控制这台 Halo，请妥善保管。
 
 - [HTTP API 概览](/developers/api/)：地址、鉴权、错误，以及按分组列出的全部操作
 - [WebSocket 事件](/developers/api/websocket)：实时跟进回复和状态

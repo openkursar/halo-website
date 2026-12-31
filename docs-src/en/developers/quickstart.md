@@ -23,7 +23,9 @@ Halo desktop offers the API only while Remote Access is on:
 2. Copy the **Local Address**, such as `http://localhost:3456`. To call from another device, copy the **LAN Address** instead.
 3. Copy the **Access Password**.
 
-On Halo Server, skip this step: the address is `http://<HOST>:8080` by default, and the access password is the value of the `HALO_REMOTE_PASSWORD` environment variable.
+On Halo Server, skip this step. The default address is `http://<HOST>:8080`. If there's no valid saved password, set `HALO_REMOTE_PASSWORD` before startup.
+
+The examples assume a direct connection. For a relay connection, [sign in first](/en/developers/api/#lockout) and use the returned `session` as `HALO_TOKEN`.
 
 ::: danger The access password is an admin password
 Whoever has the access password has full control of this Halo. Use it only in your own terminal and on your servers; never share it or commit it to a repository.

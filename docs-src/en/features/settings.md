@@ -8,9 +8,9 @@ related: [features/models, features/remote-access, advanced/security, advanced/u
 
 # Settings reference
 
-Click **Settings** in the left navigation rail to open Settings. It has 9 sections, in the same order as this page: **AI Model**, **Message Channels**, **App Store**, **Appearance**, **System**, **Advanced**, **Remote Access**, **Recommend Halo** and **About**. This page lists what every option does, its default and its limits in Halo 3.0.4. For step-by-step instructions, follow the link in each row. Options without a **Save** button take effect as soon as you change them.
+Click **Settings** in the left navigation rail. Open [AI Model](#ai-model) to connect accounts, set up a backup model or choose an image account. To change the default engine, open [Advanced](#agent-engine). The tables below follow the order of the settings page.
 
-Halo can't change these general settings for you. You change theme, language, permissions, system behaviour and Remote Access yourself. The one thing it can do is switch the model source or model, and only after you turn on **Operate Halo**. See [what stays manual](/en/features/operate-halo#what-stays-manual).
+Regular workspace conversations can use **Operate Halo** as needed, for example to switch between configured models. Add accounts, enter keys, change the theme and enable Remote Access yourself in Settings. See [what stays manual](/en/features/operate-halo#what-stays-manual).
 
 ::: info Note
 A Halo provided by your company may show different options. Sign-in methods, message-channel help links, store sources, browser allowed sites, Internet Access and the built-in gateway can all depend on the build. Your screen is the authority.
@@ -33,12 +33,15 @@ When you open Settings in a browser (through Remote Access) or in the Android ap
 
 | Item | What it does | Default | Notes |
 |---|---|---|---|
-| Source list (radio buttons) | The selected source becomes the global current source | — | A source you just saved becomes current. Delete the current source and the first one left in the list takes over |
+| Source list (radio buttons) | The selected source becomes the global current source | — | A newly added source becomes current. Editing an existing API account leaves a selected load-balancing group in place |
 | **Provider**, **Auth Type**, **API URL** (expanded card) | Show the source's type and address | — | **API URL** appears on API-key sources only |
-| **Edit** / **Delete** | API-key sources: change it, or delete it (confirm with **Confirm Delete**) | — | — |
+| **Edit** / **Delete** | Change or remove an API-key account | — | The confirmation lists affected load-balancing groups |
 | **Edit** / **Logout** | Sign-in sources: rename the account and change model settings, or sign out | — | **Logout** has no confirmation step |
 | **Remove** | Claude Code CLI source: remove it from Halo | — | The CLI keeps its own login. macOS only; hidden in remote clients |
-| **Add AI Provider** | Add an API-key source | — | — |
+| **Add AI Provider** | Add an API-key source | — | The arrow on the right opens **More ways to add** |
+| **Create Load-Balancing Group** | [Set up backups or spread new chats across accounts](/en/features/load-balancing) | Use in order | Up to 20 groups, each with 10 account/model pairs |
+| **Configure model assignments** | [Assign a model or group to subtasks](/en/features/multi-model) | Inherit parent Agent | Configure at least one target to enable **AI selects by task** |
+| **Image generation** | [Choose an account for generating and editing images](/en/features/image-generation) | Separate from chat | ChatGPT or OpenAI Images-compatible accounts |
 | **OAuth Login** group | Sign in with an account, such as Claude, ChatGPT or GitHub Copilot | — | Which sign-in methods are listed depends on the build |
 | **Preset API** group | Fixed gateways preset by the build; you only enter an API key | not shown | Appears only in builds that preset a gateway |
 
@@ -89,11 +92,13 @@ The tray menu, the app menu and some system dialogs are English only and don't f
 |---|---|---|---|
 | **Permissions** (badge **Full Permission Mode**) | States that the AI runs operations without asking you one by one | **Trust Mode** on | The switch is locked on. See [tool permissions](/en/advanced/security#tool-permissions) |
 | **Browser Allowed Sites** | Adds your own sites to the AI Browser's allowlist | not shown | Appears only in some builds. See [AI Browser](/en/features/ai-browser) |
-| **Browser data › Clear browser data** | Clears cookies, site storage and cache of the shared browser | — | New in 3.0.4. Signs out of every site, including the ones Digital Humans use. Halo data is kept. Can't be undone |
+| **Browser data › Clear browser data** | Clears cookies, site storage and cache of the shared browser | — | Signs out of every site in the shared browser, including the ones Digital Humans use. Halo data is kept. Can't be undone |
 | **Auto Launch on Startup** | Starts Halo when you log in to the OS | off | Works on macOS and Windows; has no effect on Linux |
 | **Task Notifications** ("Notify when a task completes in the background") | An OS notification when a conversation finishes a turn while the Halo window isn't in front | off | Clicking it brings Halo forward. Digital Human notifications don't depend on it; set them in the Digital Human's **Capabilities and settings › Messages & Notifications › System Notifications** |
 | **Proxy** | The proxy for Halo's own traffic: model requests, the Store, and the AI engine and MCP processes Halo starts. Update checks and downloads don't use it; they always use the system proxy | empty = system proxy | `http://` and `https://` only. Click **Save** or press <kbd>Enter</kbd>. A SOCKS proxy set in the OS works only while this field is empty |
-| **Don't use the proxy for** | Addresses that skip the proxy, comma-separated | empty | New in 3.0. `.example.com` matches subdomains only; add `example.com` for the domain itself. IP ranges such as `10.0.0.0/8` work. Local addresses never use the proxy. Changes apply to conversations started afterwards |
+| **More proxy settings › Message channels use the proxy** | Routes WeCom, Feishu and WeChat bots through this proxy | on | Uses the system proxy if blank. Turn off if only AI requests should use the proxy. |
+| **More proxy settings › Block direct AI connections** | Requires a proxy for Claude and ChatGPT OAuth accounts | off | Blocks those requests if the proxy is unavailable or the address bypasses it. Other models aren't affected. |
+| **More proxy settings › Don't use the proxy for** | Addresses that skip the proxy, comma-separated | empty | `.example.com` matches subdomains only; add `example.com` for the domain itself. IP ranges such as `10.0.0.0/8` work. Local addresses never use the proxy. Changes apply to conversations started afterwards |
 | **Also apply to AI Browser** | Makes the AI Browser use the proxy above | off | Appears only after you enter a proxy URL; when off, the AI Browser uses the system proxy |
 | **Browser User-Agent** | Replaces the User-Agent the AI Browser sends | empty = built-in default | Up to 1024 characters. Applies to open pages as soon as you save |
 | **Log Files › Open Folder** | Opens the log folder in your file manager | — | `main.log` rotates at 10 MB and keeps 5 archives. Locations: [Where Halo keeps your data](/en/advanced/config-paths) |
@@ -105,7 +110,9 @@ The tray menu, the app menu and some system dialogs are English only and don't f
 
 For troubleshooting steps, see [Logs and diagnostics](/en/troubleshooting/diagnostics). For proxy setups, see [Model gateway and proxy](/en/advanced/gateway-and-proxy).
 
-## Advanced <Badge type="info" text="Desktop only" /> {#advanced}
+## Advanced {#advanced}
+
+Desktop offers all options. Remote Access to a desktop hides this section. The web client of a headless server shows **Advanced** and **Federation Gateway**, but it can't set up local Claude Code or Codex installations.
 
 The section opens with a banner: "Changes here affect all AI agent behavior. New settings take effect on the next conversation."
 
@@ -113,12 +120,12 @@ The section opens with a banner: "Changes here affect all AI agent behavior. New
 
 | Option | Description | Default | Notes |
 |---|---|---|---|
-| Claude Code SDK | The official Anthropic Claude Code engine | yes | — |
-| Halo SDK | Halo's own engine, light on resources with faster startup | — | <Badge type="warning" text="Experimental" /> |
-| Codex SDK | The OpenAI Codex engine, better suited to GPT-family models | — | <Badge type="warning" text="Experimental" /> |
-| DeepSeek dsh | The DeepSeek dsh runtime, best with DeepSeek models | — | <Badge type="warning" text="Experimental" />, new in 3.0 |
+| Halo SDK | Built in, with fast startup and low memory use | yes | Supports workspace conversation goals |
+| Claude Code | Connect an installation or download a compatible version | no | Required for CLI-delegated sign-in |
+| Codex | Connect an installation or download a compatible version | no | Experimental; single OpenAI-compatible account only |
+| DeepSeek dsh | Best suited to DeepSeek models | no | Experimental; availability depends on your build |
 
-A change needs a restart. When "Restart required for the engine change to take effect." appears, click **Restart Now**. The new engine applies only to new conversations and new tasks; existing conversations can't switch engines. An engine missing from your build shows **Not included in this build** and can't be selected. How the engines differ: [Agent engines](/en/features/agent-engines).
+Changing the default requires no restart and affects only new conversations and tasks. To change an existing workspace chat, click the model name beside the composer, expand **Advanced**, select a **Conversation engine** and click **Change engine**. It takes over on the next turn after the chat becomes idle. See [Agent engines](/en/features/agent-engines#switch).
 
 ### Built-in MCP Extensions {#built-in-mcp-extensions}
 
@@ -134,14 +141,14 @@ Click **Built-in MCP Extensions** to expand it. Apart from Digital Humans, these
 | Cross-Conversation Interop | Lets a conversation list, read and message other conversations in the same workspace | on |
 | Cross-Conversation Sending | Allows delivering messages to other conversations, not just reading them; only applies while the row above is on | on |
 
-Every extra tool adds tokens to each message. Start a new session or restart Halo for a change to take effect. What these tools do: [built-in tools](/en/features/capabilities#built-in-tools).
+Extra tool descriptions can use context and tokens. Changes apply to new sessions without interrupting running work. What these tools do: [built-in tools](/en/features/capabilities#built-in-tools).
 
 ### Turn, team and conversation limits {#limits}
 
 | Item | What it does | Default | Range |
 |---|---|---|---|
 | **Max Turns per Message** | How many tool-call rounds the AI may run for one message | 999 | 10–9999. An old setting of 50 is raised to 999 automatically on upgrade to 3.0 |
-| **Digital Team Turn Timeout** | How long one team member's turn may run | 60 minutes | 5–1440 minutes; new in 3.0 |
+| **Team member turn time limit** | How long one team member's turn may run | 60 minutes | 5–1440 minutes; takes effect after Halo restarts |
 | **Digital Team Circuit Breaker Limits › Max messages per run** | A team run stops automatically past this many messages | 2000 | 10–5000; new in 3.0 |
 | **Digital Team Circuit Breaker Limits › Max chained replies** | Cap on Digital Humans replying back and forth; resets when a person steps in | 8 | 1–100; new in 3.0 |
 | **Digital Team Concurrency Limit** | Team member turns running at the same time on this computer | 10 | 1–100; new in 3.0 |
@@ -155,7 +162,9 @@ Every extra tool adds tokens to each message. Start a new session or restart Hal
 While Developer Mode is on, `http-raw.log` records full request headers and bodies as they are, including your API keys and conversation content. Turn Developer Mode off before you send logs to anyone. To share details, prefer the sanitized **Export Report** in **System Diagnostics**.
 :::
 
-### Claude CLI Integration {#claude-cli-integration}
+### Claude Code compatibility {#claude-cli-integration}
+
+Expand **Claude Code compatibility** at the bottom of Advanced and look for **Configuration and one-time migration**.
 
 Three expandable panels at the bottom of the section decide where the Claude Code engine reads skills, settings and MCP config from.
 
@@ -177,7 +186,7 @@ Three expandable panels at the bottom of the section decide where the Claude Cod
 | **Access Password** | The password for signing in from a remote client | auto-generated, 12 characters | A custom password needs 8–64 characters with upper case, lower case and a digit |
 | **Internet Access › Start Tunnel** | Gets a permanent public address for this device | off | Needs internet, no account. **Change address** stops the old address at once. Missing in some builds |
 | **Scan to Access** | A QR code that opens the public address on a phone | — | Shown only while the tunnel runs; the code holds no password |
-| **Federation Gateway** | A relay server so team members on other networks can join | empty (LAN-only teams) | Shown even when Remote Access is off. Restart Halo to apply changes to existing team connections. See [Federation Gateway](/en/advanced/federation-gateway) |
+| **Federation Gateway** | A relay server so team members on other networks can join | blank uses the built-in gateway if provided, otherwise LAN only | Shown even when Remote Access is off. Restart Halo to apply changes to existing team connections. See [Federation Gateway](/en/advanced/federation-gateway) |
 
 ::: danger Warning
 Anyone with the access password has full control of this computer's Halo, including reading and writing files and running commands. Internet access is relayed through a tunnel service and Halo's address service; it is not peer-to-peer.
@@ -202,9 +211,9 @@ The share text is in Chinese when the UI language is Chinese, and in English oth
 
 | Item | What it does | Notes |
 |---|---|---|
-| **Version** | Shows the version and build time, e.g. `3.0.4 (<build date>-<time>)` | Preview builds show a **Preview channel** badge. There is no channel switch in the UI |
+| **Version** | Shows the version and build time | Preview builds show a **Preview channel** badge. There is no channel switch in the UI |
 | **Check for updates** | Checks once, right now | The button shows **Checking...**, download progress, then **New version available** or **Already up to date**; on failure **Check failed — tap to retry**. A manual check clears any "Remind me later" |
-| **Build** | Shows "Powered by Claude Code" | — |
+| **Product** | Shows “Halo AI Workstation” | Check the model card in chat for the current engine |
 | **Help**: **Docs**, **Feedback** | Opens the docs site, or GitHub to report an issue | — |
 
 Halo also checks on its own: 5 seconds after launch, then every 60 minutes, and after the computer wakes from sleep. New versions download in the background with no notice while downloading. When one is ready, a single prompt appears:

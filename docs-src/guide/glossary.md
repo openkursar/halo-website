@@ -86,11 +86,11 @@ AI 为当前任务临时组建的团队，任务结束即解散，想保留可�
 
 ## 能力 {#capabilities}
 
-输入框 ＋ 里按会话开关的能力。AI 可以请你打开，但不能自己打开。
+在工作区会话里，点输入框旁的 ＋ 可以查看 AI 能做什么。网页控制、团队协作等内置能力由 AI 按需调用，不用逐项打开。数字人可用的能力在它自己的设置里选。
 
 - 英文：capabilities
 - 界面上的文字：「能力」「网页控制」「AI 终端」「文字识别」「操作 Halo」「团队协作」
-- 详见：[能力开关](/features/capabilities)
+- 详见：[AI 能力与权限](/features/capabilities)
 
 ## 能力库 {#capability-library}
 
@@ -114,6 +114,14 @@ AI 为当前任务临时组建的团队，任务结束即解散，想保留可�
 
 - 英文：MCP server
 - 界面上的文字：「MCP」
+- 详见：[MCP 服务器](/features/mcp)
+
+## 工具加载 {#tool-loading}
+
+决定 Halo SDK 何时读取 MCP 工具的详细说明。默认「始终加载」；选「按需」后，AI 先看服务的能力描述，需要时再查具体工具。这个设置不改变连接状态或工具权限。
+
+- 英文：tool loading
+- 界面上的文字：「Halo SDK 工具加载」「始终加载」「按需」「能力描述」
 - 详见：[MCP 服务器](/features/mcp)
 
 ## 知识库 {#knowledge-base}
@@ -281,6 +289,30 @@ AI 来源是一个账号或一个 Key；每个来源提供若干模型；模型�
 - 界面上的文字：「AI 模型」「配置 AI 来源」「管理 AI 提供商」「切换模型」
 - 详见：[模型与账号](/features/models)
 
+## 负载均衡组 {#load-balancing-group}
+
+把几个账号下的模型放在一起，按顺序选用，或让新会话分散到不同账号。遇到配额用完或服务故障时，Halo 会尝试组内其他模型。切换后，处理会话的服务商和费用可能变化。
+
+- 英文：load-balancing group
+- 界面上的文字：「创建负载均衡组」「优先使用」「分散使用」
+- 详见：[负载均衡](/features/load-balancing)
+
+## 模型分配 {#model-assignments}
+
+决定新建的子 Agent 用哪个模型。默认沿用分派任务的 Agent 的模型，也可以让 AI 根据你写的用途来选。主会话的模型不变。
+
+- 英文：model assignments
+- 界面上的文字：「配置模型分配」「继承父 Agent」「AI 按任务选择」
+- 详见：[多模型协作](/features/multi-model)
+
+## 图片生成 {#image-generation}
+
+让 Halo 根据描述画图，或按要求修改已有图片。图片模型可以单独配置，移除图片来源不会断开对话账号。
+
+- 英文：image generation
+- 界面上的文字：「图片生成」「添加图片来源」「图片模型」
+- 详见：[生成和编辑图片](/features/image-generation)
+
 ## 深度思考 {#deep-thinking}
 
 模型回答前思考的深浅，从「关闭」到「最大」，按会话设置。
@@ -299,7 +331,7 @@ AI 来源是一个账号或一个 Key；每个来源提供若干模型；模型�
 
 ## Agent 引擎 {#agent-engine}
 
-驱动 AI 干活的运行时：默认是 Claude Code SDK，另有 Halo SDK、Codex SDK 和 DeepSeek dsh（后三个为实验性）。
+负责把模型的指令变成实际操作，例如读文件、运行命令。默认是 Halo SDK，其他选项包括 Claude Code、Codex 和 DeepSeek dsh。更改默认引擎只影响新会话和新任务。
 
 - 英文：agent engine
 - 界面上的文字：「AI Agent 引擎」
@@ -315,7 +347,7 @@ AI 来源是一个账号或一个 Key；每个来源提供若干模型；模型�
 
 ## 操作 Halo {#operate-halo}
 
-一项能力：打开后，AI 可以通过 Halo 自己的接口替你改设置、管理工作区和数字人。
+让 AI 通过 Halo 自己的接口替你改设置、管理工作区和数字人。在工作区会话里可以直接提出要求，例如「帮我建一个每周写周报的数字人」。
 
 - 英文：Operate Halo
 - 界面上的文字：「操作 Halo」

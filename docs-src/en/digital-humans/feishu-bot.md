@@ -48,7 +48,7 @@ Scanning from Settings always creates a new Digital Human. To have an existing o
 - open that Digital Human, switch to **Capabilities and settings**, and under **Messages & Notifications › Bot Access** click **Scan to add a bot › Feishu bot**, then scan as above; or
 - pick another Digital Human under **Backend** in the bot's card, and confirm "Rebind this bot?".
 
-**Backend** can also be a member of a team (listed under "Team: ‹team name›"). People in Feishu then reach that member, which can bring in its teammates, and these chats appear under **IM conversations** in the team workbench.
+**Backend** can also be a member of a team (listed under "Team: ‹team name›"). People in Feishu then reach that member, which can bring in its teammates, and these chats appear under **IM** in the team workbench.
 
 ## Use it in groups {#groups}
 

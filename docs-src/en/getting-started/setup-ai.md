@@ -17,7 +17,7 @@ An API key comes from your model provider's website. The steps for each provider
 
 ## Which option should I choose? {#which-option}
 
-After you pick a language and theme on first launch, you see "Welcome to Halo" and "Select a method to start". Choose by your situation:
+After you pick a language and theme on first launch, you see "Welcome to Halo" and "Select a method to start". Look for **Claude**, **GitHub Copilot** or **Custom API**. Some builds also offer Tencent, Kiro or ChatGPT. Providers decide which models you can use, quota and pricing.
 
 | Your situation | Choose | What happens next |
 |---|---|---|
@@ -29,7 +29,7 @@ After you pick a language and theme on first launch, you see "Welcome to Halo" a
 | Your company gave you an API key, or you bought one from a provider such as OpenAI, Anthropic, DeepSeek or OpenRouter | **Custom API** | Paste the key, pick the provider, test and save |
 | You want to look around first | **Skip for now** | Halo opens; you can't chat until you add a model |
 
-![The "Welcome to Halo" screen: a Claude button at the top, then "Or choose another method" with Tencent, Kiro, ChatGPT, GitHub Copilot and Custom API, and "Skip for now" at the bottom](/images/getting-started/setup-ai/sign-in-options.en.webp)
+![Welcome to Halo with Claude, GitHub Copilot, Custom API and Skip for now](/images/getting-started/setup-ai/sign-in-options.en.webp)
 
 ::: info Your options may differ
 The sign-in options depend on the Halo build you use. A Halo provided by your company may show different options; go by what's on your screen.
@@ -71,12 +71,12 @@ Finish within 10 minutes. If it times out, click **Claude** again.
 2. Paste your key into the box under **API Key** (it says "Enter your API Key").
 3. Under **Provider**, choose which provider the key belongs to. You can type to search. There is no default, so you have to pick one.
 4. **API URL** fills in by itself. Change it only for a company gateway or a proxy.
-5. Click **Test connection** and wait for "Connection successful".
-6. Click **Save and enter**.
+5. If you see **Model ID**, follow the field's hint. For a gateway that supports chat but doesn't list models, enter the exact ID from its administrator. If the field is optional, leave it blank to fetch the list.
+6. Click **Test connection**. When you see “Connection successful”, click **Save and enter**. The test sends a request to your provider and may use a little quota. Never paste your key into chat.
 
 ![The Custom API form: an API Key box at the top, DeepSeek chosen as the provider, the API URL filled in, "Connection successful" and a "Save and enter" button below](/images/getting-started/setup-ai/custom-api.en.webp)
 
-When you save, Halo reads the provider's model list and picks the first model. You can switch models later, next to the message box.
+Halo uses the model ID you entered or the one filled in by the test. With the field blank, it picks the provider preset's default when available, otherwise the first listed model. Switch later beside the composer. If the endpoint has no model list, ask your provider for the ID.
 
 Provider names in the list are the providers' own names, such as "OpenAI API", "Claude (Anthropic) API", "DeepSeek" or "OpenRouter". The full list is in [Get an API key](/en/getting-started/api-keys#providers).
 
@@ -89,7 +89,7 @@ Click **Skip for now** ("Configure your AI later in Settings") at the bottom. Ha
 Halo can't chat until you add a model. The model button next to the message box shows "Configure AI Source"; click it to open **Settings › AI Model**.
 
 ::: done
-When you see "What do you want to do today?" with the message box in the middle, your model is connected.
+The composer appears even if you skipped setup. To check the connection, look for a model name beside it and send “Reply only with: connected”. A reply confirms the model can chat. This uses the selected account's quota. The default [Halo SDK](/en/features/agent-engines) is ready to use; no other engine is required.
 :::
 
 ## What you can do later {#later}
@@ -107,7 +107,7 @@ Go back to Halo, click **Cancel**, and click the same option again. For Claude, 
 
 ### claude.ai or chatgpt.com won't open
 
-That's a network problem, not a Halo problem. Use **Tencent** or **Custom API** instead. If you need a proxy to get online: click **Skip for now**, open **Settings › System › Proxy**, enter your proxy address and save, then sign in under **Settings › AI Model**.
+Check that your browser can open the sign-in site. If you need a proxy, click **Skip for now**, enter and save the address in **Settings › System › Proxy**, then sign in under **Settings › AI Model**. Your browser needs proxy access too. If **More proxy settings › Block direct AI connections** is on, these requests are blocked when the proxy is unavailable or the address bypasses it.
 
 ### Saving shows an error, or the connection test fails
 

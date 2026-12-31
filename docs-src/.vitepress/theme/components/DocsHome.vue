@@ -57,6 +57,10 @@ const TASKS: { slug: string; hash?: string; zh: string; en: string }[] = [
   { slug: 'digital-humans/collaboration', zh: '一句话组建团队', en: 'Build a team with one sentence' },
   { slug: 'features/knowledge-base', zh: '让 AI 基于我的文档回答', en: 'Let the AI answer from my documents' },
   { slug: 'developers/quickstart', zh: '调用 Halo API', en: 'Call the Halo API' },
+  { slug: 'features/image-input', hash: 'media', zh: '定位录屏里的问题', en: 'Find a problem in a screen recording' },
+  { slug: 'features/image-generation', zh: '生成或修改一张图片', en: 'Create or edit an image' },
+  { slug: 'features/load-balancing', zh: '为模型设置备用账号', en: 'Set up a fallback account' },
+  { slug: 'features/multi-model', zh: '让不同模型分工协作', en: 'Split work across models' },
 ]
 
 const ROLES: { main: string; links: string[]; zh: [string, string]; en: [string, string] }[] = [
@@ -65,6 +69,12 @@ const ROLES: { main: string; links: string[]; zh: [string, string]; en: [string,
     links: ['getting-started/install', 'getting-started/setup-ai', 'getting-started/first-chat'],
     zh: ['我是新手', '从安装到完成第一个任务，每一步都写明你会看到什么。'],
     en: ["I'm new to Halo", "From installing to finishing your first task, with what you'll see at each step."],
+  },
+  {
+    main: 'features/',
+    links: ['features/conversations', 'features/files-and-canvas', 'features/office-documents'],
+    zh: ['处理日常工作', '找回之前的提问，在画布里看 AI 操作网页，检查生成的文档。'],
+    en: ['Everyday work', 'Revisit a question, follow the browser in the canvas and review a finished document.'],
   },
   {
     main: 'digital-humans/overview',

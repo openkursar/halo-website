@@ -44,7 +44,9 @@ related: [getting-started/install, advanced/updates, advanced/security, server/]
 | Windows | `Halo-Setup-<版本号>.exe`（NSIS 安装程序） | **没有数字签名** | 带界面的安装向导，按用户安装，可以更改安装位置 |
 | Linux | `Halo-<版本号>.AppImage` | — | 加上可执行权限后直接运行 |
 
-`<版本号>` 换成实际版本，例如 `3.0.4`。
+`<版本号>` 换成下载页显示的完整版本号。先选一台代表性电脑验证：用 **设置 › 高级 › AI Agent 引擎** 核对默认的 Halo SDK，在测试工作区发一条消息，再验证团队实际要用的命令、模型和代理。需要 Claude Code 时，另行检查安装和接入情况；不要假定所有电脑都有同一个外部引擎。
+
+![高级设置中的 AI Agent 引擎与工具选项](/images/features/settings/advanced.zh.webp)
 
 部署时要注意：
 
@@ -141,7 +143,7 @@ Halo 没有提供可供管理员下发的配置文件或策略模板。
 
 ## 多人共用或服务器部署 {#halo-server}
 
-想让多人通过浏览器或 Android 应用使用同一个 Halo，或者把数字人当作后端服务，用 [Halo Server](/server/)：它是同一个 Halo 在 Linux x64 容器里无界面运行，用环境变量配置。Halo Server 只支持 **自定义 API** 接入模型，没有自动更新，**系统**、**高级**、**远程访问** 设置也不显示。
+需要让数字人作为后端服务持续运行时，使用 [Halo Server](/server/)。它在 Linux x64 容器里运行，默认用 **自定义 API** 接入模型，升级需要替换镜像。浏览器里可以打开 **设置 › 高级** 和独立的 **联邦网关**，没有 **系统** 和 **远程访问**。访问密码等同于管理员凭据；不要把它发给多位员工当作各自的登录账号。
 
 ## 遇到问题 {#troubleshooting}
 

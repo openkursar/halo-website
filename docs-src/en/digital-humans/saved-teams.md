@@ -17,7 +17,7 @@ Say it in the conversation that has the temporary collaboration. Halo keeps it a
 
 > Have the competitor research team produce a competitor report every Monday at 9 am.
 
-Halo gives the team a schedule. **Prerequisite**: **Operate Halo** under **＋ › Capabilities** in the message box must be on.
+Ask in the team's workspace. Set the team's goal to produce the competitor report, then ask Halo to schedule it.
 :::
 
 ## Two ways to get a saved team {#ways}
@@ -28,7 +28,7 @@ Halo gives the team a schedule. **Prerequisite**: **Operate Halo** under **＋ �
 ## Create a team {#new-team}
 
 1. Click **Digital Humans** on the left rail, switch to **Teams** and click **New team**.
-2. Fill in the **Name** and the **Goal**. Write the goal in plain words: what the team should get done. The lead breaks it down into tasks.
+2. Enter a **Name**. Leave **Goal (optional)** blank if you'll give instructions with each task. Fill it in to have AI suggest members or to run the same assignment on a schedule.
 3. Add **members**, one of two ways:
    - Click **Add a digital human** and pick from the Digital Humans in all your workspaces. If none fits, choose **New digital human…** to create one on the spot.
    - Click **Let AI build the team from the goal**. Halo proposes up to 5 members for the goal and lists each one's name and role under "Confirm the members AI will build". If they look right, click **Confirm and create**.
@@ -42,7 +42,7 @@ Halo gives the team a schedule. **Prerequisite**: **Operate Halo** under **＋ �
 
 When the team is created, Halo makes a lead for it in the workspace you chose, named "‹team name› Lead". The lead breaks down the goal and hands out tasks; it doesn't appear in your **My Digital Humans** list.
 
-Members built by AI only work when this team runs; they never run on their own. Dissolving the team deletes them, but the workspace they worked in stays.
+AI-created members don't run on a schedule of their own. Dissolving the team deletes members created for it unless another team uses them. The workspace stays.
 
 ## Manage members {#members}
 
@@ -52,7 +52,7 @@ Click the gear, **Team settings**, at the top of the workbench. Under **Members*
 - Write its **Duty in this team**. It applies only inside this team, and teammates read it when they hand out work. Changing the Digital Human's own settings affects it everywhere.
 - **Make lead**: promote a member to lead; the old lead becomes an ordinary member.
 - **Remove member**: a Digital Human you added leaves the team and loses only its duty and permissions in this team.
-- **Delete member**: a member built by AI is deleted outright.
+- **Delete member**: if no other team uses this AI-created member, the member and its own data are permanently deleted. The workspace stays.
 
 The lead can't be removed here.
 
@@ -60,19 +60,19 @@ The lead can't be removed here.
 
 Under **Schedule** in **Team settings**, turn on **Run on a schedule**, then pick **By interval** or **By time**; the default is every hour. The choices work as they do for a Digital Human's schedule, see [Schedules and triggers](/en/digital-humans/triggers#schedule), but teams have no **Only on mainland China working days** switch. When the time comes, the lead starts a run on the team's goal.
 
-Manual runs and the HTTP trigger don't depend on this switch; they always work.
+Turning off the schedule doesn't turn off manual runs or HTTP triggers. Without a standing goal, choose **Start task** and give instructions in the conversation.
 
 ## Ways to run a team {#run}
 
-- Click **Run** in **Team settings**; click **Pause** to stop the current run.
+- The team owner can click **Run** on the team details page to work toward the goal once. **Pause run** affects that run only, not tasks started in conversations. If **Run** is missing, check that the team has a goal.
 - Let the schedule run it.
 - **HTTP Trigger**: copy the command under **Team settings › Advanced** so another program can start the team. Calling it from another device needs Remote Access on.
 - In a conversation in the team's workspace, tell Halo: "Have the competitor research team run again, and focus on pricing this time."
 
-Each run appears under **Automated tasks** in the workbench task list, view-only. A new run doesn't start while the previous one is still going.
+On the team details page, filter by **Task source › Automatic runs**. Open a run to review progress, outputs and requests for approval. Runs toward the team goal don't overlap.
 
-::: warning A team you just kept waits for its collaboration to end
-A team kept from a temporary collaboration can run on its own only after that collaboration has finished.
+::: tip Saving the team doesn't move the conversation
+The original work stays in the conversation where it started. If the saved team needs last time's conclusions, attach the report or tell the team where to find it when you start the task.
 :::
 
 ## Periodic checks {#periodic-checks}
@@ -89,11 +89,11 @@ To stop teammates from setting periodic checks on a member, turn off **Let teamm
 |---|---|---|
 | Digital Team Turn Timeout | 60 minutes | The longest one member can work in one turn |
 | Digital Team Circuit Breaker Limits › Max messages per run | 2000 | The cap on messages between members in one run; the run stops when it's reached |
-| Digital Team Circuit Breaker Limits › Max chained replies | 8 | The cap on back-and-forth between members with nobody stepping in |
+| Digital Team Circuit Breaker Limits › Max chained replies | 999 | The limit on consecutive replies between members. The count resets when a person steps in. |
 | Digital Team Concurrency Limit | 10 | How many member turns can run at once on this computer |
 
 ::: done
-The team appears under **Digital Humans › Teams**. For a team with a schedule, a new run appears under **Automated tasks** when the time comes.
+The team appears under **Digital Humans › Teams**. For a team with a schedule, a new run appears under **Automatic runs** when the time comes.
 :::
 
 ## Troubleshooting {#troubleshooting}

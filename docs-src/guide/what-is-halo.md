@@ -1,6 +1,6 @@
 ---
-title: Halo 是什么：开源的 Claude Code 桌面版 AI 工作台
-description: Halo 是开源免费的 AI 桌面应用，把 Claude Code 的 Agent 能力做成人人能用的界面：说一句话就能做文档、操作网页，还能让数字人按计划干活、接入企业微信和飞书。
+title: Halo 是什么：开源的 AI 桌面工作台
+description: Halo 是免费开源的 AI 桌面应用。用自己的模型账号就能做文档、操作网页、修改代码，还能让数字人按计划干活，在企业微信、飞书或微信里接收任务。
 type: explanation
 audience: [all]
 related: [getting-started/install, digital-humans/overview, guide/from-claude-code, advanced/security]
@@ -24,7 +24,7 @@ Halo 会查自己的官方文档，按你的工作给出能直接照着说的例
 |---|---|---|
 | 办公用户 | 一句话做出 Word、Excel、PPT 和 PDF；整理文件；让 AI 打开网页查资料、填表 | [快速开始](/getting-started/) |
 | 想让 AI 自己干活的人 | 建数字人，每天定时汇总、巡检、出报告；接入企业微信、飞书、微信；组团队分工 | [数字人概述](/digital-humans/overview) |
-| 开发者 | Claude Code 完整的 Agent 能力，加上文件预览、变更与代码评审、终端（macOS 和 Windows）、技能和 MCP | [从 Claude Code / Codex 迁移](/guide/from-claude-code) |
+| 开发者 | 修改项目文件、运行测试、查看变更并评审代码；使用 AI 终端（macOS、Windows 和 Linux x64）、技能和 MCP | [从 Claude Code / Codex 迁移](/guide/from-claude-code) |
 | IT 管理员 | 远程访问、手机客户端、无界面的 Halo Server、跨网络团队的联邦网关、私有商店 | [管理员与 IT](/advanced/) |
 
 更多例子见 [场景示例](/use-cases/)。
@@ -33,7 +33,7 @@ Halo 会查自己的官方文档，按你的工作给出能直接照着说的例
 
 - **装在你的电脑上**：支持 macOS 12 及以上、64 位 Windows 和 64 位 Linux。也可以用浏览器或 Android 应用远程连回你的电脑，见 [远程访问](/features/remote-access)。
 - **用你自己选的 AI 模型**：用 Claude、ChatGPT、GitHub Copilot、腾讯、Kiro 账号登录，或者填一个 API Key，见 [连接 AI 模型](/getting-started/setup-ai)。Halo 本身免费；模型的费用由你登录的账号或 Key 所属的平台收取。
-- **默认用 Claude Code 引擎干活**：读写文件、运行命令、操作 [AI 浏览器](/features/ai-browser)、使用 [技能](/features/skills) 和 [MCP](/features/mcp)。设置里还有几种实验性的引擎可选，见 [Agent 引擎](/features/agent-engines)。
+- **默认引擎是 Halo SDK**：不用先装 Claude Code。比如说「打开供应商网站，把最新报价整理成表格」，Halo 就能按需使用 [AI 浏览器](/features/ai-browser) 和 [技能](/features/skills)，不必先打开网页控制。要接入其他工具，可以用 [MCP](/features/mcp)。
 - **数字人在后台按计划运行**：Halo 开着、电脑没睡时，它们按时开工，见 [让数字人一直在线](/digital-humans/keep-running)。
 
 ## 数据在哪里 {#data}
@@ -42,11 +42,13 @@ Halo 会查自己的官方文档，按你的工作给出能直接照着说的例
 
 ## 和 Claude Code 是什么关系 {#claude-code}
 
-Halo 用 Claude Code 的 Agent 能力做底层，命令行能做的事，大部分都可以在 Halo 里用说话的方式交给它。在这之上，Halo 加了可视化的文件和预览、变更视图、远程访问、数字人和团队。已经在用 Claude Code 或 Codex，见 [从 Claude Code / Codex 迁移](/guide/from-claude-code)。
+Halo 最初是为 Claude Code 做的可视化桌面。现在，Claude Code 是可选的 [Agent 引擎](/features/agent-engines) 之一。你可以在桌面版连接本机的 Claude Code 或 Codex，也可以直接用 Halo SDK。更改默认引擎只影响新会话和新任务，已有会话继续用原来的引擎。
+
+想沿用已有的项目和工具，见 [从 Claude Code / Codex 迁移](/guide/from-claude-code)。
 
 ## 名字的含义 {#name}
 
-Halo 读作 `/ˈheɪləʊ/`，也可以用谐音 Hello 来记。
+Halo 读作 `/ˈheɪləʊ/`，重音在第一个音节。
 
 <!-- public:start -->
 ## 开源 {#open-source}

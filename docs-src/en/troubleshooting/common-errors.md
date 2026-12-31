@@ -36,6 +36,8 @@ When a model request fails and Halo is about to retry, a countdown card appears 
 
 ## Connecting a model or fetching its model list {#model-setup}
 
+If only an older conversation says Claude Code or Codex is unavailable, connect that engine under **Settings › Advanced** on the computer running Halo. Alternatively, choose **Continue with Halo SDK** if offered. If the source is **Claude Code CLI**, you’ll also need to [change sources](/en/troubleshooting/api-errors#sign-in) to use Halo SDK.
+
 | Message | Meaning | What to do |
 |---|---|---|
 | "Invalid API Key or no permission" | The key is wrong, or lacks access to that model | Copy the key again; check that your account can use the model |
@@ -43,6 +45,8 @@ When a model request fails and Halo is about to retry, a countdown card appears 
 | "Rate limited or out of quota" | Rate limited, or quota used up | Try again later, or top up |
 | "Request timed out, check the server or proxy" | The server is slow or the proxy has a problem | Check your proxy settings and try again later |
 | "Cannot reach server, check network or proxy" | It can't connect | Check the network, the proxy and the API URL |
+| “No models found at this endpoint. Enter a model ID or check the URL.” | The endpoint didn’t return a model list | Check **API URL** and enter the exact **Model ID** your provider gave you. A gateway can support chat without listing models. |
+| “Enter a model ID for this endpoint” | The endpoint requires a model name | Enter the provider’s ID in **Model ID**, not the account name |
 | "Failed to fetch models" | Another reason | Read the provider's explanation after the colon |
 
 **Test connection** results are in English, such as "Invalid API key", "Rate limited - try again later" and "Cannot connect to API server - check URL"; they mean the same as the table above. See [Get an API key](/en/getting-started/api-keys).
@@ -102,7 +106,7 @@ More in [Bot not replying](/en/troubleshooting/channels).
 
 After repeated errors, Halo resets its AI engine by itself; if that doesn't help, it shows "Halo is having trouble" with **Restart App** and **Try to Fix**.
 
-You can also do it yourself: open **Settings › System › System Diagnostics**, click **Run Diagnostics**, then **Reset AI Engine**; if that fails, click **Restart App**. See [Reset the AI engine or restart](/en/troubleshooting/diagnostics#recover). When you ask someone for help, click **Copy Report** or **Export Report**. The report doesn't contain the key itself. In error messages, Bearer tokens, JWTs and some keys starting with `sk-` are masked, but formats such as Anthropic (`sk-ant-…`) and OpenAI project keys (`sk-proj-…`) are not; user names in macOS and Linux paths are hidden, but not in Windows paths. Read it through before sending and delete any key you see.
+You can also do it yourself: open **Settings › System › System Diagnostics**, click **Run Diagnostics**, then **Reset AI Engine**; if that fails, click **Restart App**. See [Reset the AI engine or restart](/en/troubleshooting/diagnostics#recover). When you ask someone for help, click **Copy Report** or **Export Report**. The configuration summary omits key values, but error messages can still contain secrets. In error messages, Bearer tokens, JWTs and some keys starting with `sk-` are masked, but formats such as Anthropic (`sk-ant-…`) and OpenAI project keys (`sk-proj-…`) are not; user names in macOS and Linux paths are hidden, but not in Windows paths. Read it through before sending and delete any key you see.
 
 ## Next steps {#next-steps}
 

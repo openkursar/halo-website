@@ -16,7 +16,7 @@ You get the key on the model provider's website; Halo can't do this part for you
 An API key is a long string a model provider gives you. It works like a key to your account there: Halo uses it to call that provider's models, and usage is billed to your account with that provider.
 
 - Don't share the key, or paste it into chats or screenshots. If it leaks, delete it on the provider's site and create a new one.
-- The key is stored in Halo's configuration file on your own computer, and Halo's screens only ever show `***`. Halo has no backend server of its own; the key is sent only to the provider you chose. Storage details: [Security, privacy and data flow](/en/advanced/security).
+- Halo stores the key locally and sends it to the endpoint you configure when you test or use the connection. Verify the domain in **API URL** first. Never send a key to an unfamiliar proxy. Storage details: [Security, privacy and data flow](/en/advanced/security).
 
 ## Steps {#steps}
 
@@ -25,10 +25,12 @@ Every provider's site looks different, but the steps are similar:
 1. Open the provider's console (see the tables below), sign up and sign in.
 2. Complete what the provider requires: identity verification, adding credit, or claiming a free quota. Prices and quotas are whatever the provider's site says.
 3. Find the "API keys" page, create a key, and copy it right away. Many providers show the full key only once.
-4. Back in Halo, on "Welcome to Halo", click **Custom API**, paste the key, pick the name in the last column under **Provider**, click **Test connection**, then **Save and enter**. If you already use Halo, do this under **Settings › AI Model › Add AI Provider**.
+4. On “Welcome to Halo”, click **Custom API**. Already in the app? Go to **Settings › AI Model › Add AI Provider**.
+5. Under **Provider**, pick the matching name from the last column below. Check **API URL** and paste the key into **API Key**. If a **Model ID** field appears, leave it blank only if it’s marked optional. Otherwise enter the exact ID from your provider.
+6. Click **Test connection**. Once it succeeds, click **Save and enter** on the welcome screen, or save your changes in Settings.
 
 ::: done
-When you see "Connection successful" and then "What do you want to do today?", the key works.
+Start a new conversation, click the model name and choose the source and model you just added. Send “Reply with OK.” A reply confirms the key works for that model. Your provider may charge for the request.
 :::
 
 ## Providers and the name to pick in Halo {#providers}
@@ -67,7 +69,8 @@ If your company or a service gives you an address (URL) and a key:
 
 1. Under **Provider**, choose **OpenAI API**.
 2. Put the address you were given into **API URL**, replacing the one that was filled in.
-3. Paste the key, click **Test connection**, and save.
+3. Paste the key. For an Anthropic endpoint or a gateway that doesn’t list its models, enter the exact **Model ID** your administrator provided. In the setup wizard, type it directly into the field. In Settings, choose **Use custom model ID**, type it and click **Apply** or press <kbd>Enter</kbd>.
+4. Click **Test connection** and save once it succeeds.
 
 Choose **Claude (Anthropic) API** only if you're told the endpoint uses the Anthropic format. Picking Claude (Anthropic) API for a third-party gateway is a common mistake that stops the connection from working. More in [Model gateway and proxy](/en/advanced/gateway-and-proxy).
 

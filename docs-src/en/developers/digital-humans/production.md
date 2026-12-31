@@ -104,10 +104,10 @@ A script can call the site's own API with `fetch`; because it runs in the page, 
 
 `browser_run` takes `{ file, params, timeout }` and runs a file only from:
 
-- anywhere inside the Digital Human's workspace folder, including its `.claude/skills/<skill>/` folders, where a skill installed for that workspace lands;
-- a `.claude/skills/` folder in a folder above the workspace, or in your home folder.
+- anywhere inside the Digital Human's workspace, including `.agents/skills/<skill>/`;
+- `.agents/skills/` or `.claude/skills/` in a parent directory of the workspace or in your home folder.
 
-A file anywhere else is refused with `Path not allowed`. With Halo's default configuration folder, that includes a skill installed for all workspaces. A relative `file` path starts from the workspace folder, and the file must end in `.js`.
+Other paths return `Path not allowed`. The target of a symbolic link must also be in an allowed location. A relative `file` path starts from the workspace folder, and the file must end in `.js`.
 
 To ship scripts with a Digital Human, put them in a skill and declare it as bundled, so it is installed into the same workspace:
 

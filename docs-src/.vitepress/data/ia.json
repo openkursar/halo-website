@@ -218,8 +218,17 @@
       },
       {
        "slug": "features/image-input",
-       "zh": "文件和图片",
-       "en": "Files and images",
+       "zh": "文件、图片和音视频",
+       "en": "Files, images, audio and video",
+       "type": "how-to",
+       "priority": "P0",
+       "locales": ["zh", "en"],
+       "edition": "all"
+      },
+      {
+       "slug": "features/image-generation",
+       "zh": "生成和编辑图片",
+       "en": "Generate and edit images",
        "type": "how-to",
        "priority": "P0",
        "locales": [
@@ -238,6 +247,24 @@
         "zh",
         "en"
        ],
+       "edition": "all"
+      },
+      {
+       "slug": "features/load-balancing",
+       "zh": "负载均衡",
+       "en": "Load balancing",
+       "type": "how-to",
+       "priority": "P0",
+       "locales": ["zh", "en"],
+       "edition": "all"
+      },
+      {
+       "slug": "features/multi-model",
+       "zh": "多模型协作",
+       "en": "Multi-model collaboration",
+       "type": "how-to",
+       "priority": "P0",
+       "locales": ["zh", "en"],
        "edition": "all"
       },
       {
@@ -284,7 +311,7 @@
      "items": [
       {
        "slug": "features/capabilities",
-       "zh": "能力开关",
+       "zh": "AI 能力与权限",
        "en": "Capabilities",
        "type": "explanation",
        "priority": "P0",
@@ -406,6 +433,15 @@
         "zh",
         "en"
        ],
+       "edition": "all"
+      },
+      {
+       "slug": "features/cli-tools",
+       "zh": "命令行工具",
+       "en": "CLI tools",
+       "type": "how-to",
+       "priority": "P1",
+       "locales": ["zh", "en"],
        "edition": "all"
       },
       {

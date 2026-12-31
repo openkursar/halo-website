@@ -13,7 +13,7 @@ related: [digital-humans/store, developers/dhp, advanced/security]
 
 Halo adds the address in **Settings › App Store**. After that, the source's Digital Humans and skills show up in the [Store](/en/digital-humans/store). It can also turn sources on or off and remove them for you.
 
-**Prerequisite**: turn on **Operate Halo** in the composer under **＋ › Capabilities**. The AI adds the source without a confirmation dialog.
+Regular conversations use **Operate Halo** as needed. Check the source URL first. If it requires an API key, enter it in Settings, not in chat.
 :::
 
 ## Before you start {#before-you-start}

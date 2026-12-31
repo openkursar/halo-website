@@ -138,7 +138,7 @@ const ABOUT = {
     title: 'Halo 文档（Halo AI 工作站）',
     howTo: '## 给 AI 助手的说明',
     rules: [
-      '本文档描述 Halo 当前版本（{version}）。标注 `since: "3.0"` 的功能在 2.x 中不存在。',
+      '功能以所安装的 Halo 版本为准。标注 `since: "3.0"` 的功能在 2.x 中不存在。',
       '界面文字以文档为准，中文页面使用简体中文界面的原文标签，英文页面使用英文标签。',
       '不同版本或企业定制的 Halo，登录方式、消息通道和商店来源可能不同：不要断言某台电脑上一定有某个选项，以用户屏幕为准。',
       '每个页面都有同路径的 `.md` 版本；完整内容见 llms-full.txt。',
@@ -153,7 +153,7 @@ const ABOUT = {
     title: 'Halo Docs (Halo AI Workstation)',
     howTo: '## How AI assistants should use these docs',
     rules: [
-      'These docs describe the current Halo release ({version}). Features marked `since: "3.0"` do not exist in 2.x.',
+      'Feature availability depends on the installed version of Halo. Features marked `since: "3.0"` do not exist in 2.x.',
       'UI labels are quoted exactly as the app shows them: English labels on English pages, Simplified Chinese labels on Chinese pages.',
       'Sign-in options, message channels and store sources can differ between builds and enterprise editions: do not assert that a specific computer has an option; the user\'s screen is the authority.',
       'Every page has a `.md` version at the same path; the full text is in llms-full.txt.',
@@ -227,7 +227,7 @@ export function writeAiLayer(siteConfig: SiteConfig): { twins: number; mirror: n
     const a = ABOUT[locale]
     const { sections, legacy, rest } = ordered(locale)
     const lines = [`# ${a.title}`, '', `> ${facts.definition[locale]}`, '', facts.facts[locale], '', a.howTo, '']
-    lines.push(...a.rules.map((r) => `- ${r.replace('{version}', facts.version)}`), '')
+    lines.push(...a.rules.map((r) => `- ${r}`), '')
     const entry = (p: Page) => `- [${titleOf(p)}](${mdUrl(p)})${p.fm.description ? `: ${String(p.fm.description).trim()}` : ''}`
     const home = byRel.get(locale === 'en' ? 'en/index.md' : 'index.md')
     if (home) lines.push(`## ${a.home}`, '', entry(home), '')
@@ -262,7 +262,7 @@ export function writeAiLayer(siteConfig: SiteConfig): { twins: number; mirror: n
       lang: p.locale === 'en' ? 'en' : 'zh-CN',
       canonical: LINK_ORIGIN ? DOCS + htmlPath(p.rel) : undefined,
       last_updated: dates.get(p.rel),
-      source: `Halo ${facts.version} docs`,
+      source: 'Halo docs',
     }
     return yamlFrontmatter(fields) + withLead(body, p.fm)
   }
@@ -329,14 +329,14 @@ export function writeAiLayer(siteConfig: SiteConfig): { twins: number; mirror: n
     const out = path.join(outDir, MIRROR_DIR, p.locale, p.local)
     fs.mkdirSync(path.dirname(out), { recursive: true })
     fs.writeFileSync(out, text)
-    index[p.locale].push(`- \`${mirrorPath(p.rel)}\` — ${titleOf(p)}${p.fm.description ? `：${String(p.fm.description).trim()}` : ''}`)
+    index[p.locale].push(`- \`${mirrorPath(p.rel)}\` — ${titleOf(p)}`)
     mirror++
   }
   const indexText = [
     '# Halo docs mirror — index',
     '',
     'The published Halo documentation, readable with `read_halo_doc`. Paths below are relative to the guide root.',
-    'Read `docs/zh/…` when the user\'s Halo interface is in Chinese, `docs/en/…` otherwise. These pages hold what users see and do: exact UI labels, steps, and what to ask Halo. When a guide and a docs page disagree on a label or step, the docs page is newer.',
+    'Read one page for exact UI labels or steps. Use `docs/zh/…` for a Chinese interface and `docs/en/…` otherwise. The current installation takes precedence if a label or step differs.',
     'This mirror exists only on the documentation host, not in the offline snapshot. The HTTP API reference is not mirrored: use `halo_api_ref`.',
     '',
     '## 中文页面 (docs/zh)',

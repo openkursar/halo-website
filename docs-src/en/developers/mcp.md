@@ -11,14 +11,14 @@ An MCP server gives Halo's AI extra tools, from a program on your computer or fr
 
 ## Where a server's configuration lives {#where}
 
-Each MCP server you add is an installed item of type `mcp`, global or for one workspace, kept in Halo's database rather than in `config.json`. Halo reads the list for every new session, so a change needs no restart: a conversation that is already open uses it from its next message. To bring servers over from Claude Code, use **Settings › Advanced › Claude CLI Integration › Migrate MCP Servers from Claude CLI**.
+Each MCP server you add is an installed item of type `mcp`, global or for one workspace, kept in Halo's database rather than in `config.json`. Halo reads the list for every new session, so a change needs no restart: a conversation that is already open uses it from its next message. To bring servers over from Claude Code, use **Settings › Advanced › Claude Code compatibility › Migrate MCP Servers from Claude CLI**.
 
 ## Fields {#fields}
 
 A server's configuration is the `mcp_server` object of its spec. The **Visual** form in **Add MCP Server** has the same fields except `cwd`, which only the **JSON** mode sets:
 
 <!-- generated:spec-fields mcp only=mcp_server -->
-_Generated from the schema of Halo 3.0.4._
+_Generated from the Halo schema._
 
 ### `mcp_server` {#field-mcp-server}
 
@@ -124,7 +124,8 @@ requires:
 - `enabled: false` keeps the entry but leaves that server out for this Digital Human only.
 - If a declared server is not installed, turned off, waiting for sign-in or failing, a run doesn't start, and its **Work activity** says which server. Install or turn it on in the Digital Human's **Tools & Resources**, or switch it off there. In a chat, such a server is simply left out.
 - Tools switched off on a server's card are left out everywhere, Digital Humans included.
-- Halo's built-in tools, such as AI Browser, terminal and email, are not MCP servers: a Digital Human gets them through [`permissions`](/en/developers/digital-humans/spec#fields-top), and listing them in `requires.mcps` has no effect.
+- Built-in tools such as AI Browser, terminal and email are controlled by [`permissions`](/en/developers/digital-humans/spec#fields-top). Don't declare them in `requires.mcps`.
+- An installed service named `image-gen` or `media` can supply those tools. Setting its entry to `enabled: false` also disables the built-in fallback for this Digital Human. Check the requirements for [image generation](/en/features/image-generation) and [audio and video input](/en/features/image-input#media).
 
 ## Related {#related}
 

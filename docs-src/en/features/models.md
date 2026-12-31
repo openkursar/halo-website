@@ -10,17 +10,24 @@ related: [getting-started/setup-ai, getting-started/api-keys, features/agent-eng
 # Models and accounts
 
 ::: say
-> Switch this conversation to the DeepSeek model.
+> Make the DeepSeek model I already added the default for new chats.
 
-Halo moves the current conversation to the DeepSeek source you already added and tells you it's done. From the next message on, the new model replies.
+Halo can switch between configured sources. Existing chats with pinned models may keep their own selection. Check the model name beside the composer to see what this conversation will use next.
 
-**Prerequisite**: turn on **Operate Halo** under **+ › Capabilities** in the composer (it is off by default; the AI can ask you to turn it on but can't do it itself). The source must already be in **Settings › AI Model**. Adding an account or an API key is always done by hand; Halo can't do it for you.
+Regular workspace chats can use **Operate Halo** as needed. There's no switch to turn on. The source must already be in **Settings › AI Model**. Add accounts and enter API keys yourself in Settings. Never paste keys into chat.
 :::
 
 ## Before you start {#before-you-start}
 
 - Connecting a model for the first time and not sure which option to pick? Start with the choice table in [Connect an AI model](/en/getting-started/setup-ai#which-option).
 - Everything on this page lives in **Settings › AI Model**. Clicking "Manage AI Provider" or "Configure AI Source" from the model name next to the composer opens it too.
+
+| Goal | Where to go |
+|---|---|
+| Switch this chat's model or engine | [Model card beside the composer](#model-per-conversation); expand [Advanced](/en/features/agent-engines#conversation-engine) for engines |
+| Use a backup when quota runs out or spread usage across chats | Down arrow beside **Add AI Provider** › [Create Load-Balancing Group](/en/features/load-balancing) |
+| Use different models for extraction and review | Same down arrow › [Configure model assignments](/en/features/multi-model) |
+| Choose an account for artwork | **Settings › AI Model › [Image generation](/en/features/image-generation)** |
 
 ## AI sources and sign-in options {#sources}
 
@@ -29,10 +36,10 @@ Halo treats each signed-in account and each API key as one **AI source**. **Sett
 | Source type | Where to add it | What the expanded card offers |
 |---|---|---|
 | Signed-in account (Claude, ChatGPT, GitHub Copilot, Tencent, Kiro) | The "OAuth Login" group below the list | **Edit** (opens "Edit Account"), **Logout** |
-| API key (Custom API) | **Add AI Provider** | **Edit**, **Delete** (asks you to **Confirm Delete**) |
+| API key (Custom API) | **Add AI Provider** | **Edit**, **Delete** (check affected load-balancing groups before confirming) |
 | Claude Code CLI (macOS only) | **Claude Code CLI** in "OAuth Login" | **Remove** only |
 
-- Saving a source makes it the current source.
+- Adding a source makes it current. Editing an existing API account leaves a selected load-balancing group in place.
 - Deleting the current source makes the first remaining source current.
 - **Logout** has no confirmation, and Halo also tries to sign the account out on the provider's side.
 
@@ -108,25 +115,21 @@ The model you pick is **pinned to this conversation** and also becomes **the def
 The card shows the model you just picked, and your next message is answered by it.
 :::
 
+![Switching accounts and models in the composer's model list](/images/features/models/model-switch.en.webp)
+
 ## Deep Thinking {#deep-thinking}
 
 **Deep Thinking** sets how long the model thinks before it answers. Higher levels usually give more careful answers, but they are slower and use more tokens. The slider sits at the bottom of the model card, with the current level on its right.
 
 | Slider level | What it means |
 |---|---|
-| Off | No thinking; answers directly |
-| Low · Medium | Thinks a little, answers fast |
-| High | The default level |
-| Extra High · Max | Thinks the most, for hard problems |
+| Off | Requests no reasoning. Models that can't turn it off may use their lowest level. |
+| Low · Medium | Tasks you can easily check, like extracting fields or reformatting text |
+| High | The slider's default |
+| Extra High · Max | Complex analysis or weighing conflicting evidence |
 
 - The level is saved with the current conversation. The last level you picked seeds **new conversations** on this device.
-- When a conversation has no level of its own, Halo uses the model's **Reasoning Effort** from Model Configuration; if that is **Default** too, it uses **High**.
-- Each [agent engine](/en/features/agent-engines) accepts only the levels it supports, and Halo maps the rest to the nearest one:
-
-| Engine | Mapping |
-|---|---|
-| Claude Code SDK, Halo SDK | "Extra High" runs as "High"; "Off" means no thinking |
-| Codex SDK | "Off" runs as "Low" (this engine can't turn thinking off); "Max" runs as "Extra High" |
+- A chat's choice takes precedence over **Reasoning Effort** in Model Configuration. Available levels depend on the model, account and [engine](/en/features/agent-engines). The slider isn't an exact scale across providers. For example, two models set to Max may each run at a different supported ceiling.
 
 ## Per-model settings {#model-settings}
 
@@ -137,6 +140,7 @@ Each model under each account can be tuned on its own. Expand **Model Configurat
 | **Context Window** | How many tokens the model can see at once | 1–2,000,000 |
 | **Max Output Tokens** | The most tokens one reply can contain | 1–1,000,000; below 20,000 you get a warning about the auto-compact summary |
 | **Vision** | Whether the model reads images directly | When off, images are turned into text by on-device OCR |
+| **Thinking** | Whether the model supports reasoning | Match the provider's documentation. Checking the box can't add a capability to a model. |
 | **Reasoning Effort** | How long this model thinks when the conversation has no Deep Thinking level of its own | **Default**, Off, Minimal, Low, Medium, High, Extra High, Max |
 
 - The **Visual** tab is a form. The **JSON** tab lets you edit the values directly; changes apply when you click outside the editor.
@@ -149,7 +153,7 @@ Each model under each account can be tuned on its own. Expand **Model Configurat
 
 When a provider releases new models, the lists for signed-in accounts update on their own: Halo checks when it starts, when the window comes back to the front, when the computer wakes from sleep, and when you open a model list. To update right away, click ↻ **Refresh Models** at the bottom of the model list and wait for "Models refreshed successfully."
 
-API-key sources don't update their list on their own. To update one, click **Edit** on that source, then **Fetch Models**.
+OpenAI-compatible API-key accounts using a live catalog also refresh. This doesn't cover Anthropic-format accounts, deployment-managed accounts or providers still using a built-in list. Halo keeps model IDs you entered yourself. To check what a provider currently lists, click **Edit** on the source, then **Fetch Models**.
 
 ## Remaining quota {#quota}
 
@@ -173,12 +177,12 @@ Each Digital Human has its own model setting, changed in its [Capabilities and s
 
 <Badge type="info" text="Desktop only" />
 
-If the regular Claude sign-in stops working, you can sign in through the official Claude Code CLI that ships with Halo. The CLI signs in, stores its own credential and sends the requests itself; Halo keeps no token.
+If the regular Claude sign-in stops working, you can sign in through a connected installation of the official Claude Code CLI. The CLI signs in, stores its own credential and sends the requests itself; Halo keeps no token.
 
 Requirements:
 
 - macOS only, and only from **Settings › AI Model**; it isn't offered during first-run setup. On other systems you see "Delegated sign-in is only available on macOS in this version."
-- The default **Claude Code SDK** engine; see [Agent engines](/en/features/agent-engines).
+- [Connect or install Claude Code](/en/features/agent-engines#install) in **Settings › Advanced › AI Agent Engine** first. Chats using this account must use the Claude Code engine.
 - One per computer.
 
 1. Open **Settings › AI Model** and click **Claude Code CLI** under "OAuth Login". The "Sign in with Claude Code CLI" dialog opens.
@@ -210,7 +214,7 @@ The **Model** dropdown in "Edit Account" only chooses which model's settings to 
 
 ### I clicked "Refresh Models" and the new model still isn't there
 
-**Refresh Models** only updates signed-in accounts. For an API-key source, click **Edit**, then **Fetch Models**, or enter it with **Use custom model ID**.
+Check that your provider has enabled the model for this account. For an API-key source, click **Edit**, then **Fetch Models**. If the gateway doesn't list models, click **Use custom model ID**, enter the ID and click **Apply** before testing.
 
 ### "A different account was authorized. Add it as a new account instead."
 
@@ -218,7 +222,7 @@ While signing in again to one account, you signed in with a different one. To ke
 
 ### "CLI-delegated sources run on the Claude Code engine…"
 
-The current engine isn't Claude Code SDK. Go to **Settings › Advanced › AI Agent Engine**, choose **Claude Code SDK** and restart, or switch to another source in the model card.
+This account needs Claude Code. Click the model name beside the composer, choose **Claude Code** under **Advanced › Conversation engine**, then click **Change engine**. Alternatively, pick another account. No restart is needed.
 
 ### The remaining-quota ring doesn't show
 

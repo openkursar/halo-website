@@ -20,7 +20,7 @@ weekly-report/
 ```
 
 - The skill's `name` is its command, and Halo names the folder after it: this skill runs as `/weekly-report`.
-- Halo stores every file of a skill as UTF-8 text. Images and other binary files don't survive installing, exporting or publishing, so keep them out of the folder.
+- Save `SKILL.md` and scripts as UTF-8. You can include images, templates and other binary resources. Check the whole folder before importing: at most 2,000 files and 10 MB in total.
 - The AI reads `SKILL.md` when it uses the skill, and usually opens the other files only when `SKILL.md` sends it there. Refer to them by their path inside the folder, and say when to read or run each one.
 
 ## SKILL.md {#skill-md}
@@ -44,7 +44,7 @@ The frontmatter between the `---` lines follows the Claude Code skill format:
 |---|---|
 | `name` | The command and folder name. Use lower-case letters, digits and `-`: in the folder name, characters other than letters, digits, `-` and `_`, such as spaces, become `_`. A name with non-ASCII characters, such as Chinese, is turned into an ASCII command name (`周报` becomes `zhou-bao`), and the original is kept as the display name |
 | `description` | When to use the skill. The AI decides from this text alone whether to load it, so name the situations and requests it covers, not just the topic |
-| `argument-hint` | Hint for the command's argument, such as `[issue-number]`. A Claude Code field: Halo 3.0.4's **/** menu doesn't show it |
+| `argument-hint` | Hint for the command's argument, such as `[issue-number]`. Include an example in the instructions too, as not all engines display hints |
 | `user-invocable` | `false` keeps it out of the **/** menu; the AI can still load it. Halo adds `user-invocable: true` when the field is missing |
 | `disable-model-invocation` | `true` stops the AI from loading it by itself: only typing the command runs it |
 | `allowed-tools` | Tools the skill may use without asking, such as `Read, Grep, Glob`; an inline YAML list `[A, B]` is turned into that form. When a bot guest or a teammate drives the turn, a skill doesn't load if this list goes beyond what they are allowed, or if it runs hooks or a sub-agent they aren't allowed |
@@ -52,7 +52,7 @@ The frontmatter between the `---` lines follows the Claude Code skill format:
 | `context`, `agent` | `context: fork` runs the skill in a sub-agent; `agent` names the sub-agent type |
 | `hooks` | Commands the engine runs at points of the skill's lifecycle |
 
-The engine Halo runs reads these fields. With the Codex and DeepSeek engines, the **/** menu is not shown; see [Agent engines](/en/features/agent-engines).
+For the default **Halo SDK** engine, start with `name`, `description` and the instructions. The other fields describe Claude Code conventions. Support varies by [agent engine](/en/features/agent-engines); don't rely on a field to grant permissions or enforce a safety rule.
 
 ### Write a description the AI acts on {#description}
 
@@ -66,18 +66,18 @@ The engine Halo runs reads these fields. With the Codex and DeepSeek engines, th
 A skill can carry scripts for the AI to run:
 
 - **Command-line scripts** (Node.js, Python, shell) run on the computer running Halo, so the program they need must be installed there. Say in `SKILL.md` exactly which command to run and what to do with its output.
-- **Browser scripts** run inside a web page through `browser_run`. Their format, timeouts and debugging are in [Browser scripts](/en/developers/digital-humans/production#browser-scripts). `browser_run` only runs files inside the workspace (its `.claude/skills/` included), or in a `.claude/skills/` folder above the workspace or in your home folder. With Halo's default configuration folder, a global skill is in none of these, so install a skill with browser scripts into the workspace that uses it.
+- **Browser scripts** run inside a web page through `browser_run`. Their format, timeouts and debugging are in [Browser scripts](/en/developers/digital-humans/production#browser-scripts). `browser_run` accepts `.js` files inside the workspace and scripts under `.agents/skills/` or `.claude/skills/` in a parent directory of the workspace or your home folder.
 
 ## Where Halo finds skills {#discovery}
 
 | Scope | Folder |
 |---|---|
-| Workspace | `.claude/skills/<name>/SKILL.md` in the workspace folder |
-| Global | `skills/<name>/SKILL.md` in Halo's Claude configuration folder: by default `claude-config` in Halo's app data folder, `~/.claude` when **Settings › Advanced › Claude CLI Integration** points at Claude CLI's folder, or the folder you set with **Custom Path** there |
+| Workspace | `.agents/skills/<name>/SKILL.md` in the workspace folder |
+| Global | `~/.agents/skills/<name>/SKILL.md` |
 
-- A folder without `SKILL.md` is ignored.
-- When a workspace skill and a global skill have the same folder name, the workspace one is used there.
-- Every conversation and Digital Human in a workspace can use all of that workspace's skills and all global ones.
+Halo also reads `.claude/skills/`, `.agents/commands/` and `.claude/commands/` in both locations. Use the paths in the table for new skills. Workspace copies take precedence over global copies. Disabling one copy can make another copy with the same name active.
+
+**Edit a skill through the API:** [List skill copies](/en/developers/api/store#post-api-skills-list) and use `effectiveId` to identify the active copy. Send `id` and `spaceId` to `POST /api/skills/read`. Then put those two fields inside `ref` and send it with the returned `revision` and the complete `content` to `POST /api/skills/save`. If the revision conflicts, read again and merge the changes. Saving replaces only `SKILL.md`, leaving supporting files intact.
 
 Exact paths per operating system are in [Where Halo keeps your data](/en/advanced/config-paths).
 
@@ -86,7 +86,7 @@ Exact paths per operating system are in [Where Halo keeps your data](/en/advance
 1. Install it in a test workspace: in the **Capability library** under **Skills**, click **Manual Add Skill** and import the folder.
 2. Type `/` and the command to run it, and check the result.
 3. Ask for the task in your own words, without naming the skill, to check that the description makes the AI pick it.
-4. For a Digital Human, check that its **Capabilities and settings › Tools & Resources › Available Skills** lists the skill.
+4. For a Digital Human, check that its **Capabilities and settings › Tools & Resources › Skills** lists the skill.
 
 ## Package and share {#package}
 
@@ -97,8 +97,10 @@ Exact paths per operating system are in [Where Halo keeps your data](/en/advance
 
 As a spec, a skill is an item of `type: skill`. These fields matter when you install one through the API or serve one from a Store source:
 
-<!-- generated:spec-fields skill only=type,name,description,version,author,skill_content,skill_files -->
-_Generated from the schema of Halo 3.0.4._
+For a multi-file skill, `skill_files` holds text and `skill_assets` holds binary resources. Use a relative path as each key, for example `"skill_assets": {"images/logo.png": {"encoding": "base64", "content": "…"}}`. Don't put the same path in both maps.
+
+<!-- generated:spec-fields skill only=type,name,description,version,author,skill_content,skill_files,skill_assets,skill_modes -->
+_Generated from the Halo schema._
 
 ### Top-level fields {#fields-top}
 
@@ -110,7 +112,15 @@ _Generated from the schema of Halo 3.0.4._
 | `description` | `string` (non-empty) | Yes | — | One or two sentences on what it does, shown in lists and the Store. |
 | `type` | `literal` | Yes | `skill` | Kind of package: `automation` (a Digital Human), `mcp`, `skill`, or `extension` (reserved). |
 | `skill_content` | `string` | No | — | The whole `SKILL.md` of a one-file skill. |
-| `skill_files` | `map<string, string>` | No | — | Every file of the skill, keyed by its path in the skill folder. Its `SKILL.md` wins over `skill_content`. |
+| `skill_files` | `map<string, string>` | No | — | UTF-8 text files keyed by relative path. `SKILL.md` takes precedence over `skill_content`. |
+| `skill_modes` | `map<string, number>` | No | — | File modes by relative path, integers from 0 to 511. For example, 493 represents `0755`. |
+
+### `skill_assets` {#field-skill-assets}
+
+| Field | Type | Required | Default / values | Description |
+|---|---|---|---|---|
+| `<key>.encoding` | `literal` | Yes | `base64` | Encoding of this file. |
+| `<key>.content` | `string` | Yes | — | Base64-encoded file bytes. |
 <!-- /generated:spec-fields -->
 
 ### Dependencies {#dependencies}

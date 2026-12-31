@@ -23,7 +23,7 @@ weekly-report.dhpkg
 ```
 
 - `spec.yaml` 放在压缩包根目录。在 Halo 里导入时，也接受把这些文件放在唯一一个顶层文件夹里的压缩包，大多数压缩工具打出来的就是这种。
-- 每个随包技能放在 `skills/<id>/` 下，并在 spec 的 `requires.skills` 里写上 `bundled: true` 和它的 `files`。脚本为什么要放在这里，见[浏览器脚本](/developers/digital-humans/production#script-location)。
+- 每个随包技能放在 `skills/<id>/` 下，并在 spec 的 `requires.skills` 里写上 `bundled: true` 和它的 `files`。这里的 `id` 是单个文件夹名，例如 `weekly-report`；商店引用 `author/weekly-report` 不能直接当作包内目录。脚本为什么要放在这里，见[浏览器脚本](/developers/digital-humans/production#script-location)。
 - 包请控制在 10 MB 以内：导入对话框最多读取这么大的压缩包（导入文件夹没有这个限制）。导出时文件合计超过 50 MB 会停止；其他导入方式会拒绝超过 50 MB、或解压后超过 200 MB 的压缩包。所有方式都会拒绝路径含 `..` 或以 `/` 开头的条目。
 - 不要把 API Key、令牌或密码放进包里：它们会跟着包到达每一位安装者手里。
 

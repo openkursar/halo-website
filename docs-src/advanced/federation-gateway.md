@@ -54,7 +54,7 @@ related: [digital-humans/cross-computer-teams, features/remote-access, advanced/
 - Halo 的源码。网关的源码在 Halo 源码仓库的 `gateway` 目录里
 
 <!-- public:start -->
-源码在 [GitHub 上的 Halo 仓库](https://github.com/openkursar/hello-halo)，切到与你的 Halo 版本一致的标签（例如 `v3.0.4`）再构建。
+源码在 [GitHub 上的 Halo 仓库](https://github.com/openkursar/hello-halo)，切到与你的 Halo 版本一致的标签（按发布页的完整标签名，含补丁版本）再构建。
 <!-- public:end -->
 
 ## 部署网关 {#deploy}
@@ -167,7 +167,7 @@ location / {
 
 ## 在每台电脑上填写网关地址 {#configure-halo}
 
-<Badge type="info" text="仅桌面版" /> 联邦网关这一栏在 **远程访问** 设置里，只在桌面版显示；即使远程访问没打开，这一栏也在。
+桌面版在 **设置 › 远程访问 › 联邦网关** 填地址，即使远程访问没打开，这一栏也在。用浏览器管理 [Halo Server](/server/) 时，直接打开 **设置 › 联邦网关**。联邦网关负责团队协作，不能代替手机登录用的中继地址。
 
 哪些电脑要填：
 
